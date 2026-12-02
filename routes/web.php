@@ -16,7 +16,8 @@ Route::get('design-system', function () {
     return Inertia::render('design-system');
 })->name('design-system');
 
-Route::middleware(['auth'])->group(function () {
+// Khu vực của cô giáo: phải đăng nhập, đã xác nhận email, và là tài khoản teacher.
+Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
     })->name('dashboard');
