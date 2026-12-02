@@ -1,6 +1,6 @@
 # Implement: nhật ký công việc đã làm
 
-Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-02 (thêm P1.14).
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-03 (thêm P1.04).
 
 | Mã việc | Nội dung | Nhánh | PR | Trạng thái |
 |---|---|---|---|---|
@@ -9,7 +9,10 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P0.02](P0.02-design-system.md) | Design system bằng code | `feature/P0.02-design-system` | #3 | Đã merge |
 | [P1.01](P1.01-teacher-auth.md) | Tài khoản cô giáo: đăng ký, đăng nhập, quên mật khẩu, xác nhận email | `feature/P1.01-teacher-auth` | #4 | Đã merge |
 | [P1.03](P1.03-classrooms.md) | Lớp học tối thiểu (B2–B4), tổng quan của cô (B1), thanh bên cô | `feature/P1.03-classrooms` | #5 | Đã merge |
-| [P1.14](P1.14-admin-filament.md) | Admin tối thiểu (Filament, `/admin`): tổng quan, duyệt và sửa từ, hình, giấy phép (I1–I3) | `feature/P1.14-admin-filament` | chưa mở | Chờ merge |
+| [P1.14](P1.14-admin-filament.md) | Admin tối thiểu (Filament, `/admin`): tổng quan, duyệt và sửa từ, hình, giấy phép (I1–I3) | `feature/P1.14-admin-filament` | #6 | Đã merge |
+| [P1.06](P1.06-speech.md) | Giọng đọc speechSynthesis: module `speech`, bộ chọn giọng, trang thử `/dev/speech` | `feature/P1.06-speech` | #7 | Đã merge |
+| [P1.07](P1.07-game-shell.md) | Khung chạy trò chơi dùng chung (F3, F4 trò N1, F8), ghi attempt chấm ở máy chủ, gửi lại khi mất mạng | `feature/P1.07-game-shell` | #8 | Đã merge |
+| [P1.04](P1.04-word-bank.md) | Ngân hàng từ vựng (C1, C2): lọc, tìm, chọn nhiều từ, chi tiết, nghe giọng, nguồn hình; chọn từ dùng lại cho P1.08 | `feature/P1.04-word-bank` | chưa mở | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
@@ -20,4 +23,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - Màn cài đặt (settings/*), confirm-password của starter kit còn tiếng Anh (màn H); khung thanh bên của chúng đã tiếng Việt từ P1.03. Đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác nhận email đã làm ở P1.01.
 - P1.03: `Tạo bài mới`, `Giao bài mới`, `Xem kết quả` còn trỏ trang "Sắp có" (D1, E1, E4 ở P1.08, P1.11, P1.13); tab "Link của lớp" chờ P1.11; "Hạn mức tháng này" giữ chỗ (P3). Cần Toàn xem các chỗ `[Suy ra]` trong `P1.03-classrooms.md` (nhất là nút Sửa lớp, Xóa lớp).
 - P1.14: chưa có nút Tạo giọng đọc ở I3 (chờ nhà cung cấp TTS, P2.04); admin chỉ quản lý từ chung; chưa so giao diện với canvas I1–I3; sau khi lấy code về cần `composer install` và `php artisan migrate`. Chi tiết `P1.14-admin-filament.md`.
-- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.02, P1.04 trở đi).
+- P1.06: chưa thử tiếng thật trên iPhone/Safari iOS, trình duyệt Zalo, Android (P1.17); cần nối bộ chọn giọng vào D6/E1/H1 ở các mã sau; thêm mức "Vừa" vào enum `SpeechRate`. Chi tiết `P1.06-speech.md`.
+- P1.07: chưa kiểm tiếng thật/đo tải trên máy yếu và 4G thật, iPhone, Zalo (P1.17); `/play/{token}` chưa có chọn tên bé (F1) và link hết hạn (F2) nên chưa ghi attempt nếu chưa có bé trong session (P1.12); F8 chưa có sticker, `Về bản đồ`, cổng phụ huynh; N1 có tiếng buzz theo F4 nhưng `games.md` ghi "không có tiếng báo lỗi" (Toàn chốt). Cần `php artisan migrate`. Chi tiết `P1.07-game-shell.md`.
+- P1.04: chưa nghe tiếng thật trên iPhone/Safari iOS, Zalo, Android (P1.17); `Soạn bài từ các từ đã chọn` còn trỏ trang "Sắp có" (P1.08 nối D1); `Thêm từ mới`, `Nhập từ file mẫu`, `Sửa từ này` là nút tắt "Sắp có"; chưa có `Báo hình` (I4) và `Ghi âm lại` (C9); `Giọng đọc` ở C1 là giọng nghe thử chứ không lọc dữ liệu (Toàn xem). Cần `php artisan db:seed --class=WordSeeder` để có unit mẫu. Chi tiết `P1.04-word-bank.md`.
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.02, P1.05 trở đi).

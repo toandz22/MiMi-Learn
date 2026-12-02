@@ -105,6 +105,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 12. **Test dùng SQLite trong bộ nhớ** (đã chốt ở P0.01). Các điểm khác MySQL đã kiểm tay trên MySQL 8 (xem mục 6): JSON, khóa ngoại kép, `RESTRICT`, collation `utf8mb4`. Hiện **chưa có** tính năng nào chỉ chạy ở MySQL, nên giữ SQLite; xem lại khi dùng fulltext hoặc truy vấn JSON phức tạp.
 
 13. **`words.image_rejection_reason`** (P1.14, migration `add_image_rejection_reason_to_words_table`): lý do khi admin bấm "Từ chối hình" ở màn I3; xóa khi từ được duyệt lại.
+14. **Unit mẫu trong seeder (P1.04):** `WordSeeder` tạo 5 unit chung (`curriculum` = "Mimi Learn (mẫu)", "Unit 1: Animals"…) và gán từng chủ đề vào một unit, để thử bộ lọc unit ở C1. Không có migration mới. Unit và giáo trình thật do người làm nội dung nhập (P0.07, P1.18).
+15. **Quy tắc ai thấy từ nào** nằm ở `Word::scopeVisibleTo()` và `WordPolicy` (xem `docs/screens/c-tu-vung-va-thu-vien.md`, C1). Hình chỉ hiện cho cô khi giấy phép rõ ràng (`Word::publicImage()`).
 
 ## 5. Dữ liệu demo (seeder)
 
