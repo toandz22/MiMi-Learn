@@ -16,7 +16,7 @@ class AdminTodoList extends Widget
 
     protected int|string|array $columnSpan = 'full';
 
-    /** @return list<array{label: string, type: string, url: string}> */
+    /** @return list<array{label: string, type: string, kind: string, url: string}> */
     public function getTasks(): array
     {
         $tasks = [];
@@ -25,6 +25,7 @@ class AdminTodoList extends Widget
             $tasks[] = [
                 'label' => __('admin.dashboard.todo.review_images', ['count' => $pending]),
                 'type' => __('admin.dashboard.todo.type_image'),
+                'kind' => 'image',
                 'url' => WordResource::getUrl('index', ['activeTab' => 'pending']),
             ];
         }
@@ -33,6 +34,7 @@ class AdminTodoList extends Widget
             $tasks[] = [
                 'label' => __('admin.dashboard.todo.create_voices', ['count' => $noVoice]),
                 'type' => __('admin.dashboard.todo.type_audio'),
+                'kind' => 'audio',
                 'url' => WordResource::getUrl('index', ['tableFilters' => ['no_voice' => ['isActive' => true]]]),
             ];
         }

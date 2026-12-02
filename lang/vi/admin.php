@@ -5,6 +5,8 @@ declare(strict_types=1);
 // Chữ của trang quản trị /admin (màn I1–I3, P1.14). Chữ lấy nguyên văn từ docs/screens/i-quan-tri.md.
 return [
     'brand' => 'Mimi Learn · Quản trị',
+    'brand_tag' => 'Quản trị',
+    'logout' => 'Đăng xuất',
 
     'dashboard' => [
         'nav' => 'Tổng quan',
@@ -12,6 +14,9 @@ return [
         'subheading' => 'Những việc cần xử lý để thư viện luôn sạch và đúng giấy phép.',
         'stats' => [
             'pending_images' => 'Hình chờ duyệt',
+            'library_pending' => 'Bài thư viện chờ duyệt',
+            'reports' => 'Báo cáo nội dung',
+            'soon' => 'Có ở bản sau',
             'no_voice' => 'Từ chưa có giọng Anh–Anh',
             'new_teachers' => 'Giáo viên mới tuần này',
         ],

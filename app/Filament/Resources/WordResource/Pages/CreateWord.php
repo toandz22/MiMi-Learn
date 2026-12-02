@@ -7,6 +7,7 @@ namespace App\Filament\Resources\WordResource\Pages;
 use App\Actions\Admin\SaveWord;
 use App\Exceptions\ImageNotPublishable;
 use App\Filament\Resources\WordResource;
+use Filament\Actions;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\CreateRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -19,6 +20,22 @@ class CreateWord extends CreateRecord
     public function getTitle(): string
     {
         return __('admin.words.create');
+    }
+
+    protected function getHeaderActions(): array
+    {
+        return [
+            Actions\Action::make('back')
+                ->label(__('admin.words.back'))
+                ->link()
+                ->url(WordResource::getUrl('index')),
+        ];
+    }
+
+    /** Nút Lưu nằm trong form (thẻ Trạng thái), giống màn sửa. */
+    protected function getFormActions(): array
+    {
+        return [];
     }
 
     protected function handleRecordCreation(array $data): Model

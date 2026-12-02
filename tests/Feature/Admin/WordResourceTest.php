@@ -135,7 +135,7 @@ test('Duyệt và công khai: thành công khi giấy phép rõ ràng', function
     $word = commonWord();
 
     Livewire::test(EditWord::class, ['record' => $word->id])
-        ->callAction('approve')
+        ->callFormComponentAction('approveAction', 'approve')
         ->assertNotified(__('admin.notify.approved'));
 
     expect($word->refresh()->status)->toBe(WordStatus::Approved);
@@ -145,7 +145,7 @@ test('Duyệt và công khai: bị chặn khi hình thiếu giấy phép rõ rà
     $word = commonWord([], ['license' => LicenseType::CcBy, 'author' => null, 'source_url' => null, 'attribution_required' => true]);
 
     Livewire::test(EditWord::class, ['record' => $word->id])
-        ->callAction('approve')
+        ->callFormComponentAction('approveAction', 'approve')
         ->assertNotified(__('admin.notify.not_publishable'))
         ->assertFormSet(['status' => 'pending_review']);
 
@@ -157,7 +157,7 @@ test('Duyệt và công khai lưu luôn phần đang sửa trên màn (sửa gi�
 
     Livewire::test(EditWord::class, ['record' => $word->id])
         ->fillForm(['author' => 'An', 'source_url' => 'https://e.com/1', 'attribution_required' => true])
-        ->callAction('approve');
+        ->callFormComponentAction('approveAction', 'approve');
 
     expect($word->refresh()->status)->toBe(WordStatus::Approved);
 });
@@ -176,12 +176,12 @@ test('Từ chối hình: bắt buộc lý do; ghi lý do và chuyển Cần sử
     $word = commonWord(['status' => WordStatus::Approved]);
 
     Livewire::test(EditWord::class, ['record' => $word->id])
-        ->callAction('reject', ['reason' => ''])
-        ->assertHasActionErrors(['reason' => 'required']);
+        ->callFormComponentAction('rejectAction', 'reject', ['reason' => ''])
+        ->assertHasFormComponentActionErrors(['reason' => 'required']);
     expect($word->refresh()->status)->toBe(WordStatus::Approved);
 
     Livewire::test(EditWord::class, ['record' => $word->id])
-        ->callAction('reject', ['reason' => 'Ảnh có logo, không dùng được.'])
+        ->callFormComponentAction('rejectAction', 'reject', ['reason' => 'Ảnh có logo, không dùng được.'])
         ->assertNotified(__('admin.notify.rejected'));
 
     expect($word->refresh()->status)->toBe(WordStatus::NeedsFix)

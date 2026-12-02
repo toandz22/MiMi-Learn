@@ -13,11 +13,15 @@ use Filament\Http\Middleware\DispatchServingFilamentEvent;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\MaxWidth;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Routing\Middleware\SubstituteBindings;
 use Illuminate\Session\Middleware\StartSession;
+use Illuminate\Support\Facades\Vite;
+use Illuminate\Support\HtmlString;
 use Illuminate\View\Middleware\ShareErrorsFromSession;
 
 /**
@@ -38,8 +42,19 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->brandName(__('admin.brand'))
             ->colors(['primary' => Color::hex(self::BRAND_PINK)])
-            // Phông hệ thống: không gọi CDN phông bên thứ ba.
-            ->font('system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', provider: LocalFontProvider::class)
+            // Giao diện theo thiết kế I1–I3: thanh trên ngang màu navy, một cột nội dung rộng, chỉ có chế độ sáng.
+            // Phông Nunito tự host (resources/css/fonts.css), không gọi CDN phông bên thứ ba.
+            ->font('Mimi Sans', provider: LocalFontProvider::class)
+            ->topNavigation()
+            ->maxContentWidth(MaxWidth::Full)
+            ->darkMode(false)
+            ->brandLogo(fn () => view('filament.admin.brand'))
+            ->renderHook(PanelsRenderHook::HEAD_END, fn () => Vite::withEntryPoints(['resources/css/admin.css'])->toHtml())
+            ->renderHook(PanelsRenderHook::TOPBAR_END, fn () => view('filament.admin.logout'))
+            // Với thanh trên ngang, Filament lưu trạng thái ngăn kéo menu là "mở" nên trên điện thoại nó bung sẵn: đóng khi màn hẹp.
+            ->renderHook(PanelsRenderHook::SCRIPTS_AFTER, fn () => new HtmlString(
+                "<script>document.addEventListener('alpine:initialized',()=>{if(window.matchMedia('(max-width: 1023px)').matches){window.Alpine.store('sidebar').close()}})</script>",
+            ))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
             ->pages([Dashboard::class])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')

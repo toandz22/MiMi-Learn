@@ -48,3 +48,20 @@ test('bảng Việc cần làm liệt kê việc có thật, kèm liên kết m�
 test('không còn việc thì báo trống', function () {
     Livewire::test(AdminTodoList::class)->assertSee(__('admin.dashboard.todo.empty'));
 });
+
+test('tổng quan có đủ 5 thẻ số như thiết kế; hai thẻ của bản sau hiện 0 kèm ghi chú', function () {
+    Livewire::test(AdminStats::class)
+        ->assertSee('Hình chờ duyệt')
+        ->assertSee('Bài thư viện chờ duyệt')
+        ->assertSee('Báo cáo nội dung')
+        ->assertSee('Từ chưa có giọng Anh–Anh')
+        ->assertSee('Giáo viên mới tuần này')
+        ->assertSee(__('admin.dashboard.stats.soon'));
+});
+
+test('thanh trên admin có nút Đăng xuất và nạp CSS riêng của admin', function () {
+    $this->get('/admin')->assertOk()
+        ->assertSee(__('admin.logout'))
+        ->assertSee(__('admin.brand_tag'))
+        ->assertSee('admin-', escape: false); // tệp CSS build: assets/admin-<hash>.css
+});

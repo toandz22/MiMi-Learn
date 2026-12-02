@@ -16,6 +16,7 @@ use App\Models\Topic;
 use App\Models\Word;
 use Filament\Forms;
 use Filament\Forms\Form;
+use Filament\Resources\Pages\EditRecord;
 use Filament\Resources\Resource;
 use Filament\Tables;
 use Filament\Tables\Table;
@@ -82,8 +83,10 @@ class WordResource extends Resource
     {
         $imageUploaded = fn (Forms\Get $get): bool => filled($get('image'));
 
-        return $form->schema([
+        return $form->columns(['default' => 1, 'lg' => 3])->schema([
+            // Cột trái (thiết kế I3): một thẻ "Thông tin từ" gồm thông tin và hình minh họa.
             Forms\Components\Section::make(__('admin.words.form.info'))
+                ->columnSpan(['lg' => 2])
                 ->columns(2)
                 ->schema([
                     Forms\Components\TextInput::make('headword')
@@ -94,7 +97,7 @@ class WordResource extends Resource
                         ->maxLength(150),
                     Forms\Components\TextInput::make('meaning_vi')
                         ->label(__('admin.words.form.meaning'))
-                        ->required()->maxLength(255),
+                        ->required()->maxLength(255)->columnSpanFull(),
                     Forms\Components\Select::make('pos')
                         ->label(__('admin.words.form.pos'))
                         ->options(Labels::options(PartOfSpeech::class, 'pos'))
@@ -103,84 +106,118 @@ class WordResource extends Resource
                         ->label(__('admin.words.form.topic'))
                         ->options(fn (): array => Topic::query()->orderBy('sort_order')->pluck('name_vi', 'id')->all())
                         ->native(true),
-                    Forms\Components\CheckboxList::make('age_bands')
+                    Forms\Components\ToggleButtons::make('age_bands')
                         ->label(__('admin.words.form.age_bands'))
                         ->options(Labels::options(AgeBand::class, 'age_band'))
-                        ->required()->minItems(1)->columns(3),
-                ]),
+                        ->multiple()->inline()->required()->columnSpanFull(),
 
-            Forms\Components\Section::make(__('admin.words.form.image'))
-                ->columns(2)
-                ->schema([
-                    Forms\Components\Placeholder::make('image_current')
-                        ->label(__('admin.words.form.image_current'))
-                        ->columnSpanFull()
-                        ->content(function (?Word $record): HtmlString|string {
-                            $image = $record?->load('media.license')->primaryImage();
-
-                            return $image === null
-                                ? __('admin.words.form.image_none')
-                                : new HtmlString('<img src="'.e($image->url()).'" alt="'.e($record->headword).'" class="h-40 w-40 rounded-xl object-contain bg-gray-50 ring-1 ring-gray-200">');
-                        }),
-                    Forms\Components\FileUpload::make('image')
-                        ->label(__('admin.words.form.image_upload'))
-                        ->helperText(__('admin.words.form.image_help'))
-                        ->columnSpanFull()
-                        ->image()
-                        ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
-                        ->maxSize(5120)
-                        ->storeFiles(false)
-                        ->live(),
-                    Forms\Components\Select::make('license')
-                        ->label(__('admin.words.form.license'))
-                        ->options(Labels::options(LicenseType::class, 'license'))
-                        ->native(true)
-                        ->live()
-                        ->required($imageUploaded)
-                        ->afterStateUpdated(function (Forms\Set $set, ?string $state): void {
-                            if (in_array($state, [LicenseType::CcBy->value, LicenseType::CcBySa->value], true)) {
-                                $set('attribution_required', true);
-                            }
-                        }),
-                    Forms\Components\TextInput::make('source_url')
-                        ->label(__('admin.words.form.source_url'))
-                        ->url()->maxLength(2048),
-                    Forms\Components\TextInput::make('author')
-                        ->label(__('admin.words.form.author'))
-                        ->maxLength(200),
-                    Forms\Components\Checkbox::make('attribution_required')
-                        ->label(__('admin.words.form.attribution')),
-                ]),
-
-            Forms\Components\Section::make(__('admin.words.form.voice'))
-                ->columns(2)
-                ->schema([
-                    Forms\Components\Placeholder::make('voice_gb')
-                        ->label(__('admin.words.form.voice_gb'))
-                        ->content(fn (?Word $record): string => $record?->load('media')->hasVoice('en-GB')
-                            ? __('admin.words.voice_yes') : __('admin.words.voice_no')),
-                    Forms\Components\Placeholder::make('voice_us')
-                        ->label(__('admin.words.form.voice_us'))
-                        ->content(fn (?Word $record): string => $record?->load('media')->hasVoice('en-US')
-                            ? __('admin.words.voice_yes') : __('admin.words.voice_no')),
-                    Forms\Components\Placeholder::make('voice_note')
+                    Forms\Components\Placeholder::make('image_heading')
                         ->hiddenLabel()->columnSpanFull()
-                        ->content(__('admin.words.form.voice_note')),
+                        ->content(new HtmlString('<div class="mimi-divider"></div><div class="mimi-subheading">'.e(__('admin.words.form.image')).'</div>')),
+                    Forms\Components\Grid::make(['default' => 1, 'md' => 4])
+                        ->columnSpanFull()
+                        ->schema([
+                            Forms\Components\Placeholder::make('image_current')
+                                ->hiddenLabel()
+                                ->content(function (?Word $record): HtmlString {
+                                    $image = $record?->load('media.license')->primaryImage();
+
+                                    return new HtmlString($image === null
+                                        ? '<div class="mimi-image-tile mimi-note">'.e(__('admin.words.form.image_none')).'</div>'
+                                        : '<div class="mimi-image-tile"><img src="'.e($image->url()).'" alt="'.e($record->headword).'"></div>');
+                                }),
+                            Forms\Components\Group::make([
+                                Forms\Components\Select::make('license')
+                                    ->label(__('admin.words.form.license'))
+                                    ->options(Labels::options(LicenseType::class, 'license'))
+                                    ->native(true)
+                                    ->live()
+                                    ->required($imageUploaded)
+                                    ->afterStateUpdated(function (Forms\Set $set, ?string $state): void {
+                                        if (in_array($state, [LicenseType::CcBy->value, LicenseType::CcBySa->value], true)) {
+                                            $set('attribution_required', true);
+                                        }
+                                    }),
+                                Forms\Components\TextInput::make('source_url')
+                                    ->label(__('admin.words.form.source_url'))
+                                    ->url()->maxLength(2048),
+                                Forms\Components\TextInput::make('author')
+                                    ->label(__('admin.words.form.author'))
+                                    ->maxLength(200),
+                                Forms\Components\Checkbox::make('attribution_required')
+                                    ->label(__('admin.words.form.attribution')),
+                                Forms\Components\FileUpload::make('image')
+                                    ->label(__('admin.words.form.image_upload'))
+                                    ->helperText(__('admin.words.form.image_help'))
+                                    ->image()
+                                    ->acceptedFileTypes(['image/jpeg', 'image/png', 'image/webp'])
+                                    ->maxSize(5120)
+                                    ->storeFiles(false)
+                                    ->live(),
+                            ])->columnSpan(['md' => 3]),
+                        ]),
                 ]),
 
-            Forms\Components\Section::make(__('admin.words.form.status'))
-                ->schema([
-                    Forms\Components\Select::make('status')
-                        ->label(__('admin.words.form.status'))
-                        ->options(Labels::options(WordStatus::class, 'word_status'))
-                        ->default(WordStatus::PendingReview->value)
-                        ->required()->native(true),
-                    Forms\Components\Placeholder::make('rejection')
-                        ->label(__('admin.words.form.rejection'))
-                        ->visible(fn (?Word $record): bool => filled($record?->image_rejection_reason))
-                        ->content(fn (?Word $record): string => (string) $record?->image_rejection_reason),
-                ]),
+            // Cột phải: giọng đọc; trạng thái và ba nút.
+            Forms\Components\Group::make([
+                Forms\Components\Section::make(__('admin.words.form.voice'))
+                    ->schema([
+                        Forms\Components\Placeholder::make('voice_gb')
+                            ->label(__('admin.words.form.voice_gb'))
+                            ->content(fn (?Word $record): HtmlString => self::voiceState($record, 'en-GB')),
+                        Forms\Components\Placeholder::make('voice_us')
+                            ->label(__('admin.words.form.voice_us'))
+                            ->content(fn (?Word $record): HtmlString => self::voiceState($record, 'en-US')),
+                        Forms\Components\Placeholder::make('voice_note')
+                            ->hiddenLabel()
+                            ->content(new HtmlString('<div class="mimi-note">'.e(__('admin.words.form.voice_note')).'</div>')),
+                    ]),
+                Forms\Components\Section::make(__('admin.words.form.status'))
+                    ->schema([
+                        Forms\Components\Select::make('status')
+                            ->label(__('admin.words.form.status'))
+                            ->options(Labels::options(WordStatus::class, 'word_status'))
+                            ->default(WordStatus::PendingReview->value)
+                            ->required()->native(true),
+                        Forms\Components\Placeholder::make('rejection')
+                            ->label(__('admin.words.form.rejection'))
+                            ->visible(fn (?Word $record): bool => filled($record?->image_rejection_reason))
+                            ->content(fn (?Word $record): string => (string) $record?->image_rejection_reason),
+                        Forms\Components\Actions::make([
+                            Forms\Components\Actions\Action::make('approve')
+                                ->label(__('admin.actions.approve'))
+                                ->color('success')
+                                ->visible(fn ($livewire): bool => $livewire instanceof EditRecord)
+                                ->action(fn ($livewire) => $livewire->approve()),
+                            Forms\Components\Actions\Action::make('save')
+                                ->label(__('admin.actions.save'))
+                                ->color('gray')
+                                ->action(fn ($livewire) => $livewire instanceof EditRecord ? $livewire->save() : $livewire->create()),
+                            Forms\Components\Actions\Action::make('reject')
+                                ->label(__('admin.actions.reject'))
+                                ->color('danger')
+                                ->visible(fn ($livewire): bool => $livewire instanceof EditRecord)
+                                ->modalHeading(__('admin.actions.reject'))
+                                ->modalSubmitActionLabel(__('admin.actions.reject_confirm'))
+                                ->form([
+                                    Forms\Components\Textarea::make('reason')
+                                        ->label(__('admin.actions.reject_reason'))
+                                        ->helperText(__('admin.actions.reject_reason_help'))
+                                        ->required()->minLength(3)->maxLength(1000),
+                                ])
+                                ->action(fn (array $data, $livewire) => $livewire->rejectImage($data['reason'])),
+                        ])->key('word_actions')->extraAttributes(['class' => 'mimi-actions']),
+                    ]),
+            ])->columnSpan(['lg' => 1]),
         ]);
+    }
+
+    private static function voiceState(?Word $record, string $locale): HtmlString
+    {
+        $ready = $record?->load('media')->hasVoice($locale) ?? false;
+
+        return new HtmlString('<div class="mimi-voice-state '.($ready ? 'is-ready' : 'is-missing').'">'
+            .e($ready ? __('admin.words.voice_yes') : __('admin.words.voice_no')).'</div>');
     }
 
     public static function table(Table $table): Table
@@ -206,23 +243,23 @@ class WordResource extends Resource
                     ->searchable(),
                 Tables\Columns\TextColumn::make('voice_gb')
                     ->label(__('admin.words.columns.voice_gb'))
-                    ->badge()
+                    ->weight('bold')
                     ->getStateUsing(fn (Word $record): string => $record->hasVoice('en-GB')
                         ? __('admin.words.voice_yes') : __('admin.words.voice_no'))
-                    ->color(fn (string $state): string => $state === __('admin.words.voice_yes') ? 'success' : 'gray'),
+                    ->color(fn (string $state): string => $state === __('admin.words.voice_yes') ? 'primary' : 'danger'),
                 Tables\Columns\TextColumn::make('license')
                     ->label(__('admin.words.columns.license'))
                     ->getStateUsing(fn (Word $record): string => $record->primaryImage() === null
                         ? __('admin.words.no_image')
                         : Labels::of($record->primaryImage()->license->license, 'license_short'))
-                    ->color(fn (Word $record): string => $record->primaryImage()?->license->clarityProblems() === [] ? 'gray' : 'warning'),
+                    ->color(fn (Word $record): ?string => $record->primaryImage()?->license->clarityProblems() === [] ? null : 'danger'),
                 Tables\Columns\TextColumn::make('status')
                     ->label(__('admin.words.columns.status'))
                     ->badge()
                     ->formatStateUsing(fn (WordStatus $state): string => Labels::of($state, 'word_status'))
                     ->color(fn (WordStatus $state): string => match ($state) {
-                        WordStatus::Approved => 'success',
-                        WordStatus::PendingReview => 'warning',
+                        WordStatus::Approved => 'primary',
+                        WordStatus::PendingReview => 'info',
                         WordStatus::NeedsFix => 'danger',
                         WordStatus::Hidden => 'gray',
                     }),

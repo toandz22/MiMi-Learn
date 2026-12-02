@@ -11,7 +11,6 @@ use App\Exceptions\ImageNotPublishable;
 use App\Filament\Resources\WordResource;
 use App\Models\Word;
 use Filament\Actions;
-use Filament\Forms;
 use Filament\Notifications\Notification;
 use Filament\Resources\Pages\EditRecord;
 use Illuminate\Database\Eloquent\Model;
@@ -32,29 +31,17 @@ class EditWord extends EditRecord
         return [
             Actions\Action::make('back')
                 ->label(__('admin.words.back'))
-                ->color('gray')
+                ->link()
                 ->url(WordResource::getUrl('index')),
-            Actions\Action::make('approve')
-                ->label(__('admin.actions.approve'))
-                ->color('success')
-                ->action(fn () => $this->approve()),
-            Actions\Action::make('reject')
-                ->label(__('admin.actions.reject'))
-                ->color('danger')
-                ->modalHeading(__('admin.actions.reject'))
-                ->modalSubmitActionLabel(__('admin.actions.reject_confirm'))
-                ->form([
-                    Forms\Components\Textarea::make('reason')
-                        ->label(__('admin.actions.reject_reason'))
-                        ->helperText(__('admin.actions.reject_reason_help'))
-                        ->required()->minLength(3)->maxLength(1000),
-                ])
-                ->action(function (array $data): void {
-                    app(RejectWordImage::class)->handle($this->record, $data['reason']);
-                    $this->refreshFormData(['status', 'rejection']);
-                    Notification::make()->success()->title(__('admin.notify.rejected'))->send();
-                }),
         ];
+    }
+
+    /** "Từ chối hình": ghi lý do, từ về `Cần sửa`. Gọi từ nút trong form (WordResource::form). */
+    public function rejectImage(string $reason): void
+    {
+        app(RejectWordImage::class)->handle($this->record, $reason);
+        $this->refreshFormData(['status', 'rejection']);
+        Notification::make()->success()->title(__('admin.notify.rejected'))->send();
     }
 
     protected function mutateFormDataBeforeFill(array $data): array
@@ -88,7 +75,7 @@ class EditWord extends EditRecord
     }
 
     /** "Duyệt và công khai": lưu những gì đang sửa trên màn rồi đặt trạng thái Đã duyệt (qua cùng kiểm tra giấy phép). */
-    private function approve(): void
+    public function approve(): void
     {
         $this->data['status'] = WordStatus::Approved->value;
         $this->save(shouldRedirect: false, shouldSendSavedNotification: false);
@@ -105,12 +92,10 @@ class EditWord extends EditRecord
         return __('admin.words.saved');
     }
 
+    /** Các nút Lưu, Duyệt, Từ chối nằm trong thẻ Trạng thái của form (thiết kế I3). */
     protected function getFormActions(): array
     {
-        return [
-            $this->getSaveFormAction()->label(__('admin.actions.save')),
-            $this->getCancelFormAction()->label(__('admin.words.cancel')),
-        ];
+        return [];
     }
 
     protected function getRedirectUrl(): ?string
