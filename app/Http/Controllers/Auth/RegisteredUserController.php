@@ -24,7 +24,7 @@ class RegisteredUserController extends Controller
 
     /**
      * Tạo tài khoản cô giáo, gửi email xác nhận, rồi đưa tới màn "kiểm tra email".
-     * (A5 làm quen lần đầu thuộc P1.02, chưa có.)
+     * Sau khi xác nhận email, cô chưa làm quen sẽ được chuyển tới A5 (middleware `onboarded`).
      */
     public function store(RegisterRequest $request, RegisterTeacher $registerTeacher): RedirectResponse
     {

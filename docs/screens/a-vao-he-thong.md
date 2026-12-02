@@ -17,6 +17,7 @@ Phase 1: P1.01 (A2, A3, A4, xác nhận email), P1.02 (A1, A5). Layout 1280px; *
 - **Hành vi:** `Đăng nhập`→A2; `Bắt đầu miễn phí`/`Dùng thử`→A3; `Xem bé chơi thử`→màn chơi demo (F4, bản không cần link thật `[Suy ra]`).
 - **Nội dung cần chú ý:** mô tả nhắc “AI soạn bài” — **AI là tùy chọn (Phase 4)**; khi chưa có AI phải ẩn/ghi “sắp có”, không hứa tính năng chưa có `[Suy ra]`. Thẻ TV đã gắn “Phiên bản sau”, giữ nhãn đó.
 - **Dữ liệu cần:** không (tĩnh).
+- **Đã làm ở P1.02:** `/` (`pages/welcome.tsx`) đủ các khối trên, có thẻ `title`, `description`, Open Graph. Chỉ 2 thẻ ở "Chơi ở nhà" (không có thẻ TV). Thẻ "AI soạn bài, cô duyệt" gắn nhãn `Sắp có` và nói rõ tạo bài không bắt buộc dùng AI; thẻ "Game và phiếu bài tập" ghi phiếu in "sẽ có sau" (Phase 2). Menu: `Tính năng`, `Cách hoạt động`, `Chơi ở nhà`. `Xem bé chơi thử` → `/demo`, trang "Sắp có" công khai (màn chơi thử làm ở P1.12). Cô đã đăng nhập thấy nút `Vào trang tổng quan` thay cho `Đăng nhập`/`Dùng thử`. `Điều khoản · Quyền riêng tư · Nguồn hình ảnh` ở chân trang tạm là chữ giữ chỗ, chưa là liên kết (trang H3 chưa có). Điện thoại: dải liên kết neo xuống hàng riêng, không sticky.
 
 ## A2. Đăng nhập — `A2-DangNhap` · 1280×800 · Phase 1
 
@@ -24,7 +25,7 @@ Phase 1: P1.01 (A2, A3, A4, xác nhận email), P1.02 (A1, A5). Layout 1280px; *
 - **Thành phần:** nửa trái (nền xanh ngọc nhạt): logo, “Soạn bài tiếng Anh cho bé trong vài phút”, mô tả, 4 ô hình minh họa (mèo, chó, táo, cá), “Miễn phí cho cô giáo trong giai đoạn đầu.” Nửa phải: H1 “Đăng nhập”, “Chào cô, mời cô vào soạn bài.”; ô `Email`; ô `Mật khẩu`; hộp kiểm `Ghi nhớ đăng nhập`; liên kết `Quên mật khẩu?`; nút `Đăng nhập`; “Chưa có tài khoản? `Đăng ký miễn phí`”; liên kết `Về trang giới thiệu`.
 - **Trạng thái:** mặc định; `[Suy ra]` lỗi sai email/mật khẩu (thông báo chung, không tiết lộ email có tồn tại), đang gửi, tài khoản bị khóa (I5), email chưa xác nhận.
 - **Đã làm ở P1.01:** mọi lý do thất bại (sai email, sai mật khẩu, tài khoản admin) cùng một thông báo; sai quá 5 lần/email (hoặc 20 lần/IP) trong 5 phút thì khóa tạm, báo số giây chờ. Cô bị khóa chỉ được báo "bị khóa" khi nhập đúng mật khẩu. Email chưa xác nhận: vẫn đăng nhập được nhưng bị chuyển tới màn "Cô kiểm tra email nhé" (xem mục cuối).
-- **Hành vi:** thành công → B1 (nếu chưa làm quen → A5 `[Suy ra]`). Admin có luồng đăng nhập riêng vào `/admin` (không dùng trang này).
+- **Hành vi:** thành công → B1 (nếu chưa làm quen → A5 `[Suy ra]`, đã làm ở P1.02). Admin có luồng đăng nhập riêng vào `/admin` (không dùng trang này).
 - **Dữ liệu:** `users` (email, mật khẩu, `role=teacher`, `locked_at`, `email_verified_at`).
 
 ## A3. Đăng ký giáo viên — `A3-DangKy` · 1280×900 · Phase 1
@@ -56,3 +57,4 @@ H1 "Cô kiểm tra email nhé", biểu tượng thư, "Mình đã gửi link xá
 - **Hành vi:** bước 1 cho phép nhiều nhóm; `Bỏ qua` ở bước 2 vẫn sang bước 3. Có thể thoát giữa chừng `[Suy ra]`.
 - **Dữ liệu:** lưu nhóm tuổi ưa thích của cô (`users.preferred_age_bands` `[Suy ra]`); tạo `classrooms` đầu tiên.
 - **Lưu ý:** văn bản bước 3 nhắc AI — như A1, ẩn khi AI chưa có (Phase 4).
+- **Đã làm ở P1.02:** `/onboarding` (`pages/onboarding.tsx`). Máy chủ giữ bước: chưa lưu nhóm tuổi → bước 1 (bật sẵn 5–7); đã lưu → bước 2 (tải lại không mất chỗ); xong bước 2 → bước 3 ở `/onboarding/done`. Bước 1 lưu `users.preferred_age_bands` (bắt buộc ≥ 1 nhóm). Bước 2 tạo lớp thật (P1.03) với nhóm tuổi đầu tiên cô chọn, danh sách bé để trống; `Bỏ qua` không tạo lớp; cả hai đều đặt `users.onboarded_at`. Bước 3 đổi câu: bỏ "bằng AI, từ thư viện" (AI Phase 4, thư viện chung Phase 3), `Tạo bài đầu tiên` tạm trỏ trang "Sắp có" (`/activities`). Middleware `onboarded` chuyển cô chưa làm quen từ mọi trang của cô (tổng quan, lớp, từ, bài…) về `/onboarding`; trang Cài đặt không bị chuyển. Cô đã làm quen vào `/onboarding` và các thao tác ghi của nó thì về tổng quan. Chưa có nút "thoát giữa chừng" (cô cần `Tiếp tục` rồi `Bỏ qua`, hoặc đăng xuất).

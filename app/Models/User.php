@@ -23,7 +23,7 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     use HasFactory, Notifiable;
 
     /**
-     * Các cột cho gán hàng loạt. KHÔNG có `role` và `locked_at`: vai trò chỉ gán tường minh
+     * Các cột cho gán hàng loạt. KHÔNG có `role`, `locked_at`, `onboarded_at`: vai trò chỉ gán tường minh
      * (seeder/lệnh artisan), để không ai tự nâng quyền admin qua form đăng ký.
      *
      * @var list<string>
@@ -60,6 +60,8 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
             'default_voice_gender' => VoiceGender::class,
             'default_speech_rate' => SpeechRate::class,
             'locked_at' => 'datetime',
+            'preferred_age_bands' => 'array',
+            'onboarded_at' => 'datetime',
         ];
     }
 
@@ -74,6 +76,12 @@ class User extends Authenticatable implements FilamentUser, MustVerifyEmail
     public function isAdmin(): bool
     {
         return $this->role === UserRole::Admin;
+    }
+
+    /** Cô đã đi hết màn làm quen (A5) chưa. */
+    public function hasOnboarded(): bool
+    {
+        return $this->onboarded_at !== null;
     }
 
     public function isTeacher(): bool
