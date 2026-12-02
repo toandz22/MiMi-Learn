@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\EnsureTeacher;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,11 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             HandleInertiaRequests::class,
             AddLinkHeadersForPreloadedAssets::class,
+        ]);
+
+        // Khu vực của cô giáo: ->middleware(['auth', 'verified', 'teacher'])
+        $middleware->alias([
+            'teacher' => EnsureTeacher::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

@@ -1,63 +1,82 @@
-// Components
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { LoaderCircle, Mail } from 'lucide-react';
+import { FormEventHandler, useState } from 'react';
 
-import InputError from '@/components/input-error';
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
+import AuthLink from '@/components/auth/auth-link';
+import { Button, Input } from '@/components/mimi';
+import { fmt, lang } from '@/lang';
 import AuthLayout from '@/layouts/auth-layout';
+import { authMimi } from '@/lib/auth-mimi';
 
-export default function ForgotPassword({ status }: { status?: string }) {
-    const { data, setData, post, processing, errors } = useForm({
-        email: '',
+/**
+ * A4. Quên mật khẩu, hai trạng thái: (1) chưa gửi, (2) đã gửi.
+ * Trạng thái (2) LUÔN hiện khi server nhận yêu cầu, dù email có tồn tại hay không (không lộ email đã đăng ký).
+ */
+export default function ForgotPassword() {
+    const t = lang.auth.forgot;
+    const [sentTo, setSentTo] = useState<string | null>(null);
+    const { data, setData, post, processing, errors } = useForm<{ email: string }>({ email: '' });
+
+    const mimi = authMimi({
+        greeting: lang.auth.mimi.greetForgot,
+        processing,
+        hasErrors: Object.keys(errors).length > 0,
+        done: sentTo !== null,
     });
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
-
-        post(route('password.email'));
+        post(route('password.email'), {
+            onSuccess: () => setSentTo(data.email.trim()),
+        });
     };
 
-    return (
-        <AuthLayout title="Forgot password" description="Enter your email to receive a password reset link">
-            <Head title="Forgot password" />
+    if (sentTo !== null) {
+        return (
+            <AuthLayout title={t.sentTitle} {...mimi}>
+                <Head title={t.pageTitle} />
 
-            {status && <div className="mb-4 text-center text-sm font-medium text-green-600">{status}</div>}
-
-            <div className="space-y-6">
-                <form onSubmit={submit}>
-                    <div className="grid gap-2">
-                        <Label htmlFor="email">Email address</Label>
-                        <Input
-                            id="email"
-                            type="email"
-                            name="email"
-                            autoComplete="off"
-                            value={data.email}
-                            autoFocus
-                            onChange={(e) => setData('email', e.target.value)}
-                            placeholder="email@example.com"
-                        />
-
-                        <InputError message={errors.email} />
-                    </div>
-
-                    <div className="my-6 flex items-center justify-start">
-                        <Button className="w-full" disabled={processing}>
-                            {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                            Email password reset link
-                        </Button>
-                    </div>
-                </form>
-
-                <div className="text-muted-foreground space-x-1 text-center text-sm">
-                    <span>Or, return to</span>
-                    <TextLink href={route('login')}>log in</TextLink>
+                <div className="flex flex-col items-start gap-6">
+                    <span className="bg-mimi-pink-50 text-mimi-link-hover flex size-16 items-center justify-center rounded-full">
+                        <Mail className="size-8" aria-label={t.mailIcon} role="img" />
+                    </span>
+                    <p className="text-mimi-text-muted text-lg" role="status">
+                        {fmt(t.sentText, { email: sentTo })}
+                    </p>
+                    <Button asChild fullWidth>
+                        <Link href={route('login')}>{t.sentBack}</Link>
+                    </Button>
                 </div>
-            </div>
+            </AuthLayout>
+        );
+    }
+
+    return (
+        <AuthLayout title={t.title} description={t.description} {...mimi}>
+            <Head title={t.pageTitle} />
+
+            <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
+                <Input
+                    label={t.email}
+                    type="email"
+                    inputMode="email"
+                    autoComplete="email"
+                    autoFocus
+                    required
+                    value={data.email}
+                    onChange={(e) => setData('email', e.target.value)}
+                    error={errors.email}
+                />
+
+                <Button type="submit" fullWidth disabled={processing}>
+                    {processing && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+                    {t.submit}
+                </Button>
+
+                <p className="text-center text-base">
+                    <AuthLink href={route('login')}>{t.back}</AuthLink>
+                </p>
+            </form>
         </AuthLayout>
     );
 }

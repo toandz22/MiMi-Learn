@@ -5,40 +5,32 @@ declare(strict_types=1);
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Auth\ForgotPasswordRequest;
 use Illuminate\Http\RedirectResponse;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Password;
-use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Inertia\Response;
 
 class PasswordResetLinkController extends Controller
 {
     /**
-     * Show the password reset link request page.
+     * Màn A4: quên mật khẩu.
      */
-    public function create(Request $request): Response
+    public function create(): Response
     {
-        return Inertia::render('auth/forgot-password', [
-            'status' => $request->session()->get('status'),
-        ]);
+        return Inertia::render('auth/forgot-password');
     }
 
     /**
-     * Handle an incoming password reset link request.
-     *
-     * @throws ValidationException
+     * Gửi link đặt lại mật khẩu. LUÔN trả cùng một phản hồi dù email có tồn tại hay không
+     * (kể cả khi trình gửi báo "chờ đã"), để không lộ email nào đã đăng ký.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(ForgotPasswordRequest $request): RedirectResponse
     {
-        $request->validate([
-            'email' => 'required|email',
-        ]);
+        $request->ensureIsNotRateLimited();
 
-        Password::sendResetLink(
-            $request->only('email')
-        );
+        Password::sendResetLink($request->only('email'));
 
-        return back()->with('status', __('A reset link will be sent if the account exists.'));
+        return back()->with('status', __('passwords.sent'));
     }
 }

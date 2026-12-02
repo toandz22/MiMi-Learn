@@ -82,6 +82,12 @@
     --animate-mimi-breathe: mimi-breathe 3.2s ease-in-out infinite;
     --animate-mimi-zzz: mimi-zzz 2.4s ease-in infinite;
     --animate-mimi-toast: mimi-toast 0.3s ease-out;
+    /* Trang trí màn vào hệ thống (P1.01): `backwards` để phần tử chờ delay ở đúng vị trí đầu, không giữ transform sau khi xong. */
+    --animate-mimi-rise: mimi-rise 0.6s ease-out backwards;
+    --animate-mimi-enter-delayed: mimi-enter 0.55s ease-out backwards;
+    --animate-mimi-float: mimi-float 5s ease-in-out infinite;
+    --animate-mimi-twinkle: mimi-twinkle 2.6s ease-in-out infinite;
+    --animate-mimi-drift: mimi-drift 14s ease-in-out infinite;
 
     @keyframes mimi-shake {
         0%,
@@ -226,6 +232,45 @@
         100% {
             transform: translate(10px, -26px);
             opacity: 0;
+        }
+    }
+    @keyframes mimi-rise {
+        from {
+            transform: translateY(18px);
+            opacity: 0;
+        }
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+    @keyframes mimi-float {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0);
+        }
+        50% {
+            transform: translateY(-12px) rotate(5deg);
+        }
+    }
+    @keyframes mimi-twinkle {
+        0%,
+        100% {
+            transform: scale(0.7) rotate(0);
+            opacity: 0.55;
+        }
+        50% {
+            transform: scale(1.15) rotate(12deg);
+            opacity: 1;
+        }
+    }
+    @keyframes mimi-drift {
+        0%,
+        100% {
+            transform: translateX(0);
+        }
+        50% {
+            transform: translateX(28px);
         }
     }
     @keyframes mimi-toast {

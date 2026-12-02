@@ -23,4 +23,22 @@ describe('MimiMascot', () => {
         const { container } = render(<MimiMascot mood="happy" animated={false} />);
         expect(container.innerHTML).not.toContain('animate-mimi');
     });
+
+    it('crop="head": chỉ lộ đầu, khung thấp hơn khung đầy đủ', () => {
+        render(<MimiMascot crop="head" size={200} />);
+
+        const svg = screen.getByRole('img');
+        expect(svg).toHaveAttribute('data-crop', 'head');
+        expect(svg).toHaveAttribute('height', '118');
+    });
+
+    it('coverEyes: đánh dấu che mắt và không vẽ mắt', () => {
+        const { container, rerender } = render(<MimiMascot coverEyes />);
+        expect(screen.getByRole('img')).toHaveAttribute('data-cover-eyes', 'true');
+        expect(container.querySelectorAll('ellipse[rx="19"]')).toHaveLength(2);
+
+        rerender(<MimiMascot />);
+        expect(screen.getByRole('img')).not.toHaveAttribute('data-cover-eyes');
+        expect(container.querySelectorAll('ellipse[rx="19"]')).toHaveLength(0);
+    });
 });
