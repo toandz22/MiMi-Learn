@@ -22,6 +22,12 @@ Route: `/play/{token}` (token trong link lớp). Đây là **bundle React riêng
 - Ngôi sao tích lũy ở góc (`starCount`), hiệu ứng `pop` khi tăng.
 - Phản hồi đúng/sai, Mimi, bong bóng thoại, confetti — xem `../design-system.md`.
 - **Ghi attempt**; **gửi lại khi mất mạng** (mất mạng 10 giây vẫn lưu được kết quả); **tải trước hình và âm thanh** của bài; chấm điểm ở máy chủ (đáp án đúng không nằm trong gói client trước khi chấm `[theo PRD]`; canvas demo chấm trong client chỉ để minh họa).
+- **Đã làm ở P1.07 (quyết định của Toàn: "dấu băm cục bộ + máy chủ chấm lại"):**
+  - Gói gửi máy bé KHÔNG chứa đáp án rõ. Mỗi câu có `salt` và `proof = sha256(salt:id ô đúng)`; máy bé băm ô vừa chạm rồi so để phản hồi tức thì (đúng/sai, Mimi), kể cả khi mất mạng. Điểm lưu DB do máy chủ **chấm lại từ bản chụp bài**, không tin cờ "đúng" nào từ máy bé. Giới hạn đã chấp nhận: người cố dò có thể thử từng ô (3–4 lựa chọn).
+  - Gửi kết quả: `PUT /play/{token}/attempts/{key}` gửi TOÀN BỘ trạng thái (các ô đã chạm theo thứ tự mỗi câu). Gửi lại/gửi trùng cho cùng kết quả (khóa lượt chơi unique, mỗi câu một dòng). Chưa gửi được thì giữ trong localStorage, thử lại 1s → 2s → 4s → 8s → 10s, gửi ngay khi có mạng lại, gửi bù ở lần mở sau. Mất mạng: chỉ báo nhẹ "Mạng đang chập chờn…", bé vẫn chơi tiếp.
+  - Lưu `attempt_answers`: `chosen` = ô chạm ĐẦU TIÊN, `is_correct` = ô đầu tiên có đúng không, `tries` = số lần chạm. `attempts.score` = số câu đúng ngay lần đầu, `total` = số câu của bài `[Suy ra]` (bé được thử lại không giới hạn nên "đúng" chỉ có nghĩa nếu tính lần đầu).
+  - Bố cục: một component, điện thoại một cột (Mimi nhỏ cạnh bong bóng), từ 1024px hai cột (Mimi ~270px bên trái). Nút `Tiếp`/`Xong` dính đáy màn để bé không phải cuộn. Laptop: các ô hình của N1 nằm trên một hàng (vừa màn 900px).
+  - Chế độ xem thử (D7): cùng khung, `mode = "preview"`, không bé, không endpoint, KHÔNG ghi attempt; có dòng "Đang xem thử: kết quả không được lưu." `[Suy ra]`.
 - Công tắc `Âm thanh` và `Hiệu ứng` (đầu màn); `prefers-reduced-motion` tắt hiệu ứng.
 - Tải bài < 60 giây trên 4G (P1.09); < 4 giây trên 4G/điện thoại đời thấp, Lighthouse di động ≥ 80 (P3.08).
 - Âm thanh phát từ **thao tác chạm của người dùng** (trình duyệt chặn tự phát); nút “Đưa cho con/Bắt đầu chơi” mở khóa âm thanh.
@@ -57,6 +63,7 @@ Route: `/play/{token}` (token trong link lớp). Đây là **bundle React riêng
 
 - **Mục đích:** nghe một từ, chạm hình đúng.
 - **Thành phần:** thanh tiến độ; sao; lời hướng dẫn “Nghe và chạm vào hình đúng”; **từ** (to) + IPA; nút nghe lại (có vòng sóng `ring`); 4 ô hình (mỗi ô có tên nghĩa nhỏ); bong bóng Mimi; nút `Tiếp`. Màn kết thúc: “Hoàn thành! Con đã nghe và chạm đúng {n} từ” + `Chơi lại` + “Dành cho bố mẹ: xem kết quả của con” (→F9).
+- **Lệch nguồn đã gặp ở P1.07:** F4 ghi "tiếng buzz" khi sai, còn `games.md` mô tả N1 "không có tiếng báo lỗi" (nhóm 2–4). P1.07 theo F4 (buzz nhẹ, công tắc Âm thanh tắt được); P2.08 sẽ quyết theo nhóm tuổi. Chờ Toàn chốt.
 - **Luật (từ mã canvas):**
   - Vào câu: **đọc từ tự động sau ~0,7s**.
   - **Chạm đúng:** ô đổi xanh ngọc (`alive`), các ô còn lại mờ 40%, đọc lại từ, Mimi `happy`, confetti, bong bóng “<từ> nghĩa là <nghĩa>! Giỏi quá!”, từ nhảy `dance`, hiện nút `Tiếp`.
