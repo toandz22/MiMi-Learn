@@ -6,6 +6,7 @@ import AuthLink from '@/components/auth/auth-link';
 import { Button, Input } from '@/components/mimi';
 import { fmt, lang } from '@/lang';
 import AuthLayout from '@/layouts/auth-layout';
+import { authMimi } from '@/lib/auth-mimi';
 
 /**
  * A4. Quên mật khẩu, hai trạng thái: (1) chưa gửi, (2) đã gửi.
@@ -16,6 +17,13 @@ export default function ForgotPassword() {
     const [sentTo, setSentTo] = useState<string | null>(null);
     const { data, setData, post, processing, errors } = useForm<{ email: string }>({ email: '' });
 
+    const mimi = authMimi({
+        greeting: lang.auth.mimi.greetForgot,
+        processing,
+        hasErrors: Object.keys(errors).length > 0,
+        done: sentTo !== null,
+    });
+
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
         post(route('password.email'), {
@@ -25,7 +33,7 @@ export default function ForgotPassword() {
 
     if (sentTo !== null) {
         return (
-            <AuthLayout title={t.sentTitle}>
+            <AuthLayout title={t.sentTitle} {...mimi}>
                 <Head title={t.pageTitle} />
 
                 <div className="flex flex-col items-start gap-6">
@@ -44,7 +52,7 @@ export default function ForgotPassword() {
     }
 
     return (
-        <AuthLayout title={t.title} description={t.description}>
+        <AuthLayout title={t.title} description={t.description} {...mimi}>
             <Head title={t.pageTitle} />
 
             <form className="flex flex-col gap-5" onSubmit={submit} noValidate>

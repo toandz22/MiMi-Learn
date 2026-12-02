@@ -25,6 +25,17 @@ export const auth = {
         logoLabel: 'Về trang giới thiệu',
     },
 
+    // Lời Mimi ở nửa trái (bong bóng thoại). Chữ đề xuất [Suy ra].
+    mimi: {
+        greetSignIn: 'Chào cô! Mimi đợi cô nãy giờ nè.',
+        greetSignUp: 'Cô ơi, vào soạn bài cùng Mimi nhé!',
+        greetForgot: 'Đừng lo, Mimi giúp cô lấy lại mật khẩu.',
+        ready: 'Sẵn sàng rồi! Cô bấm nút nha.',
+        oops: 'Ối, chưa được rồi. Cô xem lại giúp Mimi nhé!',
+        working: 'Cô đợi Mimi một chút nha…',
+        sent: 'Mimi đã gửi thư rồi nè!',
+    },
+
     login: {
         pageTitle: 'Đăng nhập',
         title: 'Đăng nhập',

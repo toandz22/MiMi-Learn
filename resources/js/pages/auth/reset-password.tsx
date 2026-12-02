@@ -1,6 +1,6 @@
 import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { FormEventHandler, useState } from 'react';
 
 import AuthLink from '@/components/auth/auth-link';
 import { Button, Input } from '@/components/mimi';
@@ -28,6 +28,8 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
         password: '',
         password_confirmation: '',
     });
+    // Mimi che mắt khi cô đang nhập mật khẩu.
+    const [hiding, setHiding] = useState(false);
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -37,7 +39,7 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
     };
 
     return (
-        <AuthLayout title={t.title} description={t.description}>
+        <AuthLayout title={t.title} description={t.description} coverEyes={hiding}>
             <Head title={t.pageTitle} />
 
             <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
@@ -53,6 +55,8 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
 
                 <Input
                     label={t.password}
+                    onFocus={() => setHiding(true)}
+                    onBlur={() => setHiding(false)}
                     type="password"
                     autoComplete="new-password"
                     minLength={8}
@@ -66,6 +70,8 @@ export default function ResetPassword({ token, email }: ResetPasswordProps) {
 
                 <Input
                     label={t.passwordConfirmation}
+                    onFocus={() => setHiding(true)}
+                    onBlur={() => setHiding(false)}
                     type="password"
                     autoComplete="new-password"
                     required

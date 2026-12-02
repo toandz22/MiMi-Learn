@@ -17,6 +17,10 @@ export type MimiMascotProps = {
     animated?: boolean;
     /** Ghi đè chữ mô tả cho trình đọc màn hình. */
     label?: string;
+    /** `head` = chỉ lộ đầu (cắt từ cằm xuống), dùng để Mimi ló đầu sau mép thẻ. Mặc định cả người. */
+    crop?: 'full' | 'head';
+    /** Hai tay che mắt (vd. lúc cô nhập mật khẩu: Mimi không nhìn trộm). */
+    coverEyes?: boolean;
     className?: string;
 };
 
@@ -105,8 +109,11 @@ function Mouth({ mood }: { mood: MimiMood }) {
 }
 
 /** Mimi, mèo hồng: SVG vẽ bằng code (placeholder, thay bằng bản vẽ chính thức khi có). */
-export function MimiMascot({ mood = 'idle', size = 160, animated = true, label, className }: MimiMascotProps) {
+export function MimiMascot({ mood = 'idle', size = 160, animated = true, label, crop = 'full', coverEyes = false, className }: MimiMascotProps) {
     const raised = mood === 'cheer';
+    // Cắt đầu: viền trên lấy cả tai (y=8), viền dưới ngay dưới miệng (y=126).
+    const viewBox = crop === 'head' ? '0 8 200 118' : '0 0 200 200';
+    const height = crop === 'head' ? Math.round((size * 118) / 200) : size;
 
     return (
         <svg
@@ -114,10 +121,12 @@ export function MimiMascot({ mood = 'idle', size = 160, animated = true, label, 
             data-mood={mood}
             role="img"
             aria-label={label ?? mimiLabels.mascot[mood]}
-            viewBox="0 0 200 200"
+            data-crop={crop}
+            data-cover-eyes={coverEyes || undefined}
+            viewBox={viewBox}
             width={size}
-            height={size}
-            className={cn('overflow-visible', className)}
+            height={height}
+            className={cn(crop === 'head' ? 'overflow-hidden' : 'overflow-visible', className)}
         >
             <g className={animated ? bodyAnimation[mood] : undefined} style={originAt(100, 190)}>
                 {/* đuôi */}
@@ -167,7 +176,15 @@ export function MimiMascot({ mood = 'idle', size = 160, animated = true, label, 
                     <path d="M162 106 L184 108" />
                 </g>
 
-                <Eyes mood={mood} />
+                {coverEyes ? (
+                    // Hai chân trước đưa lên che mắt.
+                    <g fill={PINK} stroke={PINK_DARK} strokeWidth={3}>
+                        <ellipse className="animate-mimi-pop" style={originAt(76, 86)} cx={76} cy={86} rx={19} ry={14} />
+                        <ellipse className="animate-mimi-pop" style={originAt(124, 86)} cx={124} cy={86} rx={19} ry={14} />
+                    </g>
+                ) : (
+                    <Eyes mood={mood} />
+                )}
 
                 {/* mũi */}
                 <path d="M94 99 Q100 95 106 99 Q100 108 94 99 Z" fill={INK} />

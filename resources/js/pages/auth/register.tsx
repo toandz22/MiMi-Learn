@@ -1,11 +1,12 @@
 import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { FormEventHandler, useState } from 'react';
 
 import AuthLink from '@/components/auth/auth-link';
 import { Button, Checkbox, Input } from '@/components/mimi';
 import { lang } from '@/lang';
 import AuthLayout from '@/layouts/auth-layout';
+import { authMimi } from '@/lib/auth-mimi';
 
 type RegisterForm = {
     name: string;
@@ -25,6 +26,15 @@ export default function Register() {
         school: '',
         terms: false,
     });
+    // Mimi che mắt khi cô đang nhập mật khẩu.
+    const [hiding, setHiding] = useState(false);
+
+    const mimi = authMimi({
+        greeting: lang.auth.mimi.greetSignUp,
+        processing,
+        hasErrors: Object.keys(errors).length > 0,
+        ready: data.name.trim() !== '' && data.email.trim() !== '' && data.password.length >= 8 && data.terms,
+    });
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -34,7 +44,7 @@ export default function Register() {
     };
 
     return (
-        <AuthLayout title={t.title} description={t.description} panel="signUp">
+        <AuthLayout title={t.title} description={t.description} coverEyes={hiding} panel="signUp" {...mimi}>
             <Head title={t.pageTitle} />
 
             <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
@@ -61,6 +71,8 @@ export default function Register() {
 
                 <Input
                     label={t.password}
+                    onFocus={() => setHiding(true)}
+                    onBlur={() => setHiding(false)}
                     type="password"
                     autoComplete="new-password"
                     minLength={8}

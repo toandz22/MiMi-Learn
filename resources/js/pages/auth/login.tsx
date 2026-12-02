@@ -1,12 +1,13 @@
 import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
+import { FormEventHandler, useState } from 'react';
 
 import AuthLink from '@/components/auth/auth-link';
 import AuthNotice from '@/components/auth/auth-notice';
 import { Button, Checkbox, Input } from '@/components/mimi';
 import { lang } from '@/lang';
 import AuthLayout from '@/layouts/auth-layout';
+import { authMimi } from '@/lib/auth-mimi';
 
 type LoginForm = {
     email: string;
@@ -27,6 +28,10 @@ export default function Login({ status, canResetPassword }: LoginProps) {
         password: '',
         remember: false,
     });
+    // Mimi che mắt khi cô đang nhập mật khẩu.
+    const [hiding, setHiding] = useState(false);
+
+    const mimi = authMimi({ greeting: lang.auth.mimi.greetSignIn, processing, hasErrors: Object.keys(errors).length > 0 });
 
     const submit: FormEventHandler = (e) => {
         e.preventDefault();
@@ -36,7 +41,7 @@ export default function Login({ status, canResetPassword }: LoginProps) {
     };
 
     return (
-        <AuthLayout title={t.title} description={t.description} panel="signIn">
+        <AuthLayout title={t.title} description={t.description} coverEyes={hiding} panel="signIn" {...mimi}>
             <Head title={t.pageTitle} />
 
             <form className="flex flex-col gap-5" onSubmit={submit} noValidate>
@@ -57,6 +62,8 @@ export default function Login({ status, canResetPassword }: LoginProps) {
                 <div className="flex flex-col gap-2">
                     <Input
                         label={t.password}
+                        onFocus={() => setHiding(true)}
+                        onBlur={() => setHiding(false)}
                         type="password"
                         autoComplete="current-password"
                         required
