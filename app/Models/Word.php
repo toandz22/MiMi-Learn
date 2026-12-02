@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\AgeBand;
+use App\Enums\MediaType;
 use App\Enums\PartOfSpeech;
 use App\Enums\WordStatus;
 use App\Enums\WordVisibility;
@@ -36,6 +37,7 @@ class Word extends Model
         'status',
         'owner_id',
         'visibility',
+        'image_rejection_reason',
     ];
 
     protected function casts(): array
@@ -73,6 +75,24 @@ class Word extends Model
         return $this->belongsToMany(MediaAsset::class, 'word_media')
             ->withPivot(['is_primary', 'locale', 'voice', 'speed', 'source'])
             ->withTimestamps();
+    }
+
+    /**
+     * Hình chính của từ. Dùng quan hệ `media` đã nạp (nạp trước bằng with('media.license') để khỏi N+1).
+     */
+    public function primaryImage(): ?MediaAsset
+    {
+        return $this->media->first(
+            fn (MediaAsset $asset): bool => $asset->type === MediaType::Image && (bool) $asset->pivot->is_primary,
+        );
+    }
+
+    /** Từ đã có giọng đọc của locale này (en-GB hoặc en-US) chưa. */
+    public function hasVoice(string $locale): bool
+    {
+        return $this->media->contains(
+            fn (MediaAsset $asset): bool => $asset->type === MediaType::Audio && $asset->pivot->locale === $locale,
+        );
     }
 
     /** @return BelongsToMany<Activity, $this> */

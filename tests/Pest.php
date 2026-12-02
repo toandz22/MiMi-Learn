@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+use App\Enums\WordStatus;
+use App\Models\AssetLicense;
+use App\Models\MediaAsset;
+use App\Models\Word;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -49,4 +53,24 @@ expect()->extend('toBeOne', function () {
 function something()
 {
     // ..
+}
+
+/**
+ * Từ chung có sẵn một hình chính. Giấy phép mặc định là "tự tạo" có tác giả (rõ ràng).
+ *
+ * @param  array<string, mixed>  $word
+ * @param  array<string, mixed>  $license  Ghi đè thuộc tính giấy phép của hình.
+ */
+function commonWord(array $word = [], array $license = [], bool $withImage = true): Word
+{
+    $model = Word::factory()->create($word + ['status' => WordStatus::PendingReview]);
+
+    if ($withImage) {
+        $asset = MediaAsset::factory()->create([
+            'asset_license_id' => AssetLicense::factory()->create($license)->id,
+        ]);
+        $model->media()->attach($asset->id, ['is_primary' => true, 'source' => 'uploaded']);
+    }
+
+    return $model->refresh();
 }
