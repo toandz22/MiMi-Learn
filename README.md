@@ -51,6 +51,12 @@ php artisan migrate
 ```
 Phải `migrate` trước khi mở web: session và queue dùng bảng trong DB, chưa có bảng thì trang báo 500. Không commit file `.env`.
 
+Dữ liệu demo (100 từ, 1 lớp, 10 bé biệt danh, 1 admin, 1 cô giáo; chỉ cho máy dev):
+```
+php artisan migrate:fresh --seed     # CẢNH BÁO: xóa hết bảng trong DB đang trỏ tới rồi dựng lại
+```
+Tài khoản demo: `admin@mimi.test` và `teacher@mimi.test`, mật khẩu `password`. Seeder này tự từ chối chạy ở production. Chi tiết bảng: `docs/schema.md`.
+
 Test **không** đụng DB này: `phpunit.xml` ép dùng SQLite trong bộ nhớ.
 
 ## 4. Vhost Apache2

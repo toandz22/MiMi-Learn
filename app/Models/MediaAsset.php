@@ -1,0 +1,61 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Models;
+
+use App\Enums\MediaType;
+use Database\Factories\MediaAssetFactory;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+
+/**
+ * Ảnh hoặc âm thanh. Cột asset_license_id là NOT NULL ở DB nên không thể tạo media thiếu giấy phép.
+ */
+class MediaAsset extends Model
+{
+    /** @use HasFactory<MediaAssetFactory> */
+    use HasFactory;
+
+    protected $fillable = [
+        'type',
+        'disk',
+        'path',
+        'mime',
+        'size_bytes',
+        'width',
+        'height',
+        'duration_ms',
+        'owner_id',
+        'asset_license_id',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'type' => MediaType::class,
+        ];
+    }
+
+    /** @return BelongsTo<AssetLicense, $this> */
+    public function license(): BelongsTo
+    {
+        return $this->belongsTo(AssetLicense::class, 'asset_license_id');
+    }
+
+    /** @return BelongsTo<User, $this> */
+    public function owner(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'owner_id');
+    }
+
+    /** @return BelongsToMany<Word, $this> */
+    public function words(): BelongsToMany
+    {
+        return $this->belongsToMany(Word::class, 'word_media')
+            ->withPivot(['is_primary', 'locale', 'voice', 'speed', 'source'])
+            ->withTimestamps();
+    }
+}

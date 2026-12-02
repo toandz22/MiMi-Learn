@@ -19,7 +19,7 @@ Xem `prd.md` mục 1 và `CLAUDE.md`. Tóm tắt: link lớp qua Zalo, bé chọ
 | 7 | Chế độ chơi trong PRD | PRD bảng chế độ chơi liệt kê (b) “Cô điều khiển” Đợt 3, (c) phòng trực tiếp Đợt 5 | Đã hoãn cả hai | Bỏ khỏi phạm vi; `play_mode` chỉ `parent_link` |
 | 8 | Vị trí chữ “bước chọn từ” ở D1 | Hướng dẫn dự án: “D1: đưa bước chọn từ ngân hàng lên đầu” là việc **còn lại** | Kế hoạch P4: “D1 đã đưa bước chọn từ lên đầu ở Phase 1” | Canvas D1 hiện **chưa** có bước đó; coi là việc còn lại; thẻ “Tự chọn từ” là đường chính |
 | 9 | Nhắc “AI” ở trang chưa có AI | A1, A2, A5 quảng cáo “nhờ AI soạn bài” | AI là Phase 4 (tùy chọn) | Ẩn/ghi “sắp có” tới khi AI xong |
-| 10 | Tên bảng | PRD: `vocabulary_items`, `class_students` | Prompt P0.06: `words`, `students`, `classrooms` | Chốt khi làm P0.06, ghi vào `docs/schema.md` |
+| 10 | Tên bảng | PRD: `vocabulary_items`, `class_students` | Prompt P0.06: `words`, `students`, `classrooms` | **ĐÃ CHỐT ở P0.06** theo prompt: `words`, `students`, `classrooms` (thêm `word_media`). Xem `docs/schema.md` mục 4 (cần Toàn duyệt) |
 | 11 | Nơi repo | Bộ khởi động trước nói GitLab | CLAUDE.md/README: GitHub + GitHub Actions | Dùng GitHub (theo hướng dẫn mới nhất của Toàn) |
 | 12 | Quyết định đã chốt về giọng | PRD: “mặc định Anh–Anh; hỗ trợ thêm giọng khác” | Dự án: chọn Anh–Anh/Anh–Mỹ, nam/nữ, tốc độ, tự ghi âm | Dùng bản dự án; Anh–Anh là mặc định; Anh–Mỹ ở Phase 2 (TTS) |
 
