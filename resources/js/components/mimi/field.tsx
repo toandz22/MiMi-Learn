@@ -33,7 +33,7 @@ export function Field({ id, label, hideLabel, hint, error, className, children }
                 </p>
             )}
             {error && (
-                <p id={`${id}-error`} className="text-mimi-wrong-ink animate-mimi-shake text-sm font-bold">
+                <p id={`${id}-error`} className="text-mimi-wrong-ink animate-mimi-shake text-sm font-bold whitespace-pre-line">
                     {error}
                 </p>
             )}

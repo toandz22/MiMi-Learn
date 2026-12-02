@@ -1,14 +1,16 @@
-import AppLogoIcon from './app-logo-icon';
+import { usePage } from '@inertiajs/react';
 
+import { MimiMascot } from '@/components/mimi';
+import { type SharedData } from '@/types';
+
+/** Logo trên thanh bên của cô: Mimi nhỏ + tên sản phẩm. */
 export default function AppLogo() {
+    const { name } = usePage<SharedData>().props;
+
     return (
         <>
-            <div className="bg-sidebar-primary text-sidebar-primary-foreground flex aspect-square size-8 items-center justify-center rounded-md">
-                <AppLogoIcon className="size-5 fill-current text-white dark:text-black" />
-            </div>
-            <div className="ml-1 grid flex-1 text-left text-sm">
-                <span className="mb-0.5 truncate leading-none font-semibold">Laravel Starter Kit</span>
-            </div>
+            <MimiMascot size={36} animated={false} label="" />
+            <span className="text-mimi-text truncate text-xl font-extrabold">{name}</span>
         </>
     );
 }
