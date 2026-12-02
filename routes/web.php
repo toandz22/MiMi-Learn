@@ -20,6 +20,13 @@ Route::get('design-system', function () {
     return Inertia::render('design-system');
 })->name('design-system');
 
+// Trang thử giọng đọc (P1.06): chỉ dành cho môi trường local, nơi khác trả 404.
+Route::get('dev/speech', function () {
+    abort_unless(app()->environment('local'), 404);
+
+    return Inertia::render('dev/speech');
+})->name('dev.speech');
+
 // Khu vực của cô giáo: phải đăng nhập, đã xác nhận email, và là tài khoản teacher.
 Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
     // B1
