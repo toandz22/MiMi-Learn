@@ -1,0 +1,108 @@
+# F. Phụ huynh và bé chơi (không cần tài khoản)
+
+Phase 1 (P1.07 khung chạy game, P1.09 năm trò đầu, P1.12 màn phụ huynh và bé): F1–F9 và bản laptop F1L–F9L. Phase 2: F10 bản đồ chặng, phản hồi theo tuổi (P2.08), thêm trò (P2.07). Phase 3: 5 trò cuối (P3.06), hiệu năng (P3.08).
+
+**Một bản responsive**: điện thoại **390×844** (F1–F10) và laptop **1440×900** (F1L–F10L, bố cục lại cho màn rộng). Cùng logic, cùng component, **không làm hai bản code riêng** (quyết định đã chốt). Việc còn lại “Làm bản laptop cho F1–F9” theo hướng dẫn dự án: **canvas hiện đã có F1L–F10L**; việc là dựng code responsive khớp cả hai khung.
+
+Route: `/play/{token}` (token trong link lớp). Đây là **bundle React riêng**, mỗi trò một chunk (lazy), chỉ CSS/SVG/Web Audio (máy yếu, trình duyệt trong Zalo). Không script quảng cáo/theo dõi bên thứ ba. Chơi toàn màn hình, không link ra ngoài, không quảng cáo, không thoát nhầm.
+
+## Bố cục laptop so với điện thoại (từ canvas)
+
+| | Điện thoại 390px | Laptop 1440px |
+|---|---|---|
+| Khung | Một cột; Mimi trên, thẻ câu hỏi, đáp án, nút | Hai cột: **cột trái ~340px** (Mimi lớn ~270px + bong bóng thoại), **cột phải** là câu hỏi và đáp án; thanh tiến độ rộng tối đa ~760px ở giữa |
+| Đầu trang | Logo, “Bé: <tên>”, ngôi sao | Logo, ngôi sao, nút âm thanh/hiệu ứng (46px tròn), “Bé: <tên>” |
+| Cổng phụ huynh | Một cột | Hai thẻ cạnh nhau (kết quả | từ cần ôn + nút) |
+| Cỡ nút | cao 58px | cao 68px, chữ 21px |
+| Focus | — | viền focus 4px `#3D0F26` |
+
+## Khung chạy trò chơi dùng chung (P1.07)
+
+- Luồng câu hỏi: lần lượt từng câu/thẻ; thanh tiến độ trên cùng (mỗi câu một đoạn, đoạn đã xong màu xanh ngọc `#64BBB8`, chưa xong màu trắng).
+- Ngôi sao tích lũy ở góc (`starCount`), hiệu ứng `pop` khi tăng.
+- Phản hồi đúng/sai, Mimi, bong bóng thoại, confetti — xem `../design-system.md`.
+- **Ghi attempt**; **gửi lại khi mất mạng** (mất mạng 10 giây vẫn lưu được kết quả); **tải trước hình và âm thanh** của bài; chấm điểm ở máy chủ (đáp án đúng không nằm trong gói client trước khi chấm `[theo PRD]`; canvas demo chấm trong client chỉ để minh họa).
+- Công tắc `Âm thanh` và `Hiệu ứng` (đầu màn); `prefers-reduced-motion` tắt hiệu ứng.
+- Tải bài < 60 giây trên 4G (P1.09); < 4 giây trên 4G/điện thoại đời thấp, Lighthouse di động ≥ 80 (P3.08).
+- Âm thanh phát từ **thao tác chạm của người dùng** (trình duyệt chặn tự phát); nút “Đưa cho con/Bắt đầu chơi” mở khóa âm thanh.
+
+## F1. Phụ huynh mở link từ Zalo — `Parent` / `F1L-PhuHuynh` · Phase 1
+
+- **Mục đích:** phụ huynh thấy bài, chọn tên con.
+- **Thành phần:** nhãn “Bài tập từ cô giáo · Lớp [Tên lớp]”; tên bài (“Con vật quanh em”), “8 từ mới”, “Khoảng 5 phút”, “Hạn: [ngày]”; Mimi + bong bóng (“Con tên gì ạ? Chạm vào tên của con nhé!”; “Zzz… Chạm tên con để Mimi dậy nhé!” khi ngủ; sau khi chọn: “Chào <tên>! Mimi sẵn sàng rồi!”); lưới tên bé (avatar chữ cái + tên + chấm màu); nút **`Đưa cho con`** (vô hiệu khi chưa chọn: “Chọn tên con trước”); “Bấm nút rồi đưa điện thoại cho con. Nhớ bật tiếng nhé.”; “Không tìm thấy tên con? Nhờ cô thêm vào lớp.” Laptop: “Con tên gì ạ? Chạm vào tên của con”, “Bấm nút rồi đưa máy cho con”.
+- **Hành vi:** chọn tên → Mimi `happy` + đọc “Hello <tên>” (speechSynthesis); `Đưa cho con` → F3. **Chọn từ danh sách lớp, không có ô gõ.** Hiện thông báo quyền riêng tư ngắn lần đầu và đồng ý (PRD mục 8) `[chưa có trên canvas; Suy ra]`. Link sai/hết hạn/thu hồi → F2.
+- **Dữ liệu:** `assignments` (qua token) → snapshot (tên bài, số từ, hạn), `students` của lớp (chỉ `display_name`, `id`). Không tên bé trong URL.
+
+## F2. Link hết hạn hoặc đã thu hồi — `F2-LinkHetHan` / `F2L` · Phase 1
+
+- **Thành phần:** Mimi ngủ; “Link này đã hết hạn”; “Cô giáo cần gửi lại link mới vào nhóm Zalo. Bố mẹ nhắn cô giúp con nhé.”; nút `Thử mở lại`; chú thích “Thông báo này cũng hiện khi cô giáo đã thu hồi link hoặc link bị nhập sai.”
+- **Hành vi:** **một thông báo chung cho mọi lỗi token** (không tiết lộ nguyên nhân); giới hạn tốc độ.
+
+## F3. Sẵn sàng chơi (bật tiếng) — `F3-BatDau` / `F3L` · Phase 1
+
+- **Thành phần:** “Bé: <tên>”; Mimi + bong bóng (“Chào <tên>!”, khi chạm Mimi: “Hello! Mimi đây!”); “Sẵn sàng chưa, <tên>?”; “8 từ mới · khoảng 5 phút”; nhắc “Bố mẹ bật tiếng giúp con. Nếu điện thoại đang để chế độ im lặng, con sẽ không nghe được từ.” (iPhone: công tắc im lặng tắt âm web); **chip “Phong cách: <tên style> · Đổi”** (→F3b; mới 2026-12-02); nút `Bắt đầu chơi`; `Đổi tên bé` (→F1).
+- **Hành vi:** mở màn → đọc “Hello” (sau ~0,5s) + Mimi `happy`; chạm Mimi → “Hello! I am Mimi” + confetti. `Bắt đầu chơi` → vào trò đầu (hoặc F10 nếu 5–7 tuổi dùng bản đồ chặng). **Mở khóa audio ở lần chạm này.** Phát hiện máy không có giọng → báo nhẹ, không treo (P1.06).
+
+## F3b. Bé chọn phong cách — `F3S-ChonPhongCach` (390×844) / `F3SL-ChonPhongCach` (1440×900) · Phase 2 (cùng P2.09)
+
+- **Nguồn:** câu hỏi của Toàn (2026-12-02): “phong cách có thể do bé lựa chọn được không?” → **Được.** Cô chọn tập style cho phép ở D6; bé chọn một trong số đó. Bản đầu (Phase 1) chỉ có 2 style (Mimi, Rừng xanh) nên màn này **chỉ cần khi cô bật từ 2 style trở lên**; nếu cô chỉ bật 1 style hoặc tắt `Cho bé tự chọn style`, ẩn chip “Phong cách” ở F3.
+- **Vào từ:** chip “Phong cách: … Đổi” ở F3. **Ra:** `Chơi thôi, <style>` (→F10 hoặc trò đầu), `Quay lại` (→F3).
+- **Thành phần (điện thoại):** nút `Quay lại`; nhãn tên bé; Mimi nhỏ; “<tên> thích phong cách nào?” + “Chạm vào một hình. Mimi nhớ cho lần sau.”; lưới 2 cột các **style cô đã bật** (mẫu 5: Mimi hồng và xanh, Rừng xanh, Đại dương, Nông trại, Khủng long), mỗi ô có **xem trước nhỏ** (nền + 4 ô đáp án đúng hình dạng style), tên style, dấu tích hồng ở ô đang chọn, nhãn “Cô chọn sẵn” ở style mặc định; nút `Chơi thôi, <style>`.
+- **Thành phần (laptop):** cột trái lưới 3 cột; **cột phải xem trước lớn** “Màn chơi của <tên> sẽ như vầy” (khung điện thoại 250×430, đổi theo style đang chọn) + nút `Chơi thôi`.
+- **Hành vi:** chạm ô → chọn (một lựa chọn), xem trước đổi ngay; **không thể chọn style cô chưa bật** (không hiện); style ban đầu là style mặc định của bài hoặc style bé đã chọn lần trước. **Nhớ theo tên bé**: lưu `students.preferred_style` (chỉ là khóa style, không dữ liệu cá nhân); mở link lần sau tự áp lại. Bé chọn trước khi chơi, không đổi giữa chừng một ván (giảm rối). Đổi style **không đổi câu hỏi hay logic chấm điểm**. Nếu style bé nhớ không còn trong tập cô bật (cô đã tắt), dùng style mặc định.
+- **Khả năng tiếp cận:** mỗi ô là nút thật có `aria-pressed`; tên style hiện bằng chữ, không chỉ bằng màu; đích chạm ≥ 44px; trẻ chưa đọc được nhận biết bằng hình xem trước (**không dựa vào chữ**); `[Suy ra]` có thể đọc tên style bằng speechSynthesis khi chạm.
+- **Dữ liệu:** `activities.allowed_styles`, `activities.visual_style` (mặc định), `assignments` (cờ cho phép chọn), `students.preferred_style`.
+
+## F4. Bé chơi: nghe và chạm — `Play` / `F4L-NgheVaCham` · Phase 1 (trò N1)
+
+- **Mục đích:** nghe một từ, chạm hình đúng.
+- **Thành phần:** thanh tiến độ; sao; lời hướng dẫn “Nghe và chạm vào hình đúng”; **từ** (to) + IPA; nút nghe lại (có vòng sóng `ring`); 4 ô hình (mỗi ô có tên nghĩa nhỏ); bong bóng Mimi; nút `Tiếp`. Màn kết thúc: “Hoàn thành! Con đã nghe và chạm đúng {n} từ” + `Chơi lại` + “Dành cho bố mẹ: xem kết quả của con” (→F9).
+- **Luật (từ mã canvas):**
+  - Vào câu: **đọc từ tự động sau ~0,7s**.
+  - **Chạm đúng:** ô đổi xanh ngọc (`alive`), các ô còn lại mờ 40%, đọc lại từ, Mimi `happy`, confetti, bong bóng “<từ> nghĩa là <nghĩa>! Giỏi quá!”, từ nhảy `dance`, hiện nút `Tiếp`.
+  - **Chạm sai:** ô rung + đỏ, Mimi `oops`, tiếng buzz, **đọc lại từ sau 0,7s**, bong bóng “Ồ, chưa đúng. Nghe lại rồi thử nữa nhé!”. Được thử lại không giới hạn.
+  - **Sai ≥ 2 lần:** ô đáp án đúng **nhấp nháy** (`hintp`) + “Mimi gợi ý nè, hình đang nhấp nháy!”.
+  - **Sao:** đúng ngay lần 1 → **3 sao**; sau 1 lần sai → 2; sau ≥ 2 lần sai → 1.
+  - Thứ tự đáp án trong mỗi câu có thể trộn (cài đặt D6).
+  - Bong bóng khi Mimi ngủ: “Zzz… Mimi buồn ngủ. Bé chạm hình đi!”.
+- **Phản hồi theo tuổi (P2.08):** luật “sao” này là bản demo; nhóm 2–4 **không điểm thua**, không đỏ gắt `[theo games.md]`.
+
+## F5. Bé chơi: ghép từ với hình — `F5-GhepCap` / `F5L` · Phase 1 (trò M1)
+
+- **Thành phần:** “Nối từ với hình đúng” (laptop: “chạm một từ, rồi chạm hình của nó”); cột từ (cat, dog, fish) và cột hình (đã xáo); sao, tiến độ 3 đoạn, nút `Xong`.
+- **Luật:** **chạm một từ trước** (từ được chọn đổi màu xanh ngọc, đọc từ); rồi **chạm hình**. Đúng: cả hai đổi xanh ngọc, đọc từ, Mimi `happy`, cặp khóa. Sai: hình rung + đỏ, `oops`, đọc lại từ sau 0,7s. Chưa chọn từ mà chạm hình: không làm gì (Mimi nhắc “Chạm vào một từ trước nhé!”). Sai ≥ 2: hình đúng của từ đang chọn nhấp nháy (“Mimi gợi ý: hình đang nhấp nháy là của từ bé chọn đó!”). **Sao:** cặp đúng ngay lần 1 = 3, sau đó = 2. Xong cả 3 → confetti kéo dài, hiện `Xong` (→F8).
+- **Chạm để chọn, chạm để đặt — không kéo thả.**
+
+## F6. Bé chơi: thẻ học từ (chạm để lật) — `F6-TheHocTu` / `F6L` · Phase 1 (trò N2)
+
+- **Thành phần:** “Chạm vào thẻ để lật” / “Đây là con gì?” / “Chạm để lật thẻ”; thẻ lớn (mặt trước: hình; mặt sau: từ + IPA + nghĩa); nút `Nghe lại`, `Thẻ tiếp`, `Xong` (thẻ cuối).
+- **Luật:** **không chấm điểm** (nhưng sao +1 khi lật). Chạm thẻ → lật 3D (`rotateY(180°)`), đọc từ, Mimi “Nói theo Mimi nào: <từ>!”. Chạm lần nữa lật lại. `Thẻ tiếp` mờ (55%) khi chưa lật; bấm khi chưa lật → Mimi `oops`, rung nhẹ (nhắc lật trước). Thẻ mới vào bằng `cardin`. Thẻ cuối đã lật → `Xong` + confetti (→F8).
+
+## F7. Bé chơi: đúng hay sai — `F7-DungSai` / `F7L` · Phase 1 (trò M6)
+
+- **Thành phần:** “Hình và từ có khớp nhau không?”; thẻ hình + **từ**; hai nút lớn `Đúng` / `Sai`; sao; `Tiếp`/`Xong`.
+- **Luật (có thử lại 1 lần):** chọn đúng → thẻ xanh ngọc, “Đúng rồi! …”; nếu cặp *không khớp* thì Mimi giải thích (“Đây là con chó (dog), không phải fish!”). Chọn sai lần 1 → `retry`: “Chưa đúng. Bé thử lại một lần nữa nhé!”. Sai lần 2 → **hiện đáp án** (`reveal`) kèm giải thích. **Sao:** đúng ngay = 3, sau thử lại = 2.
+
+## F8. Hoàn thành bài — `F8-HoanThanh` / `F8L` · Phase 1
+
+- **Thành phần:** Mimi nhảy; “Hoàn thành!”; “Con đã học 8 từ mới”; ngôi sao tổng; **“STICKER MỚI — Chú mèo vàng”**; nút `Về bản đồ` (→F10), `Chơi lại` (→F3); “Dành cho bố mẹ” + `Xem kết quả của con` (→F9).
+- **Hành vi:** vào màn → confetti + đọc “Well done”; chạm Mimi → “Hooray” + confetti. Nộp attempt ở bước này (nếu chưa) `[Suy ra]`. Sticker: gợi ý **mỗi bộ từ/bài có sticker** (xem F10) `[Suy ra]`.
+
+## F9. Cổng phụ huynh và kết quả của con — `F9-CongPhuHuynh` / `F9L` · Phase 1
+
+- **Mục đích:** chỉ phụ huynh xem kết quả (chặn bé bấm nhầm).
+- **Thành phần:** nhãn đen “Dành cho bố mẹ”. *Cổng:* “Bố mẹ trả lời giúp con nhé” / “Chọn đáp án đúng để xem kết quả.” / phép tính “7 + 5 = ?” / ba nút `10` `12` `14`; sai → “Chưa đúng, bố mẹ thử lại nhé.” *Sau khi qua:* thẻ “<tên bé> · <bài>”, **“7/8 từ đúng · 3:40”**; thẻ “Từ con nên ôn thêm” (hình + từ + IPA + nghĩa); “Cô giáo cũng xem được kết quả này. Hệ thống chỉ lưu tên gọi của con.”; nút `Chọn bé khác` (→F1), `Chơi lại` (→F3).
+- **Hành vi:** phép tính nên **ngẫu nhiên mỗi lần** (canvas cố định 7+5) `[Suy ra]`. Chỉ hiện nếu cô bật “Cho phụ huynh xem kết quả sau khi bé chơi” ở E1. Không tên bé trong URL.
+- **Dữ liệu:** `attempts` của bé trong phiên.
+
+## F10. Bản đồ chặng (nhóm 5–7) — `F10-BanDoChang` / `F10L` · Phase 2 (P2.08)
+
+- **Mục đích:** khung tiến độ gamified cho bé 5–7: một **bộ từ = một bản đồ 5 chặng**.
+- **Thành phần:** sao; nhãn “BỘ TỪ” + tên (“Con vật quanh em”); dòng phụ (“Chặng 2 trên 5 · Mimi đang đợi bé!”); đường đi với **5 nút**: `1 Làm quen từ` (thẻ học từ F6) → `2 Nghe và chạm` (F4) → `3 Ghép cặp` (F5) → `4 Đúng hay sai` (F7) → `5 Rương quà` (F8, to hơn); nút đã xong ✓ (xanh ngọc), nút hiện tại (hồng, nhấp nháy), nút chưa mở (xám, khóa); **Mimi đi** tới chặng hiện tại (animation 0,9s); “Sticker của bé” (hàng sticker: mèo, chó, táo, cá, cúp; chưa có thì “?”); thanh tiến độ (0/24/50/76/100%).
+- **Hành vi:** chạm nút mở → vào chặng; chạm nút khóa → không làm gì (hoặc Mimi lắc). Hoàn thành chặng → mở chặng kế + Mimi di chuyển + sao +3 + sticker. Xong cả 5 → “Bé đã hoàn thành cả 5 chặng!”. **Nút “Xem thử: giả lập xong chặng này” chỉ là công cụ demo trên canvas, không đưa vào sản phẩm.**
+- **Ghi chú:** các chặng ánh xạ tới trò của bài; bài chỉ có 1 trò thì bản đồ ngắn lại `[Suy ra]`.
+
+## Cải tiến tùy chọn (chưa chốt, theo danh sách việc còn lại)
+
+- **F4–F8:** sao, **tim**, và **được thử lại một lần** (nhóm 5–7 theo P2.08: sao và tim, thử lại một lần).
+- **F9/E4:** kết quả theo từng từ (đã có “từ nên ôn thêm”).
