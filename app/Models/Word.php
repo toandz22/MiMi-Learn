@@ -10,6 +10,7 @@ use App\Enums\PartOfSpeech;
 use App\Enums\WordStatus;
 use App\Enums\WordVisibility;
 use Database\Factories\WordFactory;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -85,6 +86,38 @@ class Word extends Model
         return $this->media->first(
             fn (MediaAsset $asset): bool => $asset->type === MediaType::Image && (bool) $asset->pivot->is_primary,
         );
+    }
+
+    /**
+     * Hình hiển thị cho cô: hình chính, nhưng CHỈ khi giấy phép của hình rõ ràng (nguyên tắc 3).
+     * Hình thiếu tác giả/nguồn/ghi nguồn bị coi như chưa có hình; từ vẫn hiện, kèm nhãn "Thiếu hình".
+     * Cần nạp trước with('media.license').
+     */
+    public function publicImage(): ?MediaAsset
+    {
+        $image = $this->primaryImage();
+
+        return $image !== null && $image->license->clarityProblems() === [] ? $image : null;
+    }
+
+    /**
+     * Từ cô được thấy trong ngân hàng (C1, C2): kho chung đã duyệt, và từ riêng của chính cô.
+     * Từ riêng của cô khác không bao giờ lọt vào. Từ bị ẩn (`hidden`) không hiện cho ai, kể cả chủ từ.
+     *
+     * @param  Builder<Word>  $query
+     * @return Builder<Word>
+     */
+    public function scopeVisibleTo(Builder $query, User $user): Builder
+    {
+        return $query
+            ->where('status', '!=', WordStatus::Hidden->value)
+            ->where(function (Builder $q) use ($user): void {
+                $q->where(function (Builder $shared): void {
+                    $shared->whereNull('owner_id')
+                        ->where('status', WordStatus::Approved->value)
+                        ->where('visibility', WordVisibility::Shared->value);
+                })->orWhere('owner_id', $user->getKey());
+            });
     }
 
     /** Từ đã có giọng đọc của locale này (en-GB hoặc en-US) chưa. */

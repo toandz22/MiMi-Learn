@@ -393,6 +393,5 @@ test('các mục thanh bên chưa làm trỏ tới trang Sắp có', function (s
         ->component('coming-soon')->where('section', $section));
 })->with([
     ['/activities', 'activities'],
-    ['/words', 'words'],
     ['/assignments', 'assignments'],
 ]);
