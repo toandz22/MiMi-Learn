@@ -24,6 +24,7 @@ export function usePlayRuntime(
     settings: PlaySettings,
     onSettingsChange: (settings: PlaySettings) => void,
     initialCoach: Coach,
+    sleepyText: string = lang.play.sleepy,
 ) {
     const [coach, setCoach] = useState<Coach>(initialCoach);
     const [burst, setBurst] = useState(0);
@@ -80,7 +81,7 @@ export function usePlayRuntime(
     }, [speech.engine]);
 
     const sleeping = useIdle(SLEEP_AFTER_MS);
-    const shownCoach: Coach = sleeping ? { mood: 'sleep', tone: 'default', text: lang.play.sleepy } : coach;
+    const shownCoach: Coach = sleeping ? { mood: 'sleep', tone: 'default', text: sleepyText } : coach;
 
     const pick = speech.engine.select(voice);
     const speechNotice = getSpeechNotice({ state: { status: speech.status }, match: pick.match, settings: voice, lastResult: lastSpeech });

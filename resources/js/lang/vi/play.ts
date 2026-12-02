@@ -12,6 +12,8 @@ export const play = {
     stars: 'Sao: {count}',
     progressLabel: 'Tiến độ bài học',
     progressText: '{done}/{total}',
+    exit: 'Thoát',
+    mimiTapLabel: 'Chạm vào Mimi',
     previewBanner: 'Đang xem thử: kết quả không được lưu.', // [Suy ra] D7 "xem thử đúng như bé thấy"
 
     // F3. Sẵn sàng chơi
@@ -20,6 +22,8 @@ export const play = {
         titleNoName: 'Sẵn sàng chưa?',
         summary: '{count} từ mới · khoảng {minutes} phút',
         soundReminder: 'Bố mẹ bật tiếng giúp con. Nếu điện thoại đang để chế độ im lặng, con sẽ không nghe được từ.',
+        soundReminderWide: 'Bố mẹ bật tiếng giúp con. Nếu máy đang để chế độ im lặng, con sẽ không nghe được từ.',
+        sleepy: 'Zzz… Mimi buồn ngủ. Chạm Mimi nhé!',
         start: 'Bắt đầu chơi',
         loading: 'Đang tải hình…', // [Suy ra]
         mimiGreeting: 'Chào {name}!',
@@ -43,6 +47,12 @@ export const play = {
 
     sleepy: 'Zzz… Mimi buồn ngủ. Bé chạm hình đi!',
     next: 'Tiếp',
+    exitConfirm: {
+        title: 'Thoát bài chơi?',
+        body: 'Con sẽ phải chơi lại từ đầu.',
+        stay: 'Chơi tiếp',
+        leave: 'Thoát',
+    },
     done: 'Xong',
 
     // F8. Hoàn thành

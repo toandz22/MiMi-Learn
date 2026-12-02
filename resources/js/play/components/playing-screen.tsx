@@ -5,6 +5,7 @@ import { SpeechNotice } from '@/components/speech/speech-notice';
 import { lang } from '@/lang';
 import { getGame } from '../games/registry';
 import { type GameContext } from '../games/types';
+import { useMediaQuery } from '../hooks/use-media-query';
 import { useSyncStatus } from '../hooks/use-sync-status';
 import { type AnswerSync, type AttemptBody } from '../lib/answer-sync';
 import { isCorrectChoice } from '../lib/proof';
@@ -12,6 +13,7 @@ import { emptySession, isFinished, recordResult } from '../lib/session';
 import { type PlaySettings } from '../lib/settings';
 import { type PlayPayload, type QuestionResult } from '../types';
 import { Confetti } from './confetti';
+import { ExitConfirm } from './exit-confirm';
 import { MimiCoach } from './mimi-coach';
 import { PlayFrame } from './play-frame';
 import { PlayHeader } from './play-header';
@@ -27,17 +29,21 @@ export type PlayingScreenProps = {
     /** null khi xem thử hoặc chưa chọn bé: không ghi attempt. */
     sync: AnswerSync | null;
     onFinished: (stars: number) => void;
+    /** Bé xác nhận thoát giữa chừng: về màn Sẵn sàng (F3), lượt chưa xong vẫn nằm ở máy chủ như đã gửi. */
+    onExit: () => void;
 };
 
 /**
  * F4 và khung chạy: lần lượt từng câu. Trò chỉ hiện một câu và gọi `ctx.finish(choices)`; ở đây lo phần còn lại:
  * thanh tiến độ, sao, Mimi, confetti, nút Tiếp/Xong, ghi attempt (có hàng đợi gửi lại khi mất mạng).
  */
-export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey, startedAtMs, sync, onFinished }: PlayingScreenProps) {
+export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey, startedAtMs, sync, onFinished, onExit }: PlayingScreenProps) {
     const total = payload.questions.length;
     const [index, setIndex] = useState(0);
     const [session, setSession] = useState(emptySession);
     const [answered, setAnswered] = useState(false);
+    const [confirmingExit, setConfirmingExit] = useState(false);
+    const wide = useMediaQuery('(min-width: 1024px)');
     const runtime = usePlayRuntime(payload.voice, settings, onSettingsChange, { mood: 'idle', tone: 'default', text: lang.play.n1.mimiStart });
     const { say, speak, sound, celebrate } = runtime;
     const syncStatus = useSyncStatus(sync);
@@ -103,19 +109,26 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
         setAnswered(false);
     }
 
+    const nextButton = answered && (
+        <Button size="lg" onClick={next} className={wide ? 'min-h-[68px] px-16 text-[26px]' : 'min-h-[58px] w-full text-[21px]'}>
+            {isLast ? lang.play.done : lang.play.next}
+        </Button>
+    );
+
     return (
         <>
             <PlayFrame
                 header={
                     <PlayHeader
+                        variant="playing"
                         studentName={payload.student?.name ?? null}
                         stars={session.stars}
                         settings={runtime.settings}
                         onSettingsChange={runtime.changeSettings}
                         progress={{ total, done: session.results.length }}
+                        onExit={() => setConfirmingExit(true)}
                     />
                 }
-                aside={<MimiCoach coach={runtime.coach} animated={runtime.settings.fx} />}
                 notice={
                     <>
                         {payload.mode === 'preview' && (
@@ -133,20 +146,29 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
                     </>
                 }
             >
-                <div key={question?.id} className="animate-mimi-enter flex flex-col gap-6">
-                    <Suspense fallback={<p className="text-mimi-text-muted text-center font-semibold">{lang.play.ready.loading}</p>}>
-                        {Game && ctx && <Game ctx={ctx} />}
-                    </Suspense>
-                    {/* Dính đáy màn: bé không phải cuộn xuống mới thấy nút Tiếp (điện thoại thấp). */}
-                    <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-10 flex min-h-[58px] justify-center lg:min-h-[68px]">
-                        {answered && (
-                            <Button size="lg" onClick={next} className="min-w-[200px] lg:min-h-[68px] lg:text-[21px]">
-                                {isLast ? lang.play.done : lang.play.next}
-                            </Button>
-                        )}
+                {/* Điện thoại: trò ở trên, Mimi + Tiếp dính đáy. Laptop: cột trái 340px là Mimi, cột phải là trò và nút Tiếp (canvas F4/F4L). */}
+                <div className="flex flex-1 flex-col lg:flex-row lg:gap-14">
+                    <div className="order-1 flex min-w-0 flex-col gap-3 pt-0.5 lg:order-2 lg:flex-1 lg:justify-center lg:gap-[26px]">
+                        <Suspense fallback={<p className="text-mimi-text-muted text-center font-semibold">{lang.play.ready.loading}</p>}>
+                            {Game && ctx && <Game key={question?.id} ctx={ctx} />}
+                        </Suspense>
+                        {wide && <div className="flex h-[72px] items-center justify-end">{nextButton}</div>}
+                    </div>
+
+                    <div className="order-2 mt-auto lg:order-1 lg:mt-0 lg:flex lg:w-[340px] lg:flex-none lg:flex-col lg:items-center lg:justify-center">
+                        <div className="bg-mimi-play-bg/90 sticky bottom-0 z-10 flex w-full flex-col gap-1.5 pt-1 lg:static lg:bg-transparent lg:pt-0">
+                            <MimiCoach
+                                coach={runtime.coach}
+                                animated={runtime.settings.fx}
+                                layout={wide ? 'above' : 'beside'}
+                                size={wide ? 270 : 84}
+                            />
+                            {!wide && <div className="flex min-h-[58px] items-center">{nextButton}</div>}
+                        </div>
                     </div>
                 </div>
             </PlayFrame>
+            {confirmingExit && <ExitConfirm onStay={() => setConfirmingExit(false)} onLeave={onExit} />}
             <Confetti burst={runtime.burst} enabled={runtime.settings.fx} />
         </>
     );

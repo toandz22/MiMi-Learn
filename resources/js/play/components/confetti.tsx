@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 
+import { StarIcon } from './play-frame';
+
 const COLORS = [
     'var(--color-mimi-pink)',
     'var(--color-mimi-teal)',
@@ -17,7 +19,7 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * 30 mảnh giấy rơi (hồng, xanh ngọc, vàng, trắng, tím, hồng nhạt; 1,8s). Mỗi lần `burst` tăng là một đợt mới.
+ * 30 mảnh giấy rơi (hồng, xanh ngọc, vàng, trắng, tím, hồng nhạt; 1,8s) và 5 ngôi sao bay lên (canvas). Mỗi lần `burst` tăng là một đợt mới.
  * Chỉ CSS (không canvas, không thư viện) để nhẹ cho máy yếu. Không chắn thao tác chạm.
  */
 export function Confetti({ burst, enabled }: { burst: number; enabled: boolean }) {
@@ -66,6 +68,21 @@ export function Confetti({ burst, enabled }: { burst: number; enabled: boolean }
                         ['--spin' as string]: `${piece.spin}deg`,
                     }}
                 />
+            ))}
+            {Array.from({ length: 5 }, (_, i) => (
+                <span
+                    key={`star-${i}`}
+                    className="animate-mimi-starfly absolute opacity-0"
+                    style={{
+                        left: `${28 + i * 10}%`,
+                        top: '60%',
+                        animationDelay: `${i * 0.08}s`,
+                        ['--tx' as string]: `${120 - i * 10}px`,
+                        ['--ty' as string]: `${-430 - (i % 2) * 40}px`,
+                    }}
+                >
+                    <StarIcon size={30} />
+                </span>
             ))}
         </div>
     );

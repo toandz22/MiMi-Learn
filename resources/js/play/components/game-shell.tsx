@@ -83,6 +83,7 @@ export function GameShell({ payload, sync = null }: GameShellProps) {
                 startedAtMs={run.startedAtMs}
                 sync={recorder}
                 onFinished={finished}
+                onExit={replay}
             />
         );
     }

@@ -1,20 +1,58 @@
+import { Star } from 'lucide-react';
 import { type ReactNode } from 'react';
 
-/**
- * Khung bố cục chung của mọi màn chơi (F3, F4, F8): đầu màn, cột Mimi, nội dung.
- * Điện thoại một cột (Mimi trên, nội dung dưới); laptop hai cột (cột trái ~340px là Mimi, cột phải là nội dung).
- */
-export function PlayFrame({ header, aside, notice, children }: { header: ReactNode; aside: ReactNode; notice?: ReactNode; children: ReactNode }) {
+/** Ngôi sao vàng của canvas (viền vàng đậm), dùng ở nền trang trí và chỗ cần sao nhỏ. */
+export function StarIcon({ size, className }: { size: number; className?: string }) {
     return (
-        <div className="bg-mimi-page text-mimi-text flex min-h-dvh flex-col">
-            {header}
-            <main className="mx-auto grid w-full max-w-[1100px] flex-1 content-start gap-4 px-4 py-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:grid-cols-[340px_1fr] lg:gap-10 lg:px-8 lg:py-8">
-                <aside className="lg:pt-4">{aside}</aside>
-                <div className="flex min-w-0 flex-col gap-4">
-                    {notice}
-                    {children}
-                </div>
-            </main>
+        <Star
+            width={size}
+            height={size}
+            className={className}
+            fill="#ffc93c"
+            stroke="#e0a100"
+            strokeWidth={1.6}
+            strokeLinejoin="round"
+            aria-hidden="true"
+        />
+    );
+}
+
+/** Vòng tròn trôi và sao lấp lánh ở nền (theo canvas). Chỉ trang trí; công tắc Hiệu ứng tắt thì CSS dừng chuyển động. */
+function Backdrop() {
+    return (
+        <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden" data-testid="play-backdrop">
+            <div className="animate-mimi-float absolute top-[14%] -left-8 size-[110px] rounded-full bg-white opacity-55 lg:top-[19%] lg:-left-14 lg:size-[200px]" />
+            <div className="animate-mimi-float bg-mimi-pink-50 absolute top-[36%] -right-6 size-[90px] rounded-full opacity-80 [animation-delay:-1.5s] lg:top-[40%] lg:-right-12 lg:size-[170px]" />
+            <div className="animate-mimi-float absolute bottom-[13%] left-[8%] size-[60px] rounded-full bg-white opacity-50 [animation-delay:-2.5s] lg:bottom-[4%] lg:left-[30%] lg:size-[90px]" />
+            <div className="animate-mimi-twinkle absolute top-[12%] left-[74%] lg:top-[13%] lg:left-[70%]">
+                <StarIcon size={22} />
+            </div>
+            <div className="animate-mimi-twinkle absolute top-[50%] left-[9%] [animation-delay:-1s] lg:top-[71%] lg:left-[4%]">
+                <StarIcon size={16} />
+            </div>
+            <div className="animate-mimi-twinkle absolute top-[66%] left-[85%] [animation-delay:-0.5s] lg:top-[78%] lg:left-[92%]">
+                <StarIcon size={20} />
+            </div>
+            <div className="animate-mimi-twinkle absolute top-[89%] left-[49%] hidden [animation-delay:-1.6s] lg:block">
+                <StarIcon size={18} />
+            </div>
+        </div>
+    );
+}
+
+/**
+ * Khung bố cục chung của F3, F4, F8 (canvas): nền xanh ngọc nhạt có hình trang trí, đầu màn, rồi phần thân do từng màn tự bố trí
+ * (vị trí Mimi khác nhau giữa điện thoại và laptop nên khung không ép cột).
+ */
+export function PlayFrame({ header, notice, children }: { header: ReactNode; notice?: ReactNode; children: ReactNode }) {
+    return (
+        <div className="bg-mimi-play-bg text-mimi-text relative isolate min-h-dvh overflow-x-hidden">
+            <Backdrop />
+            <div className="relative z-[1] mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col gap-3 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] lg:gap-5 lg:px-16 lg:pt-6 lg:pb-9">
+                {header}
+                {notice && <div className="flex flex-col gap-2">{notice}</div>}
+                {children}
+            </div>
         </div>
     );
 }

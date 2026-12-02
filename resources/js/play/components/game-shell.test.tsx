@@ -210,10 +210,10 @@ describe('GameShell: F3 → F4 → F8', () => {
             render(<GameShell payload={payload()} />);
 
             act(() => void vi.advanceTimersByTime(9100));
-            expect(screen.getByText('Zzz… Mimi buồn ngủ. Bé chạm hình đi!')).toBeInTheDocument();
+            expect(screen.getByText('Zzz… Mimi buồn ngủ. Chạm Mimi nhé!')).toBeInTheDocument();
 
             fireEvent.pointerDown(window);
-            expect(screen.queryByText('Zzz… Mimi buồn ngủ. Bé chạm hình đi!')).not.toBeInTheDocument();
+            expect(screen.queryByText('Zzz… Mimi buồn ngủ. Chạm Mimi nhé!')).not.toBeInTheDocument();
         } finally {
             vi.useRealTimers();
         }
