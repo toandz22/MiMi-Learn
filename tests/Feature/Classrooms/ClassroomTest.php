@@ -364,14 +364,15 @@ test('B1 đếm thật từ DB và chỉ tính dữ liệu của cô', function 
     Assignment::factory()->create(); // của lớp khác
 
     $a1 = Attempt::factory()->create(['assignment_id' => $open->id, 'student_id' => $bin->id]);
-    Attempt::factory()->create(['assignment_id' => $open->id, 'student_id' => $bin->id]); // cùng bé: đếm một
+    $a1b = Attempt::factory()->create(['assignment_id' => $open->id, 'student_id' => $bin->id]); // cùng bé: đếm một
     Attempt::factory()->create(['assignment_id' => $open->id, 'student_id' => $bo->id]);
     Attempt::factory()->create(['assignment_id' => $open->id, 'student_id' => $bo->id, 'started_at' => now()->subWeeks(3), 'finished_at' => now()->subWeeks(3)]);
     Attempt::factory()->create(); // lớp khác
 
     $words = Word::factory()->count(3)->create();
+    // Từ 0 sai ở hai lượt chơi khác nhau (P1.07: trong MỘT lượt mỗi từ chỉ có một dòng kết quả).
     AttemptAnswer::factory()->create(['attempt_id' => $a1->id, 'word_id' => $words[0]->id, 'is_correct' => false]);
-    AttemptAnswer::factory()->create(['attempt_id' => $a1->id, 'word_id' => $words[0]->id, 'is_correct' => false]);
+    AttemptAnswer::factory()->create(['attempt_id' => $a1b->id, 'word_id' => $words[0]->id, 'is_correct' => false]);
     AttemptAnswer::factory()->create(['attempt_id' => $a1->id, 'word_id' => $words[1]->id, 'is_correct' => false]);
     AttemptAnswer::factory()->create(['attempt_id' => $a1->id, 'word_id' => $words[2]->id, 'is_correct' => true]);
 

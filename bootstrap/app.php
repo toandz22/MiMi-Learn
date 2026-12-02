@@ -21,6 +21,10 @@ return Application::configure(basePath: dirname(__DIR__))
             AddLinkHeadersForPreloadedAssets::class,
         ]);
 
+        // Ghi kết quả của bé (P1.07): không có tài khoản/cookie đăng nhập để bị CSRF lợi dụng; token trong URL là
+        // thứ bảo vệ. Miễn CSRF để máy bé gửi lại được sau khi mở trang rất lâu hoặc mất mạng giữa chừng.
+        $middleware->validateCsrfTokens(except: ['play/*/attempts/*']);
+
         // Khu vực của cô giáo: ->middleware(['auth', 'verified', 'teacher'])
         $middleware->alias([
             'teacher' => EnsureTeacher::class,

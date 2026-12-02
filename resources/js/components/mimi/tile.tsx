@@ -33,13 +33,15 @@ export type TileProps = Omit<ComponentProps<'button'>, 'aria-pressed'> & {
     state?: TileState;
     /** Chữ cho trình đọc màn hình ở trạng thái đúng/sai/chọn. Mặc định lấy từ `mimiLabels`. */
     stateLabels?: Partial<Record<Exclude<TileState, 'default'>, string>>;
+    /** Class thêm cho huy hiệu ✓/✕ ở góc (vd. màn chơi cần huy hiệu to hơn). */
+    badgeClassName?: string;
 };
 
 /**
  * Ô đáp án. Màu KHÔNG phải cách duy nhất báo đúng/sai: ô đúng có dấu ✓, ô sai có dấu ✕ và rung,
  * và trình đọc màn hình nghe được chữ "Đúng"/"Sai".
  */
-export function Tile({ state = 'default', stateLabels, className, children, type = 'button', ...props }: TileProps) {
+export function Tile({ state = 'default', stateLabels, badgeClassName, className, children, type = 'button', ...props }: TileProps) {
     const labels = {
         selected: stateLabels?.selected ?? mimiLabels.tileSelected,
         correct: stateLabels?.correct ?? mimiLabels.tileCorrect,
@@ -59,7 +61,10 @@ export function Tile({ state = 'default', stateLabels, className, children, type
             {state === 'correct' && (
                 <span
                     aria-hidden="true"
-                    className="bg-mimi-teal text-mimi-text shadow-mimi-card absolute -top-3 -right-3 grid size-8 place-items-center rounded-full"
+                    className={cn(
+                        'bg-mimi-teal text-mimi-text shadow-mimi-card absolute -top-3 -right-3 grid size-8 place-items-center rounded-full',
+                        badgeClassName,
+                    )}
                 >
                     <Check className="size-5" strokeWidth={3.5} />
                 </span>
@@ -67,7 +72,10 @@ export function Tile({ state = 'default', stateLabels, className, children, type
             {state === 'wrong' && (
                 <span
                     aria-hidden="true"
-                    className="bg-mimi-wrong shadow-mimi-card absolute -top-3 -right-3 grid size-8 place-items-center rounded-full text-white"
+                    className={cn(
+                        'bg-mimi-wrong shadow-mimi-card absolute -top-3 -right-3 grid size-8 place-items-center rounded-full text-white',
+                        badgeClassName,
+                    )}
                 >
                     <X className="size-5" strokeWidth={3.5} />
                 </span>
