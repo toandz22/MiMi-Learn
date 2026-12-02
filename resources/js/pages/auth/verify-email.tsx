@@ -1,41 +1,56 @@
-// Components
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
+import { Head, Link, useForm } from '@inertiajs/react';
+import { LoaderCircle, Mail } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
-import TextLink from '@/components/text-link';
-import { Button } from '@/components/ui/button';
+import AuthNotice from '@/components/auth/auth-notice';
+import { Button } from '@/components/mimi';
+import { fmt, lang } from '@/lang';
 import AuthLayout from '@/layouts/auth-layout';
 
-export default function VerifyEmail({ status }: { status?: string }) {
+interface VerifyEmailProps {
+    status?: string;
+    email: string;
+}
+
+/**
+ * Xác nhận email: cô chưa xác nhận bị chuyển về đây khi vào khu vực của cô (middleware `verified`).
+ * Có nút gửi lại email xác nhận.
+ */
+export default function VerifyEmail({ status, email }: VerifyEmailProps) {
+    const t = lang.auth.verify;
     const { post, processing } = useForm({});
 
-    const submit: FormEventHandler = (e) => {
+    const resend: FormEventHandler = (e) => {
         e.preventDefault();
-
         post(route('verification.send'));
     };
 
     return (
-        <AuthLayout title="Verify email" description="Please verify your email address by clicking on the link we just emailed to you.">
-            <Head title="Email verification" />
+        <AuthLayout title={t.title} description={t.description}>
+            <Head title={t.pageTitle} />
 
-            {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address you provided during registration.
-                </div>
-            )}
+            <div className="flex flex-col items-start gap-6">
+                <span className="bg-mimi-pink-50 text-mimi-link-hover flex size-16 items-center justify-center rounded-full">
+                    <Mail className="size-8" aria-label={t.mailIcon} role="img" />
+                </span>
 
-            <form onSubmit={submit} className="space-y-6 text-center">
-                <Button disabled={processing} variant="secondary">
-                    {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                    Resend verification email
+                <p className="text-mimi-text-muted text-lg">{fmt(t.text, { email })}</p>
+
+                {status === 'verification-link-sent' && <AuthNotice>{t.resent}</AuthNotice>}
+
+                <form onSubmit={resend} className="w-full">
+                    <Button type="submit" fullWidth disabled={processing}>
+                        {processing && <LoaderCircle className="size-5 animate-spin" aria-hidden="true" />}
+                        {t.resend}
+                    </Button>
+                </form>
+
+                <Button asChild variant="outline" size="md" fullWidth>
+                    <Link method="post" href={route('logout')} as="button">
+                        {t.logout}
+                    </Link>
                 </Button>
-
-                <TextLink href={route('logout')} method="post" className="mx-auto block text-sm">
-                    Log out
-                </TextLink>
-            </form>
+            </div>
         </AuthLayout>
     );
 }

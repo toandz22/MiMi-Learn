@@ -1,5 +1,6 @@
 export { Badge, type BadgeProps } from './badge';
 export { Button, buttonVariants, type ButtonProps } from './button';
+export { Checkbox, type CheckboxProps } from './checkbox';
 export { Card, CardDescription, CardTitle, type CardProps } from './card';
 export { Input, type InputProps } from './input';
 export { mimiLabels } from './labels';

@@ -1,9 +1,20 @@
-import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout';
+import MimiAuthLayout, { type AuthPanel } from '@/layouts/auth/mimi-auth-layout';
 
-export default function AuthLayout({ children, title, description, ...props }: { children: React.ReactNode; title: string; description: string }) {
+/** Khung của các màn vào hệ thống. Dùng giao diện Mimi (P1.01). */
+export default function AuthLayout({
+    children,
+    title,
+    description,
+    panel,
+}: {
+    children: React.ReactNode;
+    title: string;
+    description?: string;
+    panel?: AuthPanel;
+}) {
     return (
-        <AuthLayoutTemplate title={title} description={description} {...props}>
+        <MimiAuthLayout title={title} description={description} panel={panel}>
             {children}
-        </AuthLayoutTemplate>
+        </MimiAuthLayout>
     );
 }
