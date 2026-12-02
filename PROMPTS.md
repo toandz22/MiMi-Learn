@@ -14,7 +14,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 
 ## Làm tiếp theo
 
-**Mã kế tiếp: P1.06.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
+**Mã kế tiếp: P1.07.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
 
 | Thứ tự | Mã | Việc | Cần có trước | Trạng thái |
 |---|---|---|---|---|
@@ -23,8 +23,8 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | — | P0.02 | Design system bằng code | — | Đã merge |
 | — | P1.01 | Tài khoản cô giáo | — | Đã merge |
 | 1 | P1.03 | Lớp học tối thiểu và tổng quan của cô | P1.01 | Đã merge |
-| 2 | P1.14 | Admin tối thiểu (Filament) | P0.06 | Chờ merge |
-| 3 | P1.06 | Giọng đọc speechSynthesis | P0.01 | Chưa làm |
+| 2 | P1.14 | Admin tối thiểu (Filament) | P0.06 | Đã merge |
+| 3 | P1.06 | Giọng đọc speechSynthesis | P0.01 | Chờ merge |
 | 4 | P1.07 | Khung chạy trò chơi dùng chung | P0.02 | Chưa làm |
 | 5 | P1.04 | Ngân hàng từ vựng | P0.06 (100 từ thật: xem lưu ý) | Chưa làm |
 | 6 | P1.02 | Trang giới thiệu và làm quen 3 bước | P0.02, nên sau P1.03 | Chưa làm |
