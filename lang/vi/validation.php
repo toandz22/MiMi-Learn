@@ -14,6 +14,7 @@ return [
     'min' => [
         'string' => ':Attribute cần ít nhất :min ký tự.',
     ],
+    'enum' => ':Attribute chưa hợp lệ.',
     'required' => 'Cô nhập :attribute giúp mình nhé.',
     'string' => ':Attribute chưa hợp lệ.',
     'unique' => ':Attribute này đã có tài khoản.',
