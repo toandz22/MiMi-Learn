@@ -100,7 +100,7 @@ sudo setfacl -dR -m u:www-data:rwx storage bootstrap/cache
 ```
 npm run dev        # giữ cửa sổ này mở (Vite, cổng 5173)
 ```
-Mở **http://mimi.test**: thấy trang chủ Laravel. Nếu không chạy `npm run dev`, build một lần bằng `npm run build`.
+Mở **http://mimi.test**: thấy trang chủ Laravel. Trang mẫu design system (chỉ khi `APP_ENV=local`): **http://mimi.test/design-system**. Nếu không chạy `npm run dev`, build một lần bằng `npm run build`.
 
 Xử lý hàng đợi (ảnh, email), từ khi có tính năng dùng queue: `php artisan queue:work` ở cửa sổ khác.
 
@@ -110,9 +110,10 @@ Xử lý hàng đợi (ảnh, email), từ khi có tính năng dùng queue: `php
 composer lint        # Pint, chỉ kiểm tra (tự sửa: composer lint:fix)
 npm run lint         # ESLint, chỉ kiểm tra (tự sửa: npm run lint:fix)
 npm run types        # TypeScript
+npm test             # Vitest: test component React (resources/js/**/*.test.tsx)
 npm run build        # cần chạy ít nhất một lần trước khi test
 php artisan test     # Pest (hoặc: composer test)
-composer check       # lint + eslint + types + test, một lệnh
+composer check       # lint + eslint + types + vitest + pest, một lệnh
 ```
 Test render trang Inertia nên cần `public/build/manifest.json`: lần đầu (hoặc sau khi `rm -rf public/build`) chạy `npm run build` trước. CI cũng build trước khi test.
 

@@ -135,3 +135,16 @@ Phase: Phase 1 chỉ làm **2 style** (Kawaii J1 và Rừng xanh K1); 6 style c�
 ## 8. Ảnh và minh họa trong canvas
 
 Hình trong canvas (mèo, chó, táo, cá) là **SVG vẽ tay trong HTML để minh họa**, không phải tài sản thật. Hình thật lấy từ ngân hàng từ vựng (`vocabulary_media`), có giấy phép (xem `data-model.md`). Ảnh vào kho: WebP nhiều cỡ, mỗi ảnh dưới 200KB.
+
+## 9. Cài đặt trong code (P0.02)
+
+Mã nằm ở: `resources/css/mimi.css` (token), `resources/css/fonts.css` (font), `resources/js/components/mimi/` (component), `resources/js/pages/design-system.tsx` (trang mẫu, mở ở **`/design-system`**, chỉ môi trường `local`, nơi khác trả 404).
+
+- **Token Tailwind** (`@theme static`): `bg-mimi-pink`, `text-mimi-ink`, `border-mimi-pink-border`, `bg-mimi-teal-50`, `bg-mimi-wrong-bg`, thang `mimi-gray-50…900`; bo góc `rounded-mimi-{field,tile,card,modal,pill}`; bóng 3D `shadow-mimi-btn-{pink,teal,white,wrong}`, `shadow-mimi-card`, `shadow-mimi-tile*`; animation `animate-mimi-{shake,pop,alive,enter,bubble,...}`. Component **không** gõ hex; `resources/js/lib/mimi-tokens.ts` chỉ để trang mẫu hiển thị, có test bắt lệch với `mimi.css`.
+- **Component** (import từ `@/components/mimi`): `Button` (primary hồng, secondary xanh ngọc, outline, danger; `asChild` cho link), `Card`, `Tile` (`state`: default / selected / correct / wrong), `Select` (thẻ `<select>` thật, nhận `options`), `Input`, `Badge`, `Modal` (Radix Dialog), `Tabs` (Radix Tabs), `ToastProvider` + `useToast`, `ProgressBar`, `MimiMascot` (`mood`: idle / happy / sad / cheer / sleep) và `MimiBubble`.
+- **Chữ nội bộ** của component (aria-label "Đóng", chữ "Đúng"/"Sai" cho trình đọc màn hình) gom ở `components/mimi/labels.ts`; mọi component cho ghi đè bằng prop. Khi frontend có file ngôn ngữ thì chỉ đổi file này.
+- **Font:** họ `Mimi Sans` = Nunito (tự host, có dấu tiếng Việt) + Noto Sans cho ký hiệu IPA mà Nunito thiếu (ʃ θ ɪ ʊ ɔ ː ...). Không gọi Google Fonts/bunny. Noto chỉ được tải khi trang có ký tự IPA.
+- **Tương phản** (tính trong trang mẫu): `mimi-ink` trên `mimi-pink` = 5,37 : 1 (đạt AA). **Chữ trắng trên hồng chỉ 3,02 : 1, không đạt AA cho chữ thường** nên bị cấm; có test giữ quy tắc này.
+- **Màu không phải dấu hiệu duy nhất:** `Tile` đúng có dấu ✓, sai có dấu ✕ và rung; trình đọc màn hình nghe "Đúng"/"Sai".
+- **Chuyển động:** tôn trọng `prefers-reduced-motion` và công tắc `<html data-fx="off">`.
+- **Test:** `npm test` (Vitest + Testing Library) cho Select, Tile, Button, Modal, Toast, ProgressBar, MimiMascot, hàm tương phản, token; `php artisan test tests/Feature/DesignSystemPageTest.php` cho route.

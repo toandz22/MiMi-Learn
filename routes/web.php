@@ -9,6 +9,13 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
+// Trang mẫu design system (P0.02): chỉ dành cho môi trường local, nơi khác trả 404.
+Route::get('design-system', function () {
+    abort_unless(app()->environment('local'), 404);
+
+    return Inertia::render('design-system');
+})->name('design-system');
+
 Route::middleware(['auth'])->group(function () {
     Route::get('dashboard', function () {
         return Inertia::render('dashboard');
