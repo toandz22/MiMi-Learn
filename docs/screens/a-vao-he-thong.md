@@ -23,6 +23,7 @@ Phase 1: P1.01 (A2, A3, A4, xác nhận email), P1.02 (A1, A5). Layout 1280px; *
 - **Mục đích:** cô vào hệ thống.
 - **Thành phần:** nửa trái (nền xanh ngọc nhạt): logo, “Soạn bài tiếng Anh cho bé trong vài phút”, mô tả, 4 ô hình minh họa (mèo, chó, táo, cá), “Miễn phí cho cô giáo trong giai đoạn đầu.” Nửa phải: H1 “Đăng nhập”, “Chào cô, mời cô vào soạn bài.”; ô `Email`; ô `Mật khẩu`; hộp kiểm `Ghi nhớ đăng nhập`; liên kết `Quên mật khẩu?`; nút `Đăng nhập`; “Chưa có tài khoản? `Đăng ký miễn phí`”; liên kết `Về trang giới thiệu`.
 - **Trạng thái:** mặc định; `[Suy ra]` lỗi sai email/mật khẩu (thông báo chung, không tiết lộ email có tồn tại), đang gửi, tài khoản bị khóa (I5), email chưa xác nhận.
+- **Đã làm ở P1.01:** mọi lý do thất bại (sai email, sai mật khẩu, tài khoản admin) cùng một thông báo; sai quá 5 lần/email (hoặc 20 lần/IP) trong 5 phút thì khóa tạm, báo số giây chờ. Cô bị khóa chỉ được báo "bị khóa" khi nhập đúng mật khẩu. Email chưa xác nhận: vẫn đăng nhập được nhưng bị chuyển tới màn "Cô kiểm tra email nhé" (xem mục cuối).
 - **Hành vi:** thành công → B1 (nếu chưa làm quen → A5 `[Suy ra]`). Admin có luồng đăng nhập riêng vào `/admin` (không dùng trang này).
 - **Dữ liệu:** `users` (email, mật khẩu, `role=teacher`, `locked_at`, `email_verified_at`).
 
@@ -30,7 +31,7 @@ Phase 1: P1.01 (A2, A3, A4, xác nhận email), P1.02 (A1, A5). Layout 1280px; *
 
 - **Mục đích:** tạo tài khoản cô (vai trò `teacher`).
 - **Thành phần:** nửa trái như A2 (“Một bài soạn, dùng được nhiều cách”); nửa phải: H1 “Tạo tài khoản cho cô”, “Chỉ mất một phút. Bé không cần tài khoản.”; ô `Tên hiển thị của cô`; `Email`; `Mật khẩu` (gợi ý “Ít nhất 8 ký tự.”); `Trường hoặc trung tâm (không bắt buộc)`; hộp kiểm “Tôi đồng ý với `Điều khoản` và `Chính sách dữ liệu của trẻ`” (→ H3); nút `Tạo tài khoản`; “Đã có tài khoản? `Đăng nhập`”.
-- **Hành vi:** thành công → gửi email xác nhận → A5. Chặn vào khu cô nếu chưa xác nhận email (middleware `verified`), có nút gửi lại (P1.01). Phải tích đồng ý mới tạo `[Suy ra]`.
+- **Hành vi:** thành công → gửi email xác nhận → màn "Cô kiểm tra email nhé" (A5 thuộc P1.02, chưa có; khi có thì sau xác nhận email chuyển tới A5). Chặn vào khu cô nếu chưa xác nhận email (middleware `verified`), có nút gửi lại (P1.01). Mô tả "Điều khoản" và "Chính sách dữ liệu của trẻ" tạm là chữ đậm, chưa là liên kết vì trang H3 chưa có. Phải tích đồng ý mới tạo `[Suy ra]`.
 - **Validate `[Suy ra]`:** tên bắt buộc; email hợp lệ và duy nhất; mật khẩu ≥ 8 ký tự; đồng ý bắt buộc.
 - **Dữ liệu:** `users` (name, email, password, school).
 
@@ -38,7 +39,11 @@ Phase 1: P1.01 (A2, A3, A4, xác nhận email), P1.02 (A1, A5). Layout 1280px; *
 
 - **Mục đích:** gửi link đặt lại mật khẩu.
 - **Trạng thái:** (1) *chưa gửi*: H1 “Quên mật khẩu?”, “Cô nhập email đã đăng ký. Hệ thống sẽ gửi link đặt lại mật khẩu.”, ô `Email`, nút `Gửi link đặt lại`; (2) *đã gửi*: biểu tượng thư, “Cô kiểm tra email nhé”, “Mình đã gửi link đặt lại mật khẩu tới <email>. Link có hiệu lực trong thời gian ngắn. Nếu không thấy, cô xem trong thư rác.”, nút `Về trang đăng nhập`. Luôn có liên kết `Quay lại đăng nhập`.
-- **Hành vi:** bấm gửi → chuyển trạng thái (2). **Luôn hiện (2) dù email có tồn tại hay không** `[Suy ra, tránh lộ email]`. Màn đặt lại mật khẩu (nhập mật khẩu mới từ link email) **không có trên canvas**; dùng luồng của starter kit và giao diện cùng phong cách.
+- **Hành vi:** bấm gửi → chuyển trạng thái (2). **Luôn hiện (2) dù email có tồn tại hay không** `[Suy ra, tránh lộ email]`. Màn đặt lại mật khẩu (nhập mật khẩu mới từ link email) **không có trên canvas**; dùng luồng của starter kit và giao diện cùng phong cách. **Đã làm ở P1.01:** quên mật khẩu giới hạn 3 lần/email và 10 lần/IP trong 10 phút; link sai và email không tồn tại cùng một câu lỗi; đặt lại thành công thì coi như đã xác nhận email.
+
+### Màn xác nhận email (thêm ở P1.01, không có trên canvas)
+
+H1 "Cô kiểm tra email nhé", biểu tượng thư, "Mình đã gửi link xác nhận tới <email>. Cô bấm vào link trong email để tiếp tục. Nếu không thấy, cô xem trong thư rác.", nút `Gửi lại email xác nhận` (báo "Mình đã gửi lại link xác nhận…"), nút `Đăng xuất`. Cô chưa xác nhận email vào bất kỳ trang nào của cô (`dashboard`, `settings/*`) đều bị chuyển về đây. Khu vực của cô dùng middleware `auth`, `verified`, `teacher`; admin vào bị 403, cô bị khóa bị đăng xuất.
 - **Dữ liệu:** `password_reset_tokens` (starter kit).
 
 ## A5. Làm quen lần đầu (3 bước) — `A5-LamQuen` · 1280×800 · Phase 1
