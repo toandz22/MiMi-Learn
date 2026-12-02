@@ -1,7 +1,7 @@
 export { Badge, type BadgeProps } from './badge';
 export { Button, buttonVariants, type ButtonProps } from './button';
-export { Checkbox, type CheckboxProps } from './checkbox';
 export { Card, CardDescription, CardTitle, type CardProps } from './card';
+export { Checkbox, type CheckboxProps } from './checkbox';
 export { Input, type InputProps } from './input';
 export { mimiLabels } from './labels';
 export { MimiBubble, MimiMascot, type MimiBubbleTone, type MimiMascotProps, type MimiMood } from './mimi-mascot';
@@ -9,5 +9,6 @@ export { Modal, type ModalProps } from './modal';
 export { ProgressBar, type ProgressBarProps } from './progress-bar';
 export { Select, type SelectOption, type SelectProps } from './select';
 export { Tabs, TabsContent, TabsList, TabsTrigger } from './tabs';
+export { Textarea, type TextareaProps } from './textarea';
 export { Tile, type TileProps, type TileState } from './tile';
 export { ToastProvider, useToast, type ToastOptions, type ToastTone } from './toast';

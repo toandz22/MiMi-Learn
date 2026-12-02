@@ -25,6 +25,8 @@ export interface SharedData {
     name: string;
     quote: { message: string; author: string };
     auth: Auth;
+    /** Thông báo một lần sau khi lưu (toast). */
+    flash?: { success?: string | null };
     [key: string]: unknown;
 }
 
