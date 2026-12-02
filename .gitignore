@@ -16,6 +16,9 @@
 /public/build
 /public/hot
 /public/storage
+# Tài nguyên Filament (P1.14): sinh lại bằng `php artisan filament:upgrade` (chạy tự động sau composer install)
+/public/css/filament
+/public/js/filament
 /storage/*.key
 /storage/pail
 /vendor

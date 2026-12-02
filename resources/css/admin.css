@@ -1,0 +1,556 @@
+/*
+  Giao diện trang Admin (/admin, Filament) theo canvas I1–I3 (P1.14).
+  Filament 3 chỉ có theme Tailwind 3, còn dự án dùng Tailwind 4, nên đây là CSS thường ghi đè lớp `fi-*` của Filament.
+  Token màu và bóng lấy từ mimi.css (qua tailwindcss/theme, không kéo reset hay utility); chỉ giá trị riêng của
+  admin mới khai báo ở đây. Nạp ở panel bằng render hook HEAD_END (AdminPanelProvider).
+*/
+@layer theme, base, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none); /* đánh dấu file là gốc Tailwind để @theme được xử lý; không quét nguồn nên không sinh utility */
+@import './fonts.css';
+@import './mimi.css';
+
+:root {
+    --adm-bg: #f4f6f8; /* nền trang admin (canvas I1) */
+    --adm-navy: var(--color-mimi-text); /* thanh trên, nút viền */
+    --adm-row-line: #f7e8f0;
+    --adm-card: 2px solid var(--color-mimi-pink-border);
+    --adm-card-shadow: 0 4px 0 var(--color-mimi-card-shadow), 0 10px 16px -4px rgb(143 45 95 / 0.18);
+    --adm-pill-shadow: 0 3px 0 rgb(0 0 0 / 0.18);
+    --adm-field: 2px solid var(--color-mimi-field-border);
+}
+
+html,
+body,
+.fi-body {
+    background: var(--adm-bg);
+    color: var(--color-mimi-text);
+    font-family: 'Mimi Sans', ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ---------- Thanh trên ---------- */
+.fi-topbar > nav {
+    height: auto;
+    min-height: 72px;
+    padding: 14px 40px;
+    gap: 16px;
+    background: var(--adm-navy);
+    color: #fff;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+}
+.mimi-admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.mimi-admin-brand-mark {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 14px;
+    background: var(--color-mimi-teal);
+    color: var(--adm-navy);
+    font-weight: 800;
+    font-size: 18px;
+    box-shadow: 0 3px 0 var(--color-mimi-teal-shadow);
+}
+.mimi-admin-brand-name {
+    font-weight: 800;
+    font-size: 18px;
+    color: #fff;
+}
+.mimi-admin-brand-tag {
+    margin-left: 2px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--color-mimi-teal);
+    color: var(--adm-navy);
+    font-weight: 800;
+    font-size: 13px;
+    box-shadow: 0 3px 0 var(--color-mimi-teal-shadow);
+}
+.fi-topbar .fi-topbar-item-button {
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    color: #fff;
+    background: transparent;
+}
+.fi-topbar .fi-topbar-item-button:hover,
+.fi-topbar .fi-topbar-item-button:focus-visible {
+    background: rgb(255 255 255 / 0.08);
+}
+.fi-topbar .fi-topbar-item-label {
+    font-size: 16px;
+    font-weight: 800;
+    color: inherit;
+}
+.fi-topbar .fi-topbar-item-icon {
+    width: 18px;
+    height: 18px;
+    color: inherit;
+}
+.fi-topbar .fi-topbar-item.fi-active .fi-topbar-item-button {
+    color: var(--color-mimi-teal);
+    background: transparent;
+}
+.fi-topbar .fi-user-menu,
+.fi-topbar .fi-dropdown:has(.fi-user-avatar) {
+    display: none;
+}
+.mimi-admin-logout button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 8px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+}
+.mimi-admin-logout button:hover {
+    background: rgb(255 255 255 / 0.08);
+}
+
+/* ---------- Khung trang và tiêu đề ---------- */
+.fi-main {
+    padding: 28px 40px;
+    max-width: none;
+}
+@media (max-width: 640px) {
+    .fi-topbar > nav,
+    .fi-main {
+        padding-inline: 16px;
+    }
+}
+.fi-header {
+    gap: 16px;
+}
+.fi-header-heading {
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0;
+    color: var(--color-mimi-text);
+}
+.fi-header-subheading {
+    margin-top: 4px;
+    font-size: 16px;
+    color: var(--color-mimi-text-muted);
+}
+.fi-breadcrumbs {
+    display: none;
+}
+.fi-page > .flex.flex-col {
+    padding-block: 0;
+    row-gap: 22px;
+}
+.fi-header .fi-link,
+.fi-header .fi-ac-link-action {
+    font-size: 16px;
+    text-decoration: underline;
+    color: var(--color-mimi-link);
+}
+.fi-header .fi-link .fi-link-label,
+.fi-header .fi-ac-link-action .fi-link-label {
+    color: inherit;
+    font-weight: 800;
+}
+
+/* ---------- Thẻ (section, widget, bảng) ---------- */
+.fi-section,
+.fi-ta-ctn,
+.fi-wi-widget > .fi-section {
+    border: var(--adm-card);
+    border-radius: var(--radius-mimi-tile);
+    background: #fff;
+    box-shadow: var(--adm-card-shadow);
+    --tw-ring-shadow: 0 0 #0000;
+}
+.fi-section-header-heading {
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--color-mimi-text);
+}
+
+/* ---------- Nút ---------- */
+.fi-btn {
+    border-radius: 999px;
+    font-weight: 800;
+    --tw-ring-shadow: 0 0 #0000;
+}
+.fi-btn.fi-color-primary {
+    background: var(--color-mimi-pink);
+    color: var(--color-mimi-ink);
+    box-shadow: var(--shadow-mimi-btn-pink);
+}
+.fi-btn.fi-color-primary:hover {
+    background: var(--color-mimi-pink);
+    filter: brightness(1.04);
+}
+.fi-btn.fi-color-primary .fi-btn-label,
+.fi-btn.fi-color-primary svg {
+    color: var(--color-mimi-ink);
+}
+.fi-btn:not(.fi-btn-outlined):not(.fi-color-primary):not(.fi-color-success):not(.fi-color-danger) {
+    /* nút phụ: trắng, viền navy */
+    background: #fff;
+    color: var(--adm-navy);
+    border: 2px solid var(--adm-navy);
+    box-shadow: var(--shadow-mimi-btn-white);
+}
+.fi-btn.fi-color-success {
+    background: var(--color-mimi-pink);
+    color: var(--color-mimi-ink);
+    box-shadow: var(--shadow-mimi-btn-pink);
+}
+.fi-btn.fi-color-danger {
+    background: #fff;
+    color: var(--color-mimi-wrong-ink);
+    border: 2px solid var(--color-mimi-wrong);
+    box-shadow: 0 4px 0 #a43328;
+}
+.fi-btn.fi-color-danger .fi-btn-label {
+    color: var(--color-mimi-wrong-ink);
+}
+.fi-btn.fi-color-gray.fi-btn-color-gray {
+    box-shadow: var(--shadow-mimi-btn-white);
+}
+.fi-ac-link-action,
+.fi-link {
+    font-weight: 800;
+    color: var(--color-mimi-link);
+}
+
+/* ---------- Ô nhập ---------- */
+.fi-fo-field-wrp-label span,
+.fi-fo-field-wrp label span {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--color-mimi-text);
+}
+.fi-input-wrp {
+    border: var(--adm-field);
+    border-radius: var(--radius-mimi-field);
+    background: #fff;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+}
+.fi-input-wrp:focus-within {
+    border-color: var(--color-mimi-pink);
+    box-shadow: 0 0 0 3px rgb(220 113 165 / 0.25);
+}
+.fi-input,
+.fi-select-input {
+    min-height: 44px;
+    font-size: 17px;
+    color: var(--color-mimi-text);
+}
+.fi-fo-select .fi-input-wrp {
+    box-shadow: 0 3px 0 #e9cfdd;
+}
+.fi-fo-checkbox-list-option-label,
+.fi-fo-checkbox .fi-fo-field-wrp-label span {
+    font-size: 16px;
+    font-weight: 700;
+}
+input[type='checkbox'].fi-checkbox-input {
+    width: 22px;
+    height: 22px;
+    accent-color: var(--color-mimi-pink);
+}
+
+/* ---------- Chip: tab lọc và nhóm tuổi ---------- */
+.fi-tabs {
+    background: transparent;
+    box-shadow: none;
+    --tw-ring-shadow: 0 0 #0000;
+    gap: 10px;
+    margin-inline: 0;
+    flex-wrap: wrap;
+}
+.fi-tabs-item {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--color-mimi-pink-50);
+    box-shadow: 0 3px 0 #b6abb1;
+}
+.fi-tabs-item .fi-tabs-item-label {
+    font-size: 15px;
+    font-weight: 800;
+    color: #2e3a4a;
+}
+.fi-tabs-item.fi-active {
+    background: var(--adm-navy);
+    box-shadow: 0 3px 0 #131a23;
+}
+.fi-tabs-item.fi-active .fi-tabs-item-label {
+    color: #fff;
+}
+.fi-tabs-item:last-child:not(.fi-active) {
+    /* "Chờ duyệt ảnh" luôn xanh ngọc nhạt như thiết kế */
+    background: var(--color-mimi-teal-50);
+    box-shadow: 0 3px 0 #a5b3b3;
+}
+.fi-tabs-item:last-child:not(.fi-active) .fi-tabs-item-label {
+    color: var(--color-mimi-teal-ink);
+}
+
+/* ---------- Bảng ---------- */
+.fi-ta-ctn {
+    overflow: hidden;
+}
+.fi-ta-header-ctn,
+.fi-ta-header {
+    border-color: var(--adm-row-line);
+}
+.fi-ta-header-cell,
+.fi-ta-header-cell-label {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-mimi-text-muted);
+}
+.fi-ta-header-cell {
+    background: #fff;
+    padding: 14px 16px;
+}
+.fi-ta-row {
+    border-top: 2px solid var(--adm-row-line);
+}
+.fi-ta-cell {
+    font-size: 16px;
+}
+.fi-ta-text-item-label,
+.fi-ta-text-item {
+    font-size: 16px;
+}
+.fi-ta-text-item-label:not(.text-custom-600) {
+    color: var(--color-mimi-text);
+}
+.fi-ta-text-item.fi-ta-text-item-weight-bold,
+.fi-ta-text-item-label.font-bold {
+    font-size: 18px;
+}
+.fi-ta-record-image,
+.fi-ta-image-column img {
+    border-radius: 16px;
+    box-shadow: 0 4px 0 #aaadb0;
+}
+.fi-ta-actions .fi-link,
+.fi-ta-actions .fi-ac-link-action {
+    text-decoration: underline;
+}
+
+/* ---------- Huy hiệu (trạng thái, loại việc) ---------- */
+.fi-badge {
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-weight: 800;
+    font-size: 13px;
+    --tw-ring-shadow: 0 0 #0000;
+    box-shadow: 0 3px 0 #b9a8b0;
+}
+.fi-badge.fi-color-primary {
+    background: #fbe4ee;
+    color: var(--color-mimi-link);
+}
+.fi-badge.fi-color-info {
+    background: var(--color-mimi-teal-50);
+    color: var(--color-mimi-teal-ink);
+    box-shadow: 0 3px 0 #a5b3b3;
+}
+.fi-badge.fi-color-danger {
+    background: var(--color-mimi-wrong-bg);
+    color: var(--color-mimi-wrong-ink);
+}
+.fi-badge.fi-color-gray {
+    background: var(--color-mimi-pink-50);
+    color: #2e3a4a;
+    box-shadow: 0 3px 0 #b6abb1;
+}
+.fi-badge .fi-badge-label {
+    color: inherit;
+}
+/* Chữ màu (cột giọng đọc, giấy phép): đậm, cùng tông thiết kế. Filament đặt màu bằng biến --c-* trong style. */
+.fi-ta-text-item-label.text-custom-600[style*='primary'] {
+    color: var(--color-mimi-link);
+    font-weight: 800;
+}
+.fi-ta-text-item-label.text-custom-600[style*='danger'] {
+    color: var(--color-mimi-wrong-ink);
+    font-weight: 800;
+}
+
+/* ---------- Dashboard I1: thẻ số và bảng việc cần làm ---------- */
+.mimi-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+}
+.mimi-stat {
+    display: block;
+    padding: 18px;
+    border: var(--adm-card);
+    border-radius: var(--radius-mimi-tile);
+    background: #fff;
+    box-shadow: var(--adm-card-shadow);
+    text-decoration: none;
+    color: inherit;
+}
+a.mimi-stat:hover {
+    transform: translateY(-1px);
+}
+.mimi-stat-label {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--color-mimi-text-muted);
+}
+.mimi-stat-value {
+    margin-top: 4px;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+.mimi-stat-note {
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--color-mimi-text-muted);
+}
+.mimi-todo {
+    border: var(--adm-card);
+    border-radius: var(--radius-mimi-tile);
+    background: #fff;
+    box-shadow: var(--adm-card-shadow);
+    overflow-x: auto;
+}
+.mimi-todo table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+.mimi-todo th {
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--color-mimi-text-muted);
+}
+.mimi-todo td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    border-top: 2px solid var(--adm-row-line);
+}
+.mimi-todo td a {
+    font-weight: 800;
+    color: var(--color-mimi-link);
+    text-decoration: underline;
+}
+.mimi-todo td a:hover {
+    color: var(--color-mimi-link-hover);
+}
+.mimi-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 800;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.mimi-chip-image {
+    background: var(--color-mimi-teal-50);
+    color: var(--color-mimi-teal-ink);
+    box-shadow: 0 3px 0 #a5b3b3;
+}
+.mimi-chip-audio {
+    background: #e6f1fb;
+    color: #0b4f86;
+    box-shadow: 0 3px 0 #aab2b9;
+}
+.fi-wi {
+    gap: 22px;
+}
+.fi-page-dashboard .fi-wi-widget {
+    --tw-ring-shadow: 0 0 #0000;
+}
+
+/* ---------- I3: sửa từ ---------- */
+.mimi-subheading {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--color-mimi-text);
+}
+.mimi-divider {
+    height: 2px;
+    margin-bottom: 18px;
+    background: var(--color-mimi-pink-border);
+}
+.mimi-image-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    border-radius: var(--radius-mimi-tile);
+    background: var(--color-mimi-teal-50);
+    box-shadow: 0 4px 0 #a5b3b3, 0 10px 16px -4px rgb(143 45 95 / 0.18);
+    overflow: hidden;
+}
+.mimi-image-tile img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.mimi-voice-label {
+    font-size: 15px;
+    font-weight: 800;
+}
+.mimi-voice-state {
+    margin-top: 4px;
+    font-size: 14px;
+    font-weight: 700;
+}
+.mimi-voice-state.is-missing {
+    color: var(--color-mimi-wrong-ink);
+}
+.mimi-voice-state.is-ready {
+    color: var(--color-mimi-link);
+}
+.mimi-note {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-mimi-text-muted);
+}
+/* Nhóm tuổi: nút bật/tắt dạng chip hồng như thiết kế */
+.fi-fo-toggle-buttons .fi-btn {
+    min-height: 0;
+    padding: 5px 12px;
+    font-size: 16px;
+}
+.fi-fo-toggle-buttons label.fi-btn,
+.fi-fo-toggle-buttons .fi-btn {
+    background: var(--color-mimi-pink-50);
+    color: #2e3a4a;
+    border: 0;
+    box-shadow: 0 3px 0 #b6abb1;
+}
+.fi-fo-toggle-buttons input:checked + label.fi-btn {
+    background: var(--color-mimi-pink);
+    color: var(--color-mimi-ink);
+    box-shadow: 0 3px 0 var(--color-mimi-pink-shadow);
+}
+/* Ba nút cuối thẻ Trạng thái: rộng bằng thẻ */
+.mimi-actions .fi-ac {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+.mimi-actions .fi-btn {
+    width: 100%;
+    min-height: 50px;
+    font-size: 17px;
+}

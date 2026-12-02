@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Support\Facades\Storage;
 
 /**
  * Ảnh hoặc âm thanh. Cột asset_license_id là NOT NULL ở DB nên không thể tạo media thiếu giấy phép.
@@ -37,6 +38,11 @@ class MediaAsset extends Model
         return [
             'type' => MediaType::class,
         ];
+    }
+
+    public function url(): string
+    {
+        return Storage::disk($this->disk)->url($this->path);
     }
 
     /** @return BelongsTo<AssetLicense, $this> */
