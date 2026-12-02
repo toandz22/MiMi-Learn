@@ -1,0 +1,74 @@
+name: CI
+
+# Chạy cho mọi PR và khi gộp vào main. Không chạy push cho nhánh khác để khỏi chạy đôi
+# (nhánh nào có PR thì đã được pull_request bao phủ).
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    name: Lint, types, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Cài PHP 8.3
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          tools: composer:v2
+          # pdo_sqlite: test dùng SQLite trong bộ nhớ (xem phpunit.xml)
+          extensions: mbstring, intl, gd, bcmath, zip, curl, xml, pdo_sqlite, sqlite3
+          coverage: none
+
+      - name: Cài Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/composer/files
+          key: composer-${{ runner.os }}-${{ hashFiles('composer.lock') }}
+          restore-keys: composer-${{ runner.os }}-
+
+      - name: Cài phụ thuộc PHP
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Cài phụ thuộc Node
+        run: npm ci
+
+      - name: Tạo .env và khóa ứng dụng
+        run: |
+          cp .env.example .env
+          php artisan key:generate --no-interaction
+
+      - name: Pint (kiểu code PHP)
+        run: composer lint
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: TypeScript (kiểm kiểu)
+        run: npm run types
+
+      # Phải build trước khi test: test render trang Inertia nên cần public/build/manifest.json.
+      - name: Build frontend
+        run: npm run build
+
+      - name: Pest
+        run: composer test
