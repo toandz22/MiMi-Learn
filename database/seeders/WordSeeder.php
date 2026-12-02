@@ -13,6 +13,7 @@ use App\Enums\WordVisibility;
 use App\Models\AssetLicense;
 use App\Models\MediaAsset;
 use App\Models\Topic;
+use App\Models\Unit;
 use App\Models\Word;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
@@ -48,6 +49,12 @@ class WordSeeder extends Seeder
                     ['name_vi' => $topicData['name_vi'], 'name_en' => $topicData['name_en'], 'sort_order' => ++$order],
                 );
 
+                // Mỗi chủ đề mẫu có một unit mẫu để thử bộ lọc unit ở C1 (P1.04). Unit thật do người làm nội dung nhập (P0.07).
+                $unit = Unit::updateOrCreate(
+                    ['owner_id' => null, 'curriculum' => 'Mimi Learn (mẫu)', 'name' => "Unit {$order}: {$topicData['name_en']}"],
+                    ['sort_order' => $order],
+                );
+
                 foreach ($topicData['words'] as $row) {
                     [$headword, $pos, $ipa, $meaning, $ages] = $row;
 
@@ -58,6 +65,7 @@ class WordSeeder extends Seeder
                             'spelling_us' => $row[5] ?? null,
                             'ipa_gb' => $ipa,
                             'meaning_vi' => $meaning,
+                            'unit_id' => $unit->id,
                             'age_bands' => self::AGES[$ages],
                             'status' => WordStatus::Approved,
                             'visibility' => WordVisibility::Shared,

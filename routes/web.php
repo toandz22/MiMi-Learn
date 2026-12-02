@@ -9,6 +9,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dev\DevPlayController;
 use App\Http\Controllers\PlayAttemptController;
 use App\Http\Controllers\PlayController;
+use App\Http\Controllers\WordController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -62,9 +63,13 @@ Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
         Route::delete('{student}', [ClassroomStudentController::class, 'destroy'])->name('destroy');
     });
 
-    // Mục thanh bên chưa có: trang "Sắp có" (làm ở các mã việc sau: P1.04, P1.08, P1.11).
+    // C1, C2 (P1.04). Policy ở controller: cô chỉ thấy kho chung đã duyệt và từ riêng của mình.
+    // `{word}` chỉ nhận số để P1.05 thêm `words/create` mà không bị nuốt.
+    Route::get('words', [WordController::class, 'index'])->name('words.index');
+    Route::get('words/{word}', [WordController::class, 'show'])->whereNumber('word')->name('words.show');
+
+    // Mục thanh bên chưa có: trang "Sắp có" (làm ở các mã việc sau: P1.08, P1.11).
     Route::get('activities', ComingSoonController::class)->defaults('section', 'activities')->name('activities.index');
-    Route::get('words', ComingSoonController::class)->defaults('section', 'words')->name('words.index');
     Route::get('assignments', ComingSoonController::class)->defaults('section', 'assignments')->name('assignments.index');
 });
 
