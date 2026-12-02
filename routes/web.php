@@ -6,6 +6,9 @@ use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\ComingSoonController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\Dev\DevPlayController;
+use App\Http\Controllers\PlayAttemptController;
+use App\Http\Controllers\PlayController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -26,6 +29,18 @@ Route::get('dev/speech', function () {
 
     return Inertia::render('dev/speech');
 })->name('dev.speech');
+
+// Trang thử khung chạy trò chơi (P1.07): chỉ local. ?preview=1 là chế độ xem thử (không ghi attempt).
+Route::get('dev/play', DevPlayController::class)->name('dev.play');
+
+// Màn chơi của bé và phụ huynh (P1.07): không đăng nhập, token trong link lớp. Có giới hạn tốc độ.
+Route::middleware('throttle:play')->prefix('play/{token}')->where(['token' => '[A-Za-z0-9]{20,64}'])->group(function () {
+    Route::get('/', [PlayController::class, 'show'])->name('play.show');
+    // PUT idempotent: gửi lại khi mất mạng không tạo lượt chơi thứ hai. Miễn CSRF (bootstrap/app.php).
+    Route::put('attempts/{key}', [PlayAttemptController::class, 'save'])
+        ->where('key', '[A-Za-z0-9_-]{16,64}')
+        ->name('play.attempts.save');
+});
 
 // Khu vực của cô giáo: phải đăng nhập, đã xác nhận email, và là tài khoản teacher.
 Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
