@@ -1,0 +1,77 @@
+# Mimi Learn
+
+Web SaaS cho **cô giáo** tự tạo trò chơi và phiếu bài tập in tiếng Anh cho bé **2–10 tuổi** (3 nhóm: 2–4, 5–7, 8–10). Người làm: Toàn (PHP Team Lead). **Trả lời, comment giải thích, tài liệu và nội dung giao diện bằng TIẾNG VIỆT.** Tên biến, bảng, class, commit message dùng tiếng Anh.
+
+## Stack
+- Laravel 12, PHP 8.2+ (khuyên 8.3), Pest để test
+- Inertia.js + React (Laravel React starter kit) + Tailwind, TypeScript
+- MySQL 8; Redis khi cần queue/cache (Phase 1 có thể dùng `database` driver)
+- Admin: Filament 3 ở `/admin` (làm ở P1.14), tách hẳn khỏi trang cô giáo
+- Chạy local: Apache trỏ DocumentRoot vào `public/`, Vite dev server cho frontend (`npm run dev`)
+- Repo ở GitHub. CI (GitHub Actions) chạy lint + test trên mỗi PR.
+
+## Quyết định ĐÃ CHỐT (không đề xuất lại trừ khi Toàn yêu cầu)
+1. **Cách dùng:** phụ huynh mở link lớp cô gửi trong nhóm Zalo → chọn tên bé → đưa điện thoại/laptop cho bé. Màn của bé và phụ huynh phải chạy tốt trên cả điện thoại (390px) và laptop (1440px), một bản responsive.
+2. **Một nội dung, nhiều trò chơi** (kiểu Wordwall): mỗi bộ từ có một chuỗi trò chơi, đổi trò bằng một chạm.
+3. **Ngân hàng từ vựng chung:** mỗi từ có ảnh, âm thanh, IPA, nghĩa tiếng Việt, loại từ. Cô tự thêm từ: thủ công, nhập từ file mẫu, tìm ảnh realtime từ thư viện ảnh bên thứ ba (hai cách sau thuộc Phase 2).
+4. **Giọng đọc:** Anh–Anh hoặc Anh–Mỹ, nam hoặc nữ, tốc độ đọc, cô tự ghi âm. Phase 1 dùng `speechSynthesis` của trình duyệt, có dự phòng khi máy không có giọng (báo nhẹ, không treo). Ghi âm là phần sau.
+5. **Tạo bài KHÔNG bắt buộc dùng AI.** AI là tùy chọn ở Phase 4.
+6. **Miễn phí giai đoạn đầu, có hạn mức.**
+7. **Trang Admin (quản trị hệ thống) và trang tạo bài (cô giáo) là hai trang khác nhau**, vai trò khác nhau.
+8. **HOÃN sang phiên bản sau:** chế độ lớp học trên TV và phòng realtime. Không viết code, route hay bảng cho hai thứ này.
+
+## Tài liệu và spec (đọc trước khi làm)
+
+Mọi tài liệu và spec nằm trong thư mục `docs/` (Markdown, tiếng Việt). Claude Code KHÔNG đọc được các link claude.ai (Docs, canvas), nên `docs/` là nguồn sự thật.
+
+- `docs/README.md` — mục lục và cách dùng
+- `docs/decisions-and-gaps.md` — chỗ các nguồn lệch nhau và việc còn mở. Nếu vướng chỗ ghi “hỏi Toàn”: DỪNG và hỏi
+- `docs/prd.md` — sản phẩm, luồng, nội dung, âm thanh, ảnh, chi phí, rủi ro
+- `docs/phases.md` — mã việc P0.xx…P5.xx, công, “Xong khi”, phụ thuộc. Làm đúng mã việc, không mở rộng
+- `docs/games.md` — 16 trò chơi theo nhóm tuổi, phiếu in, giọng đọc
+- `docs/data-model.md` — bảng DB và 3 nguyên tắc kiến trúc (`docs/schema.md` do P0.06 tạo là bản thật)
+- `docs/design-system.md` — màu, chữ, nút 3D, Mimi, animation, 8 visual style
+- `docs/screens/README.md` + `docs/screens/<trang>.md` — spec từng màn A–K
+- `PROMPTS.md` (ở gốc repo) — prompt mẫu cho từng mã việc đầu tiên (P0.01, P0.06, P0.02, P1.01)
+
+Quy trình mỗi mã việc: (1) đọc mã việc trong `docs/phases.md`; (2) đọc spec các màn nó nêu trong `docs/screens/`; (3) đọc `games.md`, `data-model.md`, `design-system.md` phần liên quan; (4) nêu ngắn kế hoạch rồi làm.
+
+Quy ước: `[Suy ra]` trong docs = đề xuất tự suy ra, được đổi. Chữ hiển thị lấy nguyên văn từ spec. Chế độ TV (nhóm G, `docs/screens/g-…`) và phòng realtime đã HOÃN: không viết code, route, bảng. Khi sửa hành vi một màn, sửa file spec tương ứng trong cùng PR.
+
+## Thương hiệu / giao diện
+- Hồng `#dc71a5`, xanh ngọc `#64bbb8`. Chữ đặt trên nền hồng dùng tím đậm `#3D0F26` (đủ tương phản).
+- Đúng = xanh ngọc, sai = đỏ. Bo góc lớn; nút và ô có bóng 3D cho đáng yêu.
+- Linh vật **Mimi** (mèo hồng) xuất hiện ở phản hồi đúng/sai, tiến độ, màn hoàn thành.
+- Dropdown phải là `<select>` thật, đủ các lựa chọn.
+- Khai báo màu thành token Tailwind (`mimi-pink`, `mimi-teal`, `mimi-ink`), không gõ mã hex rải rác.
+- Canvas thiết kế là chuẩn: https://claude.ai/artifact/D3uAe1gULUHHkXu8bfxDGA (trang A–J). Kế hoạch phase: https://claude.ai/artifact/9EFmZhEYGUNZGZ7JVfVfB6. Làm đúng mã việc (P0.xx, P1.xx) và tiêu chí "Xong khi" trong kế hoạch. Claude Code không đọc được các link này, đọc `docs/` thay.
+
+## Kiến trúc: 3 nguyên tắc giữ từ đầu (sửa sau rất tốn)
+1. **Bé không có tài khoản.** Link lớp mang token ngẫu nhiên, có hạn, thu hồi được, có giới hạn tốc độ. Bé chỉ chọn tên trong danh sách, không nhập tự do.
+2. **Khi publish bài, lưu bản chụp cố định** (`activity_snapshots`). Kết quả của bé (`attempts`) trỏ vào bản chụp, không trỏ vào bài đang sửa.
+3. **Mọi ảnh và âm thanh gắn giấy phép** (`asset_licenses`) ngay khi vào kho: tác giả, nguồn, loại giấy phép, URL.
+
+Cấu trúc gợi ý: trang cô giáo là Inertia pages; game của bé ở route `/play/{token}`, bundle React riêng, mỗi trò một chunk (lazy), chỉ dùng CSS/SVG/Web Audio, chưa dùng engine game nặng (máy yếu, trình duyệt trong Zalo).
+
+## Bảo mật dữ liệu trẻ em (bắt buộc)
+- Chỉ lưu **tên gọi/biệt danh** của bé. KHÔNG lưu họ tên đầy đủ, ngày sinh, ảnh bé, địa chỉ, SĐT, vị trí.
+- Không đưa tên bé vào URL, log, Sentry, sự kiện đo lường; dùng id nội bộ.
+- Xóa bé phải xóa kết quả của bé (kể cả bản sao lưu theo chính sách ở P0.05).
+- Không script quảng cáo/theo dõi bên thứ ba trên màn của bé.
+- Mọi route của cô phải có policy: cô chỉ thấy lớp, bài, bé của mình. Admin dùng guard/vai trò riêng.
+- Không commit `.env`, khóa API, dữ liệu thật. Seeder chỉ dùng dữ liệu demo.
+
+## Quy ước code
+- PHP: PSR-12, `declare(strict_types=1)`, chạy `vendor/bin/pint` trước khi commit. Controller mỏng, logic vào Action/Service class; validate bằng FormRequest; phân quyền bằng Policy.
+- DB: migration có `down()`; khóa ngoại và index rõ ràng; bảng số nhiều snake_case; không sửa migration đã merge, thêm migration mới.
+- React/TS: component hàm, không `any`; lint bằng `npm run lint`, kiểu bằng `npm run types` (hoặc script tương đương của starter kit).
+- Văn bản hiển thị cho người dùng nằm trong file ngôn ngữ (mặc định tiếng Việt), không rải chuỗi cứng khắp component.
+- Test: Pest cho backend, Playwright cho luồng chính (P1.17). Việc nào có "Xong khi" thì viết test chứng minh.
+- Git: nhánh `feature/P1.01-teacher-auth`; commit nhỏ, thông điệp dạng `P1.01: thêm đăng ký cô giáo`; mỗi mã việc một PR.
+- Ảnh vào kho: xử lý ra WebP nhiều cỡ, mỗi ảnh dưới 200KB.
+
+## Cách làm việc với Toàn
+- Trước khi làm, đọc mã việc và tiêu chí "Xong khi"; nêu ngắn kế hoạch rồi làm. Không mở rộng phạm vi sang mã việc khác.
+- Nếu thay đổi mâu thuẫn mục "Quyết định đã chốt", dừng lại và hỏi.
+- Sau khi xong, báo: đã làm gì, chạy lệnh nào để kiểm, test nào pass, còn thiếu gì. Không nói "xong" khi chưa chạy test.
+- Máy Toàn: Ubuntu, Apache2 (user www-data), PHP 8.x. Nhớ Apache và CLI có thể dùng hai bản PHP khác nhau; chú ý quyền ghi `storage/` và `bootstrap/cache/`.
