@@ -102,6 +102,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 11. **Ảnh seed là một hình SVG giả dùng chung** (`storage/app/public/placeholders/word.svg`, do `WordSeeder` tự tạo), mỗi từ vẫn có dòng `media_assets` + `asset_licenses` riêng (`self_made`, tác giả "Mimi Learn (dữ liệu mẫu)"). 100 từ thật có ảnh thật và giấy phép thật là việc P0.07. Ảnh thật vào kho phải là WebP, dưới 200 KB (quy ước dự án).
 12. **Test dùng SQLite trong bộ nhớ** (đã chốt ở P0.01). Các điểm khác MySQL đã kiểm tay trên MySQL 8 (xem mục 6): JSON, khóa ngoại kép, `RESTRICT`, collation `utf8mb4`. Hiện **chưa có** tính năng nào chỉ chạy ở MySQL, nên giữ SQLite; xem lại khi dùng fulltext hoặc truy vấn JSON phức tạp.
 
+13. **`words.image_rejection_reason`** (P1.14, migration `add_image_rejection_reason_to_words_table`): lý do khi admin bấm "Từ chối hình" ở màn I3; xóa khi từ được duyệt lại.
+
 ## 5. Dữ liệu demo (seeder)
 
 ```bash
