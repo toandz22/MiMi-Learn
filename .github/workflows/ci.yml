@@ -66,6 +66,9 @@ jobs:
       - name: TypeScript (kiểm kiểu)
         run: npm run types
 
+      - name: Vitest (test component React)
+        run: npm test
+
       # Phải build trước khi test: test render trang Inertia nên cần public/build/manifest.json.
       - name: Build frontend
         run: npm run build

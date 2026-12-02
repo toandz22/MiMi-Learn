@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './fonts.css';
+@import './mimi.css';
 
 @plugin 'tailwindcss-animate';
 
@@ -7,8 +9,10 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
+    /* 'Mimi Sans' = Nunito (dấu tiếng Việt) + Noto Sans cho IPA, xem fonts.css; sau đó mới tới font hệ thống. */
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+        'Mimi Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
 
     --radius-lg: var(--radius);
     --radius-md: calc(var(--radius) - 2px);
