@@ -1,0 +1,21 @@
+# Implement: nhật ký công việc đã làm
+
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-02 (thêm P1.03).
+
+| Mã việc | Nội dung | Nhánh | PR | Trạng thái |
+|---|---|---|---|---|
+| [P0.01](P0.01-environment.md) | Môi trường, Laravel 12 + React, Pest, Pint, CI | `feature/P0.01-environment` | #1 | Đã merge |
+| [P0.06](P0.06-schema.md) | Schema DB v1 và seeder | `feature/P0.06-schema` | #2 | Đã merge |
+| [P0.02](P0.02-design-system.md) | Design system bằng code | `feature/P0.02-design-system` | #3 | Đã merge |
+| [P1.01](P1.01-teacher-auth.md) | Tài khoản cô giáo: đăng ký, đăng nhập, quên mật khẩu, xác nhận email | `feature/P1.01-teacher-auth` | #4 | Đã merge |
+| [P1.03](P1.03-classrooms.md) | Lớp học tối thiểu (B2–B4), tổng quan của cô (B1), thanh bên cô | `feature/P1.03-classrooms` | chưa mở | Chờ merge |
+
+## Việc còn mở và chưa kiểm được (tổng hợp)
+
+- Toàn chưa so ảnh chụp `docs/screenshots/` với canvas A–E và J1.
+- Chưa thử trên máy thật, Safari iOS, trình duyệt trong Zalo (P0.03 đã dời sang P1.17).
+- `npm run dev` đang chạy từ trước báo 500 với trang `/design-system`; bản build chạy bình thường. Cần khởi động lại `npm run dev`.
+- `npm audit` báo 25 lỗ hổng từ lockfile của starter kit; chưa sửa, để PR riêng.
+- Màn cài đặt (settings/*), confirm-password của starter kit còn tiếng Anh (màn H); khung thanh bên của chúng đã tiếng Việt từ P1.03. Đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác nhận email đã làm ở P1.01.
+- P1.03: `Tạo bài mới`, `Giao bài mới`, `Xem kết quả` còn trỏ trang "Sắp có" (D1, E1, E4 ở P1.08, P1.11, P1.13); tab "Link của lớp" chờ P1.11; "Hạn mức tháng này" giữ chỗ (P3). Cần Toàn xem các chỗ `[Suy ra]` trong `P1.03-classrooms.md` (nhất là nút Sửa lớp, Xóa lớp).
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.02, P1.04 trở đi).
