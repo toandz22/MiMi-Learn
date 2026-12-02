@@ -88,6 +88,11 @@
     --animate-mimi-float: mimi-float 5s ease-in-out infinite;
     --animate-mimi-twinkle: mimi-twinkle 2.6s ease-in-out infinite;
     --animate-mimi-drift: mimi-drift 14s ease-in-out infinite;
+    /* Màn chơi (P1.07): docs/design-system.md mục 5 */
+    --animate-mimi-hintp: mimi-hintp 1s ease-in-out infinite;
+    --animate-mimi-ring: mimi-ring 1.4s ease-out infinite;
+    --animate-mimi-dance: mimi-dance 0.9s ease-in-out infinite;
+    --animate-mimi-confetti: mimi-confetti 1.8s ease-in forwards;
 
     @keyframes mimi-shake {
         0%,
@@ -271,6 +276,48 @@
         }
         50% {
             transform: translateX(28px);
+        }
+    }
+    @keyframes mimi-hintp {
+        0%,
+        100% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.07);
+        }
+    }
+    @keyframes mimi-ring {
+        0% {
+            transform: scale(1);
+            opacity: 0.55;
+        }
+        100% {
+            transform: scale(1.7);
+            opacity: 0;
+        }
+    }
+    @keyframes mimi-dance {
+        0%,
+        100% {
+            transform: translateY(0) rotate(0);
+        }
+        25% {
+            transform: translateY(-8px) rotate(-4deg);
+        }
+        75% {
+            transform: translateY(-8px) rotate(4deg);
+        }
+    }
+    /* Mảnh giấy rơi: --x-drift, --spin và --delay đặt riêng cho từng mảnh (components/confetti.tsx) */
+    @keyframes mimi-confetti {
+        0% {
+            transform: translate3d(0, -12vh, 0) rotate(0);
+            opacity: 1;
+        }
+        100% {
+            transform: translate3d(var(--x-drift, 0), 105vh, 0) rotate(var(--spin, 540deg));
+            opacity: 0.9;
         }
     }
     @keyframes mimi-toast {
