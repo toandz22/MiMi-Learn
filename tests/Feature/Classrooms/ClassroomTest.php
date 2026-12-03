@@ -392,6 +392,6 @@ test('các mục thanh bên chưa làm trỏ tới trang Sắp có', function (s
     $this->actingAs(teacher())->get($path)->assertInertia(fn ($page) => $page
         ->component('coming-soon')->where('section', $section));
 })->with([
-    ['/activities', 'activities'],
+    // `/activities` (Bài của tôi) đã làm ở P1.08, xem tests/Feature/Activities.
     ['/assignments', 'assignments'],
 ]);

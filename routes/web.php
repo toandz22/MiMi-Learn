@@ -2,6 +2,9 @@
 
 declare(strict_types=1);
 
+use App\Http\Controllers\ActivityController;
+use App\Http\Controllers\ActivityPreviewController;
+use App\Http\Controllers\ActivityWordController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\ComingSoonController;
@@ -93,8 +96,22 @@ Route::middleware(['auth', 'verified', 'teacher', 'onboarded'])->group(function 
         ->whereNumber('word')->middleware('throttle:20,1')->name('words.update');
     Route::post('words/{word}/duplicate', [WordController::class, 'duplicate'])->whereNumber('word')->name('words.duplicate');
 
-    // Mục thanh bên chưa có: trang "Sắp có" (làm ở các mã việc sau: P1.08, P1.11).
-    Route::get('activities', ComingSoonController::class)->defaults('section', 'activities')->name('activities.index');
+    // Trình tạo bài không AI (P1.08): Bài của tôi, D1, bước chọn từ, D6, D7. Policy ở controller: cô chỉ thấy bài của mình.
+    Route::get('activities', [ActivityController::class, 'index'])->name('activities.index');
+    Route::get('activities/new', [ActivityController::class, 'create'])->name('activities.new');
+    Route::get('activities/new/words', [ActivityWordController::class, 'pick'])->name('activities.pick-words');
+    Route::post('activities', [ActivityController::class, 'store'])->middleware('throttle:60,1')->name('activities.store');
+    Route::prefix('activities/{activity}')->whereNumber('activity')->group(function () {
+        Route::get('games', [ActivityController::class, 'games'])->name('activities.games');
+        // Lưu nháp tự động: nhiều lần trong phút, nhưng không vô hạn.
+        Route::patch('/', [ActivityController::class, 'update'])->middleware('throttle:120,1')->name('activities.update');
+        Route::put('words', [ActivityWordController::class, 'update'])->name('activities.words.update');
+        Route::get('preview', [ActivityPreviewController::class, 'show'])->name('activities.preview');
+        Route::get('preview/play', [ActivityPreviewController::class, 'play'])->name('activities.preview.play');
+        Route::post('publish', [ActivityPreviewController::class, 'publish'])->middleware('throttle:30,1')->name('activities.publish');
+    });
+
+    // Mục thanh bên chưa có: trang "Sắp có" (P1.11 làm trang giao bài).
     Route::get('assignments', ComingSoonController::class)->defaults('section', 'assignments')->name('assignments.index');
 });
 

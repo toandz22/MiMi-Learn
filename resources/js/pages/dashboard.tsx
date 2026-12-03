@@ -35,7 +35,7 @@ export default function Dashboard({ stats, assignments, confused_words }: Props)
                             actions={
                                 <Button asChild>
                                     {/* D1 chưa làm (P1.08): tạm tới trang "Sắp có". */}
-                                    <Link href={route('activities.index')}>{t.createActivity}</Link>
+                                    <Link href={route('activities.new')}>{t.createActivity}</Link>
                                 </Button>
                             }
                         />
@@ -73,7 +73,7 @@ export default function Dashboard({ stats, assignments, confused_words }: Props)
                             <p className="text-mimi-text text-lg font-extrabold">{t.assignments.emptyTitle}</p>
                             <p className="text-mimi-text-muted max-w-md text-base">{t.assignments.emptyText}</p>
                             <Button asChild size="md">
-                                <Link href={route('activities.index')}>{t.createActivity}</Link>
+                                <Link href={route('activities.new')}>{t.createActivity}</Link>
                             </Button>
                         </div>
                     ) : (

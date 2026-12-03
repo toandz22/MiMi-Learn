@@ -57,6 +57,8 @@ export type PlayPayload = {
     questions: PlayQuestion[];
     assets: { images: string[] };
     voice: VoiceSettings;
+    /** Cài đặt của bài mà màn chơi dùng (D6). `sound: false` = cô tắt âm thanh: màn chơi bắt đầu ở chế độ tắt tiếng. */
+    settings?: { sound: boolean };
     student: PlayStudent | null;
     /** Đường dẫn có `__KEY__` thay bằng khóa lượt chơi; null khi xem thử. */
     attemptEndpoint: string | null;

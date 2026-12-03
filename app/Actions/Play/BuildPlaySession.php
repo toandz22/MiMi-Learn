@@ -28,9 +28,11 @@ class BuildPlaySession
         }
 
         $pairings = QuestionCatalog::m6Pairings($payload);
+        // D6 "Trộn thứ tự đáp án" (mặc định bật). Tắt thì các ô của N1/L1 xếp theo thứ tự từ trong bài.
+        $shuffleOptions = (bool) ($payload['settings']['shuffle_options'] ?? true);
         $questions = [];
         foreach (QuestionCatalog::questions($payload) as $question) {
-            $questions[] = $this->question($question, $words, $pairings, $scope);
+            $questions[] = $this->question($question, $words, $pairings, $scope, $shuffleOptions);
         }
 
         // Trộn thứ tự câu TRONG từng trò (không trộn lẫn các trò: bài là chuỗi trò, mỗi trò chơi trọn rồi mới sang trò sau).
@@ -76,7 +78,7 @@ class BuildPlaySession
      * @param  array<int, int>  $pairings  M6: id từ của hình => id từ hiện cạnh hình
      * @return array<string, mixed>
      */
-    private function question(array $question, array $words, array $pairings, string $scope): array
+    private function question(array $question, array $words, array $pairings, string $scope, bool $shuffleOptions = true): array
     {
         $word = $words[$question['word_id']];
         $salt = AnswerProof::salt($scope, $question['id']);
@@ -100,11 +102,11 @@ class BuildPlaySession
             // N1: ô đúng + tối đa 3 hình đánh lạc hướng lấy ngẫu nhiên từ các từ khác, rồi trộn thứ tự.
             'N1' => [...$base, 'options' => $this->options($word, $words, fn (array $w): array => [
                 'id' => $w['id'], 'imageUrl' => $w['image_url'], 'label' => $w['meaning_vi'],
-            ])],
+            ], shuffle: $shuffleOptions)],
             // L1: giống N1 nhưng đáp án là chữ (nghĩa tiếng Việt); không lấy hai đáp án trùng nghĩa.
             'L1' => [...$base, 'options' => $this->options($word, $words, fn (array $w): array => [
                 'id' => $w['id'], 'imageUrl' => null, 'label' => $w['meaning_vi'],
-            ], distinctMeaning: true)],
+            ], distinctMeaning: true, shuffle: $shuffleOptions)],
             // M6: hình của từ đúng; từ hiện cạnh hình là từ đúng hoặc từ khác. Lựa chọn 1 = Đúng, 0 = Sai.
             'M6' => $this->trueFalse($base, $word, $words[$pairings[$word['id']] ?? $word['id']], $salt),
             'M1' => $this->pairs($base, $question['word_ids'], $words, $salt),
@@ -119,7 +121,7 @@ class BuildPlaySession
      * @param  callable(array<string, mixed>): array<string, mixed>  $format
      * @return list<array<string, mixed>>
      */
-    private function options(array $word, array $words, callable $format, bool $distinctMeaning = false): array
+    private function options(array $word, array $words, callable $format, bool $distinctMeaning = false, bool $shuffle = true): array
     {
         $others = array_values(array_filter($words, fn (array $other): bool => $other['id'] !== $word['id']
             && (! $distinctMeaning || ($other['meaning_vi'] !== '' && $other['meaning_vi'] !== $word['meaning_vi']))));
@@ -135,7 +137,13 @@ class BuildPlaySession
             }
             $picked[] = $other;
         }
-        shuffle($picked);
+        if ($shuffle) {
+            shuffle($picked);
+        } else {
+            // Thứ tự từ trong bài (khóa của $words là id từ, theo thứ tự cô sắp).
+            $order = array_flip(array_keys($words));
+            usort($picked, fn (array $a, array $b): int => $order[$a['id']] <=> $order[$b['id']]);
+        }
 
         return array_map($format, $picked);
     }

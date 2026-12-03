@@ -56,6 +56,7 @@ export const words = {
     },
 
     selection: {
+        empty: 'Chưa chọn từ nào.', // [Suy ra] thanh chọn từ ở trình tạo bài hiện cả khi chưa chọn
         summary: 'Đã chọn {count} từ: {words}',
         more: ' và {more} từ nữa',
         clear: 'Bỏ chọn tất cả',
