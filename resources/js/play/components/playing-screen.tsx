@@ -160,7 +160,7 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
                     </div>
 
                     <div className="order-2 mt-auto lg:order-1 lg:mt-0 lg:flex lg:w-[340px] lg:flex-none lg:flex-col lg:items-center lg:justify-center">
-                        <div className="bg-mimi-play-bg/90 sticky bottom-0 z-10 flex w-full flex-col gap-1.5 pt-1 lg:static lg:bg-transparent lg:pt-0">
+                        <div className="play-dock bg-mimi-play-bg/90 sticky bottom-0 z-10 flex w-full flex-col gap-1.5 pt-1 lg:static lg:bg-transparent lg:pt-0">
                             <MimiCoach
                                 coach={runtime.coach}
                                 animated={runtime.settings.fx}

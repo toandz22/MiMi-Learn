@@ -49,6 +49,7 @@ export function Button({ className, variant, size, fullWidth, asChild = false, t
     return (
         <Comp
             data-slot="mimi-button"
+            data-variant={variant ?? 'primary'}
             type={asChild ? undefined : type}
             className={cn(buttonVariants({ variant, size, fullWidth }), className)}
             {...props}

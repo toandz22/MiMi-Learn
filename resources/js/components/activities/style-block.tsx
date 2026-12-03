@@ -15,6 +15,8 @@ type Props = {
     onToggleKidPick: (on: boolean) => void;
     onDefaultChange: (style: string) => void;
     onToggleStyle: (style: string) => void;
+    /** Địa chỉ màn chơi mẫu của bài với một style (mở ở tab mới). Không truyền thì ẩn liên kết. */
+    sampleHref?: (style: string) => string;
 };
 
 function styleName(code: string): string {
@@ -25,7 +27,7 @@ function styleName(code: string): string {
  * D6: "Visual style cho bé" (canvas): công tắc `Cho bé tự chọn style`, `<select>` Style mặc định (đủ 9 style),
  * lưới 9 ô bật/tắt và khối điện thoại nhỏ "Bé sẽ thấy". Ô mặc định không tắt được; tắt công tắc thì mọi bé chơi style mặc định.
  */
-export function StyleBlock({ styles, state, onToggleKidPick, onDefaultChange, onToggleStyle }: Props) {
+export function StyleBlock({ styles, state, onToggleKidPick, onDefaultChange, onToggleStyle, sampleHref }: Props) {
     const id = useId();
     // Style đang xem ở khối "Bé sẽ thấy": chạm vào ô nào thì xem ô đó (canvas), mặc định là style mặc định.
     const [previewCode, setPreviewCode] = useState(state.visual_style);
@@ -132,7 +134,17 @@ export function StyleBlock({ styles, state, onToggleKidPick, onDefaultChange, on
                     })}
                 </ul>
 
-                {previewCode !== 'mimi' && <p className="text-mimi-text-muted text-[13px] font-bold">{t.noSample}</p>}
+                {sampleHref && styles.includes(previewCode) && (
+                    <a
+                        href={sampleHref(previewCode)}
+                        target="_blank"
+                        rel="noopener"
+                        data-testid="style-sample-link"
+                        className="text-mimi-link hover:text-mimi-link-hover mimi-focus w-fit text-sm font-extrabold underline"
+                    >
+                        {t.sample}
+                    </a>
+                )}
 
                 <p className="text-mimi-text-muted text-[13px] leading-[1.45]">{t.ageHint}</p>
             </div>

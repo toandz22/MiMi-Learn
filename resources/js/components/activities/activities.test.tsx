@@ -104,17 +104,29 @@ describe('StyleBlock (D6)', () => {
         expect(onToggleStyle).toHaveBeenCalledExactlyOnceWith('forest');
     });
 
-    it('khối "Bé sẽ thấy" đổi hình dạng ô theo style đang xem; có gợi ý tuổi và ghi chú chưa có màn mẫu', () => {
-        render(<StyleBlock styles={STYLES} state={{ visual_style: 'mimi', allowed_styles: ['mimi'], kid_can_pick_style: false }} {...noop} />);
+    it('khối "Bé sẽ thấy" đổi hình dạng ô theo style đang xem; có gợi ý tuổi và liên kết "Xem màn chơi mẫu của bé"', () => {
+        render(
+            <StyleBlock
+                styles={STYLES}
+                state={{ visual_style: 'mimi', allowed_styles: ['mimi'], kid_can_pick_style: false }}
+                sampleHref={(code) => `/mau?style=${code}`}
+                {...noop}
+            />,
+        );
 
         expect(screen.getByText('Bé sẽ thấy: Mặc định Mimi (hồng và xanh ngọc)')).toBeInTheDocument();
         expect(document.querySelectorAll('[data-shape="mimi"]')).toHaveLength(4);
         expect(screen.getByText(/bé 2–4 tuổi hợp Rừng xanh, Nông trại, Đại dương/)).toBeInTheDocument();
-        expect(screen.queryByText(/chưa có màn mẫu/)).not.toBeInTheDocument();
+        expect(screen.getByTestId('style-sample-link')).toHaveAttribute('href', '/mau?style=mimi');
 
         fireEvent.click(document.querySelector('[data-style="forest"]')!);
         expect(screen.getByText('Bé sẽ thấy: Rừng xanh')).toBeInTheDocument();
         expect(document.querySelectorAll('[data-shape="forest"]')).toHaveLength(4);
-        expect(screen.getByText(/Style này chưa có màn mẫu/)).toBeInTheDocument();
+        expect(screen.getByTestId('style-sample-link')).toHaveAttribute('href', '/mau?style=forest');
+        expect(screen.getByText('Xem màn chơi mẫu của bé')).toHaveAttribute('target', '_blank');
+
+        // Style "Sắp có" không chọn được nên cũng không có màn mẫu để xem.
+        fireEvent.click(document.querySelector('[data-style="ocean"]')!);
+        expect(screen.getByTestId('style-sample-link')).toHaveAttribute('href', '/mau?style=forest');
     });
 });

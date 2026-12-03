@@ -1,0 +1,240 @@
+/*
+  Visual style của màn chơi (P1.10). Token (biến --play-*) do `resources/js/play/styles/play-styles.ts` đặt lên
+  <div data-play-style="..."> bao quanh màn chơi; file này chỉ chứa LUẬT dùng token, chung cho mọi style.
+  "Mặc định Mimi" không có luật nào ở đây: nó là diện mạo gốc của F4. Mọi luật chỉ áp cho style KHÁC mimi, nên thêm style
+  Phase 2 chỉ cần thêm một bộ token. Để không phải sửa component, luật nằm ngoài @layer nên thắng class tiện ích của Tailwind.
+  Trạng thái đúng/sai KHÔNG đổi theo style (đúng xanh ngọc, sai đỏ).
+*/
+
+/* Nền màn chơi */
+[data-play-style]:not([data-play-style='mimi']) .play-frame {
+    background: var(--play-bg);
+}
+
+/* Dải dính đáy trên điện thoại (Mimi + nút Tiếp) */
+[data-play-style]:not([data-play-style='mimi']) .play-dock {
+    background: var(--play-dock-bg);
+}
+
+@media (min-width: 1024px) {
+    [data-play-style]:not([data-play-style='mimi']) .play-dock {
+        background: transparent;
+    }
+}
+
+/* Ô đáp án: hình dạng, viền, bóng 3D theo style */
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile'] {
+    border-radius: var(--play-tile-radius);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile'][data-state='default'] {
+    border-color: var(--play-tile-border);
+    box-shadow: 0 5px 0 var(--play-tile-shadow);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile'][data-state='selected'] {
+    border-color: var(--play-btn);
+    background: var(--play-tile-selected-bg);
+    box-shadow: 0 5px 0 var(--play-btn-shadow);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile'][data-state='correct'] {
+    border-color: var(--color-mimi-teal);
+    box-shadow: var(--shadow-mimi-tile-correct);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile'][data-state='wrong'] {
+    border-color: var(--color-mimi-wrong);
+    box-shadow: var(--shadow-mimi-tile-wrong);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-tile']:enabled:active {
+    box-shadow: none;
+}
+
+/* Nút chính (Tiếp, Xong, Chơi lại...) */
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-button'][data-variant='primary'] {
+    background: var(--play-btn);
+    color: var(--play-btn-ink);
+    box-shadow:
+        0 5px 0 var(--play-btn-shadow),
+        0 12px 18px -6px rgb(0 0 0 / 0.28);
+}
+
+[data-play-style]:not([data-play-style='mimi']) [data-slot='mimi-button'][data-variant='primary']:enabled:active {
+    box-shadow: none;
+}
+
+/* Nút nghe lại (loa) */
+[data-play-style]:not([data-play-style='mimi']) .play-hear {
+    background: var(--play-hear);
+    color: var(--play-hear-ink);
+    box-shadow:
+        0 5px 0 var(--play-hear-shadow),
+        0 12px 18px -6px rgb(0 0 0 / 0.3);
+}
+
+[data-play-style]:not([data-play-style='mimi']) .play-hear:active {
+    box-shadow: none;
+}
+
+/*
+  Hình dạng "lá" (Rừng xanh, canvas K1): ô hình vẽ bằng SVG có cuống và gân, viền đổi theo trạng thái.
+  Chỉ áp cho ô có data-tile="picture" (ô chứa hình); ô chữ vẫn dùng bo góc của token.
+*/
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture'][data-state] {
+    isolation: isolate;
+    background: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    filter: drop-shadow(0 5px 0 rgb(0 0 0 / 0.18));
+}
+
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture']::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--play-leaf-default) center / contain no-repeat;
+}
+
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture'][data-state='correct']::before {
+    background-image: var(--play-leaf-correct);
+}
+
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture'][data-state='wrong']::before {
+    background-image: var(--play-leaf-wrong);
+}
+
+/* Hình nằm gọn giữa lá (canvas: hình 84px trong lá rộng ~160px), theo bề rộng ô nên đúng ở cả điện thoại và laptop */
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture'] > img {
+    width: 52%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin-top: -4px;
+}
+
+/* Ô ôm sát chiếc lá (tỉ lệ 160:136 của canvas) để dấu ✓/✕ ở góc nằm cạnh lá chứ không lơ lửng trên khung rộng hơn lá */
+[data-play-shape='leaf'][data-play-style] [data-slot='mimi-tile'][data-tile='picture'][data-state] {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 160 / 136;
+}
+
+/* Lá xếp so le như canvas: nghiêng xen kẽ, hàng thứ hai thấp xuống 18px (ô nằm trong `.play-cell`) */
+[data-play-shape='leaf'] .play-cell:nth-child(4n + 1) > [data-slot='mimi-tile'],
+[data-play-shape='leaf'] .play-cell:nth-child(4n) > [data-slot='mimi-tile'] {
+    rotate: -5deg;
+}
+
+[data-play-shape='leaf'] .play-cell:nth-child(4n + 2) > [data-slot='mimi-tile'],
+[data-play-shape='leaf'] .play-cell:nth-child(4n + 3) > [data-slot='mimi-tile'] {
+    rotate: 4deg;
+}
+
+@media (max-width: 1279px) {
+    [data-play-shape='leaf'] .play-cell:nth-child(even) {
+        margin-top: 18px;
+    }
+}
+
+/* Con vật đi ngang trong cảnh nền (K1): đường đi theo bề rộng màn hình */
+@keyframes play-walk {
+    from {
+        transform: translateX(-160px);
+    }
+    to {
+        transform: translateX(100vw);
+    }
+}
+
+@keyframes play-walkr {
+    from {
+        transform: translateX(100vw);
+    }
+    to {
+        transform: translateX(-160px);
+    }
+}
+
+@keyframes play-bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+@keyframes play-step {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes play-hop {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-16px);
+    }
+}
+
+@keyframes play-flap {
+    0%,
+    100% {
+        transform: scaleY(1);
+    }
+    50% {
+        transform: scaleY(0.35);
+    }
+}
+
+.play-walk {
+    animation: play-walk var(--d) linear infinite;
+    animation-delay: var(--dl);
+}
+
+.play-walkr {
+    animation: play-walkr var(--d) linear infinite;
+    animation-delay: var(--dl);
+}
+
+.play-bob {
+    animation: play-bob 2.2s ease-in-out infinite;
+    animation-delay: var(--dl);
+}
+
+.play-step {
+    animation: play-step 0.5s ease-in-out infinite;
+}
+
+.play-hop {
+    animation: play-hop 0.9s ease-in-out infinite;
+}
+
+.play-flap {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: play-flap 0.4s ease-in-out infinite;
+}
+
+/* Tắt hiệu ứng hoặc giảm chuyển động: con vật đứng yên ở chỗ cố định thay vì biến mất */
+:root[data-fx='off'] .play-walk,
+:root[data-fx='off'] .play-walkr {
+    transform: translateX(var(--rx));
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .play-walk,
+    .play-walkr {
+        transform: translateX(var(--rx));
+    }
+}

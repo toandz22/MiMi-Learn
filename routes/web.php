@@ -13,6 +13,7 @@ use App\Http\Controllers\Dev\DevPlayController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PlayAttemptController;
 use App\Http\Controllers\PlayController;
+use App\Http\Controllers\PlayStyleController;
 use App\Http\Controllers\WordController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -51,6 +52,8 @@ Route::middleware('throttle:play')->prefix('play/{token}')->where(['token' => '[
     Route::put('attempts/{key}', [PlayAttemptController::class, 'save'])
         ->where('key', '[A-Za-z0-9_-]{16,64}')
         ->name('play.attempts.save');
+    // Bé chọn style (P1.10, F3b): nhớ theo tên bé. Miễn CSRF như attempts (bootstrap/app.php).
+    Route::put('style', [PlayStyleController::class, 'save'])->name('play.style.save');
 });
 
 // A5. Làm quen lần đầu 3 bước (P1.02). Nằm ngoài middleware `onboarded` để cô chưa làm quen vào được.

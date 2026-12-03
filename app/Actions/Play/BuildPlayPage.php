@@ -7,6 +7,7 @@ namespace App\Actions\Play;
 use App\Models\Assignment;
 use App\Models\Student;
 use App\Support\Play\QuestionCatalog;
+use App\Support\Play\StyleChoice;
 
 /**
  * Props của trang chơi `/play/{token}` (nhúng JSON vào Blade, không dùng Inertia: bundle riêng, nhẹ).
@@ -28,6 +29,7 @@ class BuildPlayPage
             'mode' => 'play',
             ...$session,
             'settings' => $this->settings($payload),
+            'style' => $this->style($payload, $student?->preferred_style, $student ? route('play.style.save', ['token' => $assignment->token], false) : null),
             'voice' => [
                 'accent' => $assignment->accent->value,
                 'gender' => $assignment->voice_gender->value,
@@ -54,6 +56,8 @@ class BuildPlayPage
             'mode' => 'preview',
             ...$this->sessions->handle($payload, 'preview'),
             'settings' => $this->settings($payload),
+            // Xem thử: cô thấy cả bước chọn style như bé, nhưng không lưu gì (không có endpoint).
+            'style' => $this->style($payload, null, null),
             'voice' => $voice,
             'student' => null,
             'attemptEndpoint' => null,
@@ -72,5 +76,26 @@ class BuildPlayPage
     private function settings(array $payload): array
     {
         return ['sound' => (bool) ($payload['settings']['sound'] ?? true)];
+    }
+
+    /**
+     * Style của màn chơi (P1.10): `current` là style đang dùng (bé đã chọn lần trước, nếu còn được bật; không thì mặc định cô đặt),
+     * `allowed` là tập bé được chọn. `canChoose` = chip "Phong cách" ở F3 hiện (cô cho phép và có từ 2 style trở lên).
+     * `saveEndpoint` null khi xem thử hoặc chưa chọn bé: chọn được nhưng không nhớ.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{default: string, current: string, allowed: list<string>, canChoose: bool, saveEndpoint: string|null}
+     */
+    private function style(array $payload, ?string $preferred, ?string $saveEndpoint): array
+    {
+        $choice = StyleChoice::forPayload($payload);
+
+        return [
+            'default' => $choice['default'],
+            'current' => StyleChoice::current($choice, $preferred),
+            'allowed' => $choice['allowed'],
+            'canChoose' => $choice['canChoose'],
+            'saveEndpoint' => $saveEndpoint,
+        ];
     }
 }

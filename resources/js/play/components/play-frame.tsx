@@ -1,6 +1,9 @@
 import { Star } from 'lucide-react';
 import { type ReactNode } from 'react';
 
+import { SCENERY } from '../styles/scenery';
+import { usePlayStyle } from '../styles/style-scope';
+
 /** Ngôi sao vàng của canvas (viền vàng đậm), dùng ở nền trang trí và chỗ cần sao nhỏ. */
 export function StarIcon({ size, className }: { size: number; className?: string }) {
     return (
@@ -41,13 +44,16 @@ function Backdrop() {
 }
 
 /**
- * Khung bố cục chung của F3, F4, F8 (canvas): nền xanh ngọc nhạt có hình trang trí, đầu màn, rồi phần thân do từng màn tự bố trí
+ * Khung bố cục chung của F3, F4, F8 (canvas): nền xanh ngọc nhạt có hình trang trí (hoặc cảnh nền của style, P1.10), đầu màn, rồi phần thân do từng màn tự bố trí
  * (vị trí Mimi khác nhau giữa điện thoại và laptop nên khung không ép cột).
  */
 export function PlayFrame({ header, notice, children }: { header: ReactNode; notice?: ReactNode; children: ReactNode }) {
+    // Style (P1.10) có cảnh nền riêng thì dùng cảnh đó; không thì vòng tròn và sao của Mimi.
+    const Scenery = SCENERY[usePlayStyle().scenery ?? ''] ?? Backdrop;
+
     return (
-        <div className="bg-mimi-play-bg text-mimi-text relative isolate min-h-dvh overflow-x-hidden">
-            <Backdrop />
+        <div className="play-frame bg-mimi-play-bg text-mimi-text relative isolate min-h-dvh overflow-x-hidden">
+            <Scenery />
             <div className="relative z-[1] mx-auto flex min-h-dvh w-full max-w-[1440px] flex-col gap-3 px-5 pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(1.75rem,env(safe-area-inset-bottom))] lg:gap-5 lg:px-16 lg:pt-6 lg:pb-9">
                 {header}
                 {notice && <div className="flex flex-col gap-2">{notice}</div>}

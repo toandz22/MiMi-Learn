@@ -15,22 +15,28 @@ import { MimiCoach } from './mimi-coach';
 import { PlayFrame } from './play-frame';
 import { PlayHeader } from './play-header';
 import { usePlayRuntime } from './play-runtime';
+import { StyleChip } from './style-chip';
 
 /**
  * F3. Sẵn sàng chơi (bật tiếng). "Bắt đầu chơi" là lần chạm mở khóa âm thanh (trình duyệt chặn tự phát).
  * Trong lúc chờ, tải trước hình và code của trò; không chặn quá lâu: hết thời gian chờ thì vẫn cho bắt đầu.
  * Bố cục theo canvas: điện thoại một cột (bong bóng, Mimi 220px, chữ, nút); laptop hai cột (Mimi 300px | chữ).
- * Chip "Phong cách" (P1.10) và "Đổi tên bé" (F1, P1.12) chưa có ở P1.07.
+ * Chip "Phong cách" (P1.10) chỉ hiện khi cô bật ≥ 2 style cho bé chọn. "Đổi tên bé" (F1) làm ở P1.12.
  */
 export function ReadyScreen({
     payload,
     settings,
     onSettingsChange,
+    styleCode,
+    onChangeStyle,
     onStart,
 }: {
     payload: PlayPayload;
     settings: PlaySettings;
     onSettingsChange: (settings: PlaySettings) => void;
+    /** Style bé đang dùng (P1.10) và cách mở F3b; chip chỉ hiện khi cô cho bé chọn từ 2 style trở lên. */
+    styleCode: string;
+    onChangeStyle: () => void;
     onStart: () => void;
 }) {
     const text = lang.play.ready;
@@ -121,6 +127,8 @@ export function ReadyScreen({
                             <Volume2 className="text-mimi-text size-[22px] shrink-0 lg:size-[26px]" strokeWidth={2.2} aria-hidden="true" />
                             <span>{wide ? text.soundReminderWide : text.soundReminder}</span>
                         </p>
+
+                        {payload.style?.canChoose && <StyleChip code={styleCode} onClick={onChangeStyle} />}
 
                         {!playable && (
                             <p role="alert" className="text-mimi-wrong-ink text-base font-bold">

@@ -66,6 +66,7 @@
     --shadow-mimi-btn-white: 0 4px 0 #18212c;
     --shadow-mimi-btn-wrong: 0 5px 0 #842920;
     --shadow-mimi-card: 0 4px 0 #dcc3d0;
+    --shadow-mimi-link-chip: 0 4px 0 #a5b3b3; /* chip "Phong cách" ở F3 (canvas) */
     /* Thẻ nổi của các màn soạn bài (canvas D1, D6, D7): nét đặc + bóng mềm */
     --shadow-mimi-lift: 0 4px 0 #dcc3d0, 0 10px 16px -4px rgba(143, 45, 95, 0.18);
     --shadow-mimi-game-card: 0 4px 0 rgba(143, 45, 95, 0.22), 0 10px 16px -4px rgba(143, 45, 95, 0.18);

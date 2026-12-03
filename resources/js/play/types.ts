@@ -48,6 +48,18 @@ export type PlayQuestion = {
 
 export type PlayStudent = { id: number; name: string };
 
+/**
+ * Style của màn chơi (P1.10). `current` là style đang dùng (bé đã chọn lần trước nếu còn được bật, không thì mặc định cô đặt);
+ * `allowed` là tập bé được chọn; `canChoose` = chip "Phong cách" ở F3 hiện. `saveEndpoint` null = không nhớ lựa chọn (xem thử, chưa chọn bé).
+ */
+export type PlayStyleInfo = {
+    default: string;
+    current: string;
+    allowed: string[];
+    canChoose: boolean;
+    saveEndpoint: string | null;
+};
+
 export type PlayPayload = {
     /** `preview` (D7): xem thử, không ghi attempt. */
     mode: 'play' | 'preview';
@@ -59,6 +71,8 @@ export type PlayPayload = {
     voice: VoiceSettings;
     /** Cài đặt của bài mà màn chơi dùng (D6). `sound: false` = cô tắt âm thanh: màn chơi bắt đầu ở chế độ tắt tiếng. */
     settings?: { sound: boolean };
+    /** Không có (gói cũ) = chỉ style mặc định Mimi, không cho chọn. */
+    style?: PlayStyleInfo;
     student: PlayStudent | null;
     /** Đường dẫn có `__KEY__` thay bằng khóa lượt chơi; null khi xem thử. */
     attemptEndpoint: string | null;
