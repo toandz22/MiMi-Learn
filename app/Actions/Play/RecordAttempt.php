@@ -23,7 +23,7 @@ use Illuminate\Support\Facades\DB;
  *
  * CHẤM ĐÚNG/SAI Ở ĐÂY, từ bản chụp bài; không tin cờ "đúng" nào từ máy bé gửi lên.
  * Với câu có nhiều lần chạm: `chosen` = ô chạm ĐẦU TIÊN, `is_correct` = ô đầu tiên có đúng không,
- * `tries` = số lần chạm. [Suy ra] vì bé được thử lại không giới hạn, "đúng" của E4/F9 chỉ có
+ * `tries` = số lần chạm (M6 đúng = 1, sai = 0; M1 mỗi cặp một dòng). [Suy ra] vì bé được thử lại không giới hạn, "đúng" của E4/F9 chỉ có
  * nghĩa nếu tính lần đầu; ô đầu tiên cũng là thứ cô cần thấy ở E5 ("Bé chọn: bird").
  */
 class RecordAttempt
@@ -48,21 +48,23 @@ class RecordAttempt
 
         $snapshot = $assignment->snapshot;
         $payload = $snapshot->payload;
-        $validQuestions = array_column(QuestionCatalog::questions($payload), 'id');
+        $answerKeys = QuestionCatalog::answerKeys($payload);
         $validWordIds = array_column(QuestionCatalog::words($payload), 'id');
 
-        $graded = $this->grade($data['answers'], $validQuestions, $validWordIds);
+        $graded = $this->grade($payload, $data['answers'], $answerKeys, $validWordIds);
 
         // Từ đã bị xóa khỏi ngân hàng sau khi bài được giao: không có khóa ngoại để ghi, bỏ qua câu đó
         // (nên ẩn từ thay vì xóa, xem docs/schema.md). Không bắt bé nộp lại câu không còn lưu được.
         $existingWordIds = Word::query()->whereIn('id', $validWordIds)->pluck('id')->all();
         $graded = array_values(array_filter($graded, fn (array $row): bool => in_array($row['word_id'], $existingWordIds, true)));
+        // Bắt buộc phải có kết quả: mọi (trò, từ) CÓ chấm điểm và còn lưu được. Trò không chấm (N2) không bắt buộc.
         $required = array_values(array_filter(
-            QuestionCatalog::questions($payload),
-            fn (array $question): bool => in_array($question['word_id'], $existingWordIds, true),
+            $answerKeys,
+            fn (array $key): bool => QuestionCatalog::isGraded($key['game']) && in_array($key['word_id'], $existingWordIds, true),
         ));
+        $total = count(array_filter($answerKeys, fn (array $key): bool => QuestionCatalog::isGraded($key['game'])));
 
-        return DB::transaction(function () use ($assignment, $student, $data, $graded, $required, $validQuestions): Attempt {
+        return DB::transaction(function () use ($assignment, $student, $data, $graded, $required, $total): Attempt {
             $attempt = $this->findOrCreate($assignment, $student, $data['idempotency_key']);
 
             // Lượt đã nộp: trả lại nguyên trạng, không ghi đè (chống gửi lại làm đổi kết quả).
@@ -78,7 +80,7 @@ class RecordAttempt
             }
 
             if ((bool) ($data['finished'] ?? false)) {
-                $this->finish($attempt, array_column($required, 'id'), count($validQuestions), (int) ($data['duration_sec'] ?? 0));
+                $this->finish($attempt, $required, $total, (int) ($data['duration_sec'] ?? 0));
             }
 
             return $attempt;
@@ -86,29 +88,37 @@ class RecordAttempt
     }
 
     /**
+     * Chấm từng câu. Trò không chấm điểm (N2) vẫn được kiểm tra hợp lệ nhưng không sinh dòng kết quả.
+     *
+     * @param  array<string, mixed>  $payload
      * @param  list<array{game: string, word_id: int, choices: list<int>}>  $answers
-     * @param  list<string>  $validQuestions
+     * @param  list<array{game: string, word_id: int}>  $answerKeys
      * @param  list<int>  $validWordIds
      * @return list<array{game: string, word_id: int, chosen: int, is_correct: bool, tries: int}>
      */
-    private function grade(array $answers, array $validQuestions, array $validWordIds): array
+    private function grade(array $payload, array $answers, array $answerKeys, array $validWordIds): array
     {
+        $validKeys = array_map(fn (array $key): string => QuestionCatalog::questionId($key['game'], $key['word_id']), $answerKeys);
         $graded = [];
 
         foreach ($answers as $answer) {
-            $questionId = QuestionCatalog::questionId($answer['game'], $answer['word_id']);
-            // Câu không có trong bản chụp, hoặc ô chọn không phải một từ của bài: gói bị sửa hoặc sai bản.
-            abort_unless(in_array($questionId, $validQuestions, true), 422, 'Câu hỏi không có trong bài.');
+            $key = QuestionCatalog::questionId($answer['game'], $answer['word_id']);
+            // Câu không có trong bản chụp, hoặc lựa chọn không hợp lệ với trò: gói bị sửa hoặc sai bản.
+            abort_unless(in_array($key, $validKeys, true), 422, 'Câu hỏi không có trong bài.');
             foreach ($answer['choices'] as $choice) {
-                abort_unless(in_array($choice, $validWordIds, true), 422, 'Lựa chọn không có trong bài.');
+                abort_unless(QuestionCatalog::isValidChoice($answer['game'], $choice, $validWordIds), 422, 'Lựa chọn không có trong bài.');
             }
 
-            // Đáp án đúng của N1 là chính từ của câu hỏi.
-            $graded[$questionId] = [
+            $correct = QuestionCatalog::correctChoice($payload, $answer['game'], $answer['word_id']);
+            if ($correct === null) {
+                continue;
+            }
+
+            $graded[$key] = [
                 'game' => $answer['game'],
                 'word_id' => $answer['word_id'],
                 'chosen' => $answer['choices'][0],
-                'is_correct' => $answer['choices'][0] === $answer['word_id'],
+                'is_correct' => $answer['choices'][0] === $correct,
                 'tries' => min(count($answer['choices']), 255),
             ];
         }
@@ -147,14 +157,15 @@ class RecordAttempt
     /**
      * Nộp lượt: phải đủ MỌI câu của bài (gửi đủ trạng thái thì máy bé luôn đủ).
      *
-     * @param  list<string>  $required  các câu còn lưu được; bắt buộc đã có kết quả
+     * @param  list<array{game: string, word_id: int}>  $required  các câu chấm điểm còn lưu được; bắt buộc đã có kết quả
      */
     private function finish(Attempt $attempt, array $required, int $total, int $durationSec): void
     {
         $answers = $attempt->answers()->get();
         $answered = $answers->map(fn ($a): string => QuestionCatalog::questionId($a->game_code, (int) $a->word_id))->all();
+        $needed = array_map(fn (array $key): string => QuestionCatalog::questionId($key['game'], $key['word_id']), $required);
 
-        abort_if(array_diff($required, $answered) !== [], 422, 'Chưa đủ câu để nộp bài.');
+        abort_if(array_diff($needed, $answered) !== [], 422, 'Chưa đủ câu để nộp bài.');
 
         $attempt->forceFill([
             'finished_at' => now(),

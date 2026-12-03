@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { isCorrectChoice } from './proof';
+import { isCorrectChoice, isCorrectPair } from './proof';
 import { sha256Hex } from './sha256';
 
 describe('sha256Hex', () => {
@@ -28,5 +28,19 @@ describe('isCorrectChoice', () => {
         expect(isCorrectChoice(question, 12)).toBe(true);
         expect(isCorrectChoice(question, 13)).toBe(false);
         expect(isCorrectChoice(question, 1)).toBe(false);
+    });
+});
+
+describe('isCorrectPair (M1)', () => {
+    // Giá trị tính bằng PHP: hash('sha256', 'a1b2c3d4e5f60718:12:12') = AnswerProof::pairProof(salt, 12, 12).
+    const question = {
+        salt: 'a1b2c3d4e5f60718',
+        pairs: [{ wordId: 12, headword: 'cat', ipa: '', meaningVi: '', proof: '93c31e6e7d6245ef0a0bf8a0ffcb31ec18dfb4e49f1d701f69102e2f9ef113b8' }],
+    };
+
+    it('chỉ hình đúng của từ đó khớp; từ không có trong vòng thì không bao giờ đúng', () => {
+        expect(isCorrectPair(question, 12, 12)).toBe(true);
+        expect(isCorrectPair(question, 12, 13)).toBe(false);
+        expect(isCorrectPair(question, 13, 13)).toBe(false);
     });
 });

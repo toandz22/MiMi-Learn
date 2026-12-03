@@ -45,6 +45,62 @@ export const play = {
         optionLabel: 'Hình {meaning}', // [Suy ra] tên truy cập của ô hình cho trình đọc màn hình
     },
 
+    // F6. Thẻ học từ (N2)
+    n2: {
+        instruction: 'Chạm vào thẻ để lật',
+        question: 'Đây là gì?', // canvas ghi "Đây là con gì?" (bộ từ con vật); bài có thể là đồ vật, trái cây nên bỏ chữ "con" [Suy ra]
+        flipHint: 'Chạm để lật thẻ',
+        replay: 'Nghe lại',
+        nextCard: 'Thẻ tiếp',
+        mimiStart: 'Chạm vào thẻ để xem từ mới nhé!', // [Suy ra]
+        flipped: 'Nói theo Mimi nào: {word}!',
+        flipFirst: 'Lật thẻ trước nhé!', // [Suy ra] nhắc khi bấm Thẻ tiếp lúc chưa lật
+        cardFront: 'Thẻ chưa lật. Chạm để lật.', // [Suy ra] tên truy cập
+        cardBack: 'Thẻ {word}, nghĩa là {meaning}. Chạm để lật lại.', // [Suy ra] tên truy cập
+    },
+
+    // F5. Ghép từ với hình (M1)
+    m1: {
+        instruction: 'Nối từ với hình đúng',
+        instructionWide: 'Chạm một từ, rồi chạm hình của nó',
+        mimiStart: 'Chọn một từ rồi chọn hình của nó nhé!', // [Suy ra]
+        pickWordFirst: 'Chạm vào một từ trước nhé!',
+        pairCorrect: '{word} nghĩa là {meaning}! Giỏi quá!', // [Suy ra] canvas chỉ nói Mimi vui
+        wrong: 'Ồ, chưa đúng. Nghe lại rồi thử nữa nhé!',
+        hint: 'Mimi gợi ý: hình đang nhấp nháy là của từ bé chọn đó!',
+        allDone: 'Bé nối đúng hết rồi! Giỏi quá!', // [Suy ra]
+        wordsGroup: 'Các từ', // [Suy ra] tên nhóm cho trình đọc màn hình
+        imagesGroup: 'Các hình', // [Suy ra]
+        wordLabel: 'Từ {word}', // [Suy ra]
+        imageLabel: 'Hình {meaning}', // [Suy ra]
+    },
+
+    // F7. Đúng hay sai (M6)
+    m6: {
+        instruction: 'Hình và từ có khớp nhau không?',
+        yes: 'Đúng',
+        no: 'Sai',
+        mimiStart: 'Nhìn hình, nghe từ rồi chọn nhé!', // [Suy ra]
+        correctMatch: 'Đúng rồi! {word} nghĩa là {meaning}!', // [Suy ra] canvas: "Đúng rồi! …"
+        correctMismatch: 'Đúng rồi! Đây là {meaning} ({word}), không phải {shown}!',
+        retry: 'Chưa đúng. Bé thử lại một lần nữa nhé!',
+        revealMatch: 'Đáp án là Đúng: {word} nghĩa là {meaning}.', // [Suy ra]
+        revealMismatch: 'Đáp án là Sai. Đây là {meaning} ({word}), không phải {shown}!', // [Suy ra]
+        cardLabel: 'Hình {meaning}, từ {shown}', // [Suy ra] tên truy cập
+        replay: 'Nghe lại',
+    },
+
+    // L1. Trắc nghiệm chữ [Suy ra]: canvas chưa có màn riêng; dựng theo khung F4 nhưng đáp án là chữ (nghĩa tiếng Việt)
+    l1: {
+        instruction: 'Nghe từ và chọn nghĩa đúng',
+        replay: 'Nghe lại',
+        mimiStart: 'Mimi nghe cùng bé nhé!',
+        correct: '{word} nghĩa là {meaning}! Giỏi quá!',
+        wrong: 'Ồ, chưa đúng. Nghe lại rồi thử nữa nhé!',
+        hint: 'Mimi gợi ý nè, đáp án đang nhấp nháy!',
+        optionLabel: 'Nghĩa {meaning}',
+    },
+
     sleepy: 'Zzz… Mimi buồn ngủ. Bé chạm hình đi!',
     next: 'Tiếp',
     exitConfirm: {

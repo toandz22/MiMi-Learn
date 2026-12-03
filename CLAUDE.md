@@ -36,6 +36,8 @@ Mọi tài liệu và spec nằm trong thư mục `docs/` (Markdown, tiếng Vi�
 
 Quy trình mỗi mã việc: (1) đọc mã việc trong `docs/phases.md`; (2) đọc spec các màn nó nêu trong `docs/screens/`; (3) đọc `games.md`, `data-model.md`, `design-system.md` phần liên quan; (4) nêu ngắn kế hoạch rồi làm.
 
+**Cách nhanh: gõ `/task <mã>` (ví dụ `/task P1.03`).** Lệnh `.claude/commands/task.md` tự đọc mục mã đó trong `PROMPTS.md`, spec trong `docs/`, làm đúng phần "Việc cần làm", kiểm theo "Xong khi" và ghi nhật ký vào `Implement/`. Mã là việc của người (nội dung, pháp lý, test thiết bị thật) thì dừng và nói rõ. Mã kế tiếp xem bảng "Làm tiếp theo" ở đầu `PROMPTS.md`.
+
 Quy ước: `[Suy ra]` trong docs = đề xuất tự suy ra, được đổi. Chữ hiển thị lấy nguyên văn từ spec. Chế độ TV (nhóm G, `docs/screens/g-…`) và phòng realtime đã HOÃN: không viết code, route, bảng. Khi sửa hành vi một màn, sửa file spec tương ứng trong cùng PR.
 
 ## Thương hiệu / giao diện
@@ -74,4 +76,5 @@ Cấu trúc gợi ý: trang cô giáo là Inertia pages; game của bé ở rout
 - Trước khi làm, đọc mã việc và tiêu chí "Xong khi"; nêu ngắn kế hoạch rồi làm. Không mở rộng phạm vi sang mã việc khác.
 - Nếu thay đổi mâu thuẫn mục "Quyết định đã chốt", dừng lại và hỏi.
 - Sau khi xong, báo: đã làm gì, chạy lệnh nào để kiểm, test nào pass, còn thiếu gì. Không nói "xong" khi chưa chạy test.
+- **Tạm thời KHÔNG tự chạy hoặc sửa test Playwright (e2e).** Toàn tự test trên trình duyệt. Claude vẫn viết và chạy Pest, Vitest, `composer check`, `npm run lint`, `npm run types`, `npm run build`. Khi báo cáo, ghi rõ "Playwright: chưa chạy, Toàn tự kiểm" và liệt kê phần "Xong khi" nào cần đo bằng trình duyệt (kích thước 390px/1440px, 4G, ảnh chụp) vào mục "Toàn cần tự kiểm". Không dùng việc chờ Playwright để kéo dài một mã việc. (Nguyên tắc tạm thời, Toàn sẽ báo khi bỏ.)
 - Máy Toàn: Ubuntu, Apache2 (user www-data), PHP 8.x. Nhớ Apache và CLI có thể dùng hai bản PHP khác nhau; chú ý quyền ghi `storage/` và `bootstrap/cache/`.

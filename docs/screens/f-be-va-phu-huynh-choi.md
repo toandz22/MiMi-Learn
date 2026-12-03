@@ -78,21 +78,36 @@ Route: `/play/{token}` (token trong link lớp). Đây là **bundle React riêng
   - Bong bóng khi Mimi ngủ: “Zzz… Mimi buồn ngủ. Bé chạm hình đi!”.
 - **Phản hồi theo tuổi (P2.08):** luật “sao” này là bản demo; nhóm 2–4 **không điểm thua**, không đỏ gắt `[theo games.md]`.
 
+- **Đã làm ở P1.09:** luật F4 nằm ở hook `useTapRound` (`resources/js/play/games/shared/use-tap-round.ts`), dùng chung với L1.
+
+## L1. Bé chơi: trắc nghiệm chữ — Phase 1 (P1.09) `[Suy ra]`
+
+- **Canvas chưa có màn riêng.** Dựng theo khung F4 (nút nghe + từ + IPA ở trên) nhưng **đáp án là chữ**: bé nghe và thấy từ tiếng Anh, chọn **nghĩa tiếng Việt** đúng trong tối đa 4 đáp án. Điện thoại: đáp án một cột (mỗi ô một dòng cao ≥ 64px); laptop: hai cột.
+- **Luật:** y hệt N1 (đọc từ sau ~0,7s; chạm sai: ô đỏ rung, buzz, đọc lại chậm sau 0,7s, thử lại không giới hạn; sai ≥ 2 lần: ô đúng nhấp nháy; sao 3/2/1).
+- **Đáp án đánh lạc hướng:** lấy từ các từ khác của bài, **không lấy hai đáp án trùng nghĩa** (dữ liệu hai từ cùng nghĩa vẫn dựng được).
+- **Chữ (đề xuất, được đổi):** "Nghe từ và chọn nghĩa đúng"; gợi ý "Mimi gợi ý nè, đáp án đang nhấp nháy!".
+- **Hướng ngược (nghĩa → từ)** chưa làm; muốn thêm thì đổi câu hỏi, không đổi luật.
+
 ## F5. Bé chơi: ghép từ với hình — `F5-GhepCap` / `F5L` · Phase 1 (trò M1)
 
 - **Thành phần:** “Nối từ với hình đúng” (laptop: “chạm một từ, rồi chạm hình của nó”); cột từ (cat, dog, fish) và cột hình (đã xáo); sao, tiến độ 3 đoạn, nút `Xong`.
 - **Luật:** **chạm một từ trước** (từ được chọn đổi màu xanh ngọc, đọc từ); rồi **chạm hình**. Đúng: cả hai đổi xanh ngọc, đọc từ, Mimi `happy`, cặp khóa. Sai: hình rung + đỏ, `oops`, đọc lại từ sau 0,7s. Chưa chọn từ mà chạm hình: không làm gì (Mimi nhắc “Chạm vào một từ trước nhé!”). Sai ≥ 2: hình đúng của từ đang chọn nhấp nháy (“Mimi gợi ý: hình đang nhấp nháy là của từ bé chọn đó!”). **Sao:** cặp đúng ngay lần 1 = 3, sau đó = 2. Xong cả 3 → confetti kéo dài, hiện `Xong` (→F8).
 - **Chạm để chọn, chạm để đặt — không kéo thả.**
+- **Đã làm ở P1.09:** một câu = một **vòng 2–3 cặp** (bài 8 từ → 3+3+2; 4 từ → 2+2; cần ≥ 3 từ). Thanh tiến độ mỗi vòng một đoạn. Từ ở cột trái theo thứ tự bài, hình ở cột phải đã xáo (không cùng thứ tự với từ). Chạm từ khác khi đang chọn một từ: đổi từ đang chọn. Cặp đã đúng bị khóa. Kết quả ghi mỗi từ một dòng (`choices` = các hình đã chạm khi từ đó đang chọn); `Xong` ở vòng cuối. Sao: mỗi cặp 3 hoặc 2, nên vòng 3 cặp tối đa 9 sao `[Suy ra]` (đúng spec "đúng ngay = 3, sau đó = 2").
 
 ## F6. Bé chơi: thẻ học từ (chạm để lật) — `F6-TheHocTu` / `F6L` · Phase 1 (trò N2)
 
 - **Thành phần:** “Chạm vào thẻ để lật” / “Đây là con gì?” / “Chạm để lật thẻ”; thẻ lớn (mặt trước: hình; mặt sau: từ + IPA + nghĩa); nút `Nghe lại`, `Thẻ tiếp`, `Xong` (thẻ cuối).
 - **Luật:** **không chấm điểm** (nhưng sao +1 khi lật). Chạm thẻ → lật 3D (`rotateY(180°)`), đọc từ, Mimi “Nói theo Mimi nào: <từ>!”. Chạm lần nữa lật lại. `Thẻ tiếp` mờ (55%) khi chưa lật; bấm khi chưa lật → Mimi `oops`, rung nhẹ (nhắc lật trước). Thẻ mới vào bằng `cardin`. Thẻ cuối đã lật → `Xong` + confetti (→F8).
 
+- **Đã làm ở P1.09:** thẻ tiếp là nút của chính trò (`selfAdvance`), khung không vẽ nút `Tiếp`. Thẻ lật bằng CSS 3D (tắt khi tắt Hiệu ứng). Lật lần đầu cộng 1 sao và ghi xong thẻ; không có dòng kết quả ở máy chủ (N2 không chấm, không tính vào điểm/tổng). Chữ mặt trước dùng "Đây là gì?" thay cho "Đây là con gì?" vì bài có thể là đồ vật `[Suy ra]`. Thẻ chưa lật bấm `Thẻ tiếp`: Mimi nói "Lật thẻ trước nhé!" `[Suy ra]` và thẻ rung. Không tự đọc từ lúc vào thẻ (chỉ khi lật hoặc bấm `Nghe lại`).
+
 ## F7. Bé chơi: đúng hay sai — `F7-DungSai` / `F7L` · Phase 1 (trò M6)
 
 - **Thành phần:** “Hình và từ có khớp nhau không?”; thẻ hình + **từ**; hai nút lớn `Đúng` / `Sai`; sao; `Tiếp`/`Xong`.
 - **Luật (có thử lại 1 lần):** chọn đúng → thẻ xanh ngọc, “Đúng rồi! …”; nếu cặp *không khớp* thì Mimi giải thích (“Đây là con chó (dog), không phải fish!”). Chọn sai lần 1 → `retry`: “Chưa đúng. Bé thử lại một lần nữa nhé!”. Sai lần 2 → **hiện đáp án** (`reveal`) kèm giải thích. **Sao:** đúng ngay = 3, sau thử lại = 2.
+
+- **Đã làm ở P1.09:** từ hiện cạnh hình là từ đúng hoặc một từ KHÁC, chọn **xác định theo bài** (không ngẫu nhiên, để máy chủ chấm lại): xếp các từ theo crc32, nửa hạng lẻ bị ghép lệch, nên đúng một nửa số câu là khớp. Sao: đúng ngay = 3, đúng sau khi thử lại = 2, phải hiện đáp án = 1 `[Suy ra]` (spec chỉ nói 3 và 2). Lúc vào câu đọc từ hiện cạnh hình sau ~0,7s; khi đúng đọc từ đúng của hình. Chọn Đúng/Sai lưu `chosen` 1/0.
 
 ## F8. Hoàn thành bài — `F8-HoanThanh` / `F8L` · Phase 1
 

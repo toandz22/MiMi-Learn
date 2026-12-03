@@ -3,13 +3,13 @@ import { Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/mimi/button';
 import { SpeechNotice } from '@/components/speech/speech-notice';
 import { lang } from '@/lang';
-import { getGame } from '../games/registry';
+import { getGame, isSelfAdvancing } from '../games/registry';
 import { type GameContext } from '../games/types';
 import { useMediaQuery } from '../hooks/use-media-query';
 import { useSyncStatus } from '../hooks/use-sync-status';
 import { type AnswerSync, type AttemptBody } from '../lib/answer-sync';
-import { isCorrectChoice } from '../lib/proof';
-import { emptySession, isFinished, recordResult } from '../lib/session';
+import { isCorrectChoice, isCorrectPair } from '../lib/proof';
+import { answersOf, emptySession, isFinished, recordResult } from '../lib/session';
 import { type PlaySettings } from '../lib/settings';
 import { type PlayPayload, type QuestionResult } from '../types';
 import { Confetti } from './confetti';
@@ -64,7 +64,7 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
                     student_id: payload.student.id,
                     finished: isFinished(next, total),
                     duration_sec: Math.max(0, Math.round((Date.now() - startedAtMs) / 1000)),
-                    answers: next.results.map((r) => ({ game: r.game, word_id: r.wordId, choices: r.choices })),
+                    answers: answersOf(next.results),
                 };
                 sync.save(attemptKey, payload.attemptEndpoint, body);
             }
@@ -79,17 +79,20 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
         return {
             question,
             fx: settings.fx,
-            check: (optionId) => isCorrectChoice(question, optionId),
+            // M1 chấm theo từng cặp (có `wordId`); các trò khác theo dấu băm chung của câu.
+            check: (optionId, wordId) => (wordId === undefined ? isCorrectChoice(question, optionId) : isCorrectPair(question, wordId, optionId)),
             speak: (text, options) => speak(text, options),
             sound,
             say,
             celebrate,
-            finish: (choices) => {
+            finish: (choices, extra) => {
                 if (answeredRef.current) return;
                 answeredRef.current = true;
-                record({ questionId: question.id, game: question.game, wordId: question.wordId, choices });
+                record({ questionId: question.id, game: question.game, wordId: question.wordId, choices, pairs: extra?.pairs, stars: extra?.stars });
                 setAnswered(true);
             },
+            isLast: index >= total - 1,
+            next: () => advance(),
         };
         // `settings.fx` đổi giữa câu không được làm trò mất trạng thái: chỉ dựng lại khi sang câu khác.
         // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -98,7 +101,7 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
     const Game = question ? getGame(question.game) : null;
     const isLast = index >= total - 1;
 
-    function next() {
+    function advance() {
         if (isLast) {
             onFinished(sessionRef.current.stars);
 
@@ -109,8 +112,9 @@ export function PlayingScreen({ payload, settings, onSettingsChange, attemptKey,
         setAnswered(false);
     }
 
-    const nextButton = answered && (
-        <Button size="lg" onClick={next} className={wide ? 'min-h-[68px] px-16 text-[26px]' : 'min-h-[58px] w-full text-[21px]'}>
+    // N2 tự có nút Thẻ tiếp/Xong (mờ khi chưa lật), khung không vẽ thêm nút Tiếp.
+    const nextButton = answered && !(question && isSelfAdvancing(question.game)) && (
+        <Button size="lg" onClick={advance} className={wide ? 'min-h-[68px] px-16 text-[26px]' : 'min-h-[58px] w-full text-[21px]'}>
             {isLast ? lang.play.done : lang.play.next}
         </Button>
     );

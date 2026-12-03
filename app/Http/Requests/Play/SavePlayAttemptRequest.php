@@ -33,11 +33,11 @@ class SavePlayAttemptRequest extends FormRequest
             'student_id' => ['required', 'integer', 'min:1'],
             'duration_sec' => ['nullable', 'integer', 'min:0', 'max:86400'],
             'finished' => ['sometimes', 'boolean'],
-            'answers' => ['required', 'array', 'min:1', 'max:200'],
+            'answers' => ['required', 'array', 'min:1', 'max:400'],
             'answers.*.game' => ['required', 'string', Rule::in(QuestionCatalog::SUPPORTED_GAMES)],
             'answers.*.word_id' => ['required', 'integer', 'min:1'],
             'answers.*.choices' => ['required', 'array', 'min:1', 'max:50'],
-            'answers.*.choices.*' => ['required', 'integer', 'min:1'],
+            'answers.*.choices.*' => ['required', 'integer', 'min:0'], // M6 dùng 0 = Sai
         ];
     }
 }

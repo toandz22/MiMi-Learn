@@ -9,3 +9,13 @@ import { sha256Hex } from './sha256';
 export function isCorrectChoice(question: Pick<PlayQuestion, 'salt' | 'proof'>, optionId: number): boolean {
     return sha256Hex(`${question.salt}:${optionId}`) === question.proof;
 }
+
+/**
+ * M1: chấm một cặp (từ đang chọn, hình vừa chạm). Khớp `AnswerProof::pairProof`:
+ *   proof = sha256("<salt>:<id từ>:<id hình đúng>")
+ */
+export function isCorrectPair(question: Pick<PlayQuestion, 'salt' | 'pairs'>, wordId: number, optionId: number): boolean {
+    const pair = question.pairs?.find((p) => p.wordId === wordId);
+
+    return pair !== undefined && sha256Hex(`${question.salt}:${wordId}:${optionId}`) === pair.proof;
+}

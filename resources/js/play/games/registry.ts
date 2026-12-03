@@ -9,7 +9,21 @@ import { type GameModule, type GameProps } from './types';
  */
 const loaders: Record<string, () => Promise<GameModule>> = {
     N1: () => import('./n1-listen-and-tap'),
+    N2: () => import('./n2-flash-cards'),
+    M1: () => import('./m1-match-pairs'),
+    M6: () => import('./m6-true-or-false'),
+    L1: () => import('./l1-word-quiz'),
 };
+
+/**
+ * Trò tự có nút Tiếp/Xong (N2: nút `Thẻ tiếp` mờ khi chưa lật, bấm sớm thì Mimi nhắc lật trước). Khung không vẽ nút Tiếp
+ * của nó cho các trò này; trò gọi `ctx.next()`.
+ */
+const SELF_ADVANCE = new Set(['N2']);
+
+export function isSelfAdvancing(code: string): boolean {
+    return SELF_ADVANCE.has(code);
+}
 
 const cache = new Map<string, ComponentType<GameProps>>();
 
