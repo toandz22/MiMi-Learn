@@ -7,15 +7,22 @@ use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\ComingSoonController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dev\DevPlayController;
+use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PlayAttemptController;
 use App\Http\Controllers\PlayController;
 use App\Http\Controllers\WordController;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
+// A1. Trang giới thiệu (công khai).
 Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
+
+// "Xem bé chơi thử" ở A1: tạm là trang "Sắp có", màn chơi demo (F4) làm ở P1.12.
+Route::get('demo', function () {
+    return Inertia::render('demo-soon');
+})->name('demo');
 
 // Trang mẫu design system (P0.02): chỉ dành cho môi trường local, nơi khác trả 404.
 Route::get('design-system', function () {
@@ -43,8 +50,19 @@ Route::middleware('throttle:play')->prefix('play/{token}')->where(['token' => '[
         ->name('play.attempts.save');
 });
 
-// Khu vực của cô giáo: phải đăng nhập, đã xác nhận email, và là tài khoản teacher.
-Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
+// A5. Làm quen lần đầu 3 bước (P1.02). Nằm ngoài middleware `onboarded` để cô chưa làm quen vào được.
+Route::middleware(['auth', 'verified', 'teacher'])->prefix('onboarding')->name('onboarding.')->group(function () {
+    Route::get('/', [OnboardingController::class, 'show'])->name('show');
+    Route::put('age-bands', [OnboardingController::class, 'saveAgeBands'])->name('age-bands');
+    Route::post('classroom', [OnboardingController::class, 'storeClassroom'])->name('classroom');
+    Route::post('classroom/skip', [OnboardingController::class, 'skipClassroom'])->name('classroom.skip');
+});
+
+// Khu vực của cô giáo: phải đăng nhập, đã xác nhận email, là tài khoản teacher và đã làm quen lần đầu (A5).
+Route::middleware(['auth', 'verified', 'teacher', 'onboarded'])->group(function () {
+    // A5 bước 3
+    Route::get('onboarding/done', [OnboardingController::class, 'done'])->name('onboarding.done');
+
     // B1
     Route::get('dashboard', DashboardController::class)->name('dashboard');
 

@@ -56,6 +56,8 @@ class DemoSeeder extends Seeder
             'password' => self::DEMO_PASSWORD,
             'role' => $role,
             'email_verified_at' => now(),
+            // Tài khoản demo vào thẳng tổng quan, không qua màn làm quen (A5).
+            'onboarded_at' => now(),
         ])->save();
 
         return $user;

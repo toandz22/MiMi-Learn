@@ -14,7 +14,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 
 ## Làm tiếp theo
 
-**Mã kế tiếp: P1.02** (P1.04 đã xong code, chờ merge). Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
+**Mã kế tiếp: P1.09.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
 
 | Thứ tự | Mã | Việc | Cần có trước | Trạng thái |
 |---|---|---|---|---|
@@ -26,8 +26,8 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | 2 | P1.14 | Admin tối thiểu (Filament) | P0.06 | Đã merge |
 | 3 | P1.06 | Giọng đọc speechSynthesis | P0.01 | Đã merge |
 | 4 | P1.07 | Khung chạy trò chơi dùng chung | P0.02 | Đã merge |
-| 5 | P1.04 | Ngân hàng từ vựng | P0.06 (100 từ thật: xem lưu ý) | Chờ merge |
-| 6 | P1.02 | Trang giới thiệu và làm quen 3 bước | P0.02, nên sau P1.03 | Chưa làm |
+| 5 | P1.04 | Ngân hàng từ vựng | P0.06 (100 từ thật: xem lưu ý) | Đã merge |
+| 6 | P1.02 | Trang giới thiệu và làm quen 3 bước | P0.02, nên sau P1.03 | Đã merge |
 | 7 | P1.05 | Cô thêm từ thủ công và tải ảnh | P1.04 | Chờ merge |
 | 8 | P1.09 | Năm trò đầu | P1.07 | Chưa làm |
 | 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Chưa làm |

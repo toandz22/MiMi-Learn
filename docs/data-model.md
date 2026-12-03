@@ -32,7 +32,7 @@ Tên theo prompt P0.06 (tên trong `PROMPTS.md` ưu tiên; có chỗ khác PRD: 
 
 | Nhóm | Bảng | Cột chính `[Suy ra]` | Ghi chú |
 |---|---|---|---|
-| Người dùng | `users` | id, name, email, password, `role` (`teacher`\|`admin`), `school`, `default_accent`, `default_gender`, `default_rate`, `locale`, `locked_at`, `email_verified_at` | Giữ bảng users của starter kit. Khóa/mở cô giáo ở I5 → `locked_at`. Giọng mặc định ở H1 |
+| Người dùng | `users` | id, name, email, password, `role` (`teacher`\|`admin`), `school`, `default_accent`, `default_gender`, `default_rate`, `locale`, `locked_at`, `email_verified_at`, `preferred_age_bands` (JSON), `onboarded_at` | Giữ bảng users của starter kit. Khóa/mở cô giáo ở I5 → `locked_at`. Giọng mặc định ở H1 |
 | Từ vựng | `words` (`vocabulary_items`) | id, `headword`, `pos`, `spelling_gb`, `spelling_us`, `ipa_gb`, `meaning_vi`, `example_sentence`, `example_vi`, `topic_id`, `unit_id`, `age_bands` (2–4/5–7/8–10, nhiều giá trị), `status` (`chờ duyệt ảnh`\|`đã duyệt`\|`cần sửa`\|`đã ẩn`), `owner_id` (null = từ chung), `visibility` (riêng tư/kho chung) | Trạng thái lấy từ `<select>` ở I3. Từ cô thêm: riêng tư cho đến khi duyệt |
 | Từ vựng | `topics`, `units` | id, name (vi, en), curriculum | Chủ đề trong canvas: Con vật, Đồ ăn, Màu sắc, Gia đình, Trường lớp, Số đếm, Cơ thể, Đồ vật, Thời tiết, Nghề nghiệp |
 | Media | `media_assets` | id, `type` (image\|audio), path, mime, size, width, height, `owner_id` | **Phải có license** (ràng buộc + test) |

@@ -34,6 +34,8 @@ class UserFactory extends Factory
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
             'role' => UserRole::Teacher,
+            // Mặc định đã làm quen (A5) để test các màn khác không bị chuyển hướng; dùng ->notOnboarded() để thử luồng mới.
+            'onboarded_at' => now(),
         ];
     }
 
@@ -41,6 +43,12 @@ class UserFactory extends Factory
     public function admin(): static
     {
         return $this->state(fn () => ['role' => UserRole::Admin]);
+    }
+
+    /** Cô mới đăng ký, chưa đi qua màn làm quen (A5). */
+    public function notOnboarded(): static
+    {
+        return $this->state(fn () => ['onboarded_at' => null, 'preferred_age_bands' => null]);
     }
 
     /**
