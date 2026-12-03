@@ -42,9 +42,9 @@ export function WordCard({ word, selected, accent, onToggle, onListen, listenDis
                 aria-hidden="true"
                 className="rounded-mimi-field bg-mimi-pink-50 relative block aspect-square overflow-hidden"
             >
-                {word.image_url ? (
+                {(word.image_thumb_url ?? word.image_url) ? (
                     <img
-                        src={word.image_url}
+                        src={word.image_thumb_url ?? word.image_url ?? undefined}
                         alt=""
                         width={word.image_width ?? 400}
                         height={word.image_height ?? 400}
@@ -78,7 +78,9 @@ export function WordCard({ word, selected, accent, onToggle, onListen, listenDis
                 {(word.missing_image || word.is_own) && (
                     <div className="mt-2 flex flex-wrap gap-1.5">
                         {word.is_own && <Badge tone="teal">{t.mine}</Badge>}
-                        {word.missing_image && <Badge tone="neutral">{t.missingImage}</Badge>}
+                        {word.image_state === 'processing' && <Badge tone="neutral">{t.imageProcessing}</Badge>}
+                        {word.image_state === 'failed' && <Badge tone="wrong">{t.imageFailed}</Badge>}
+                        {word.missing_image && word.image_state === null && <Badge tone="neutral">{t.missingImage}</Badge>}
                     </div>
                 )}
             </div>

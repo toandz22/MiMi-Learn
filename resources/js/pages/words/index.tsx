@@ -1,4 +1,4 @@
-import { Head } from '@inertiajs/react';
+import { Head, Link } from '@inertiajs/react';
 import { useEffect } from 'react';
 
 import { Badge, Button } from '@/components/mimi';
@@ -7,6 +7,7 @@ import { SelectionBar } from '@/components/words/selection-bar';
 import { type WordCardData, type WordFilterValues, type WordListMeta } from '@/components/words/types';
 import { type WordFilterOptions } from '@/components/words/word-filters';
 import { WordPicker } from '@/components/words/word-picker';
+import { useImageProcessingPoll } from '@/hooks/use-image-processing-poll';
 import { lang } from '@/lang';
 import AppLayout from '@/layouts/app-layout';
 import { rememberWordListUrl } from '@/lib/word-list-url';
@@ -27,6 +28,12 @@ export default function WordsIndex({ words, filters, options, defaultAccent }: P
         rememberWordListUrl(window.location.pathname + window.location.search);
     }, [words, filters]);
 
+    // Từ của cô có ảnh đang xử lý (queue): hỏi lại để hình hiện ngay khi xong.
+    useImageProcessingPoll(
+        words.data.some((word) => word.image_state === 'processing'),
+        ['words'],
+    );
+
     return (
         <AppLayout breadcrumbs={[{ title: t.title, href: route('words.index') }]}>
             <Head title={t.title} />
@@ -36,11 +43,10 @@ export default function WordsIndex({ words, filters, options, defaultAccent }: P
                     description={t.description}
                     actions={
                         <>
-                            {/* Thêm từ thủ công làm ở P1.05 (C6), nhập file ở Phase 2 (C8): chưa có thì ghi "Sắp có", không dẫn tới trang lỗi. */}
-                            <Button variant="outline" size="md" disabled>
-                                {t.addWord}
-                                <Badge tone="pink">{t.comingSoon}</Badge>
+                            <Button asChild size="md">
+                                <Link href={route('words.create')}>{t.addWord}</Link>
                             </Button>
+                            {/* Nhập file ở Phase 2 (C8): chưa có thì ghi "Sắp có", không dẫn tới trang lỗi. */}
                             <Button variant="outline" size="md" disabled>
                                 {t.importFile}
                                 <Badge tone="pink">{t.comingSoon}</Badge>

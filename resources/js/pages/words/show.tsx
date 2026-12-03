@@ -1,5 +1,5 @@
-import { Head, Link } from '@inertiajs/react';
-import { ImageOff, Volume2 } from 'lucide-react';
+import { Head, Link, router } from '@inertiajs/react';
+import { ImageOff, LoaderCircle, Volume2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
 import { Badge, Button, Card } from '@/components/mimi';
@@ -10,6 +10,7 @@ import { LicenseBlock } from '@/components/words/license-block';
 import { SelectionBar } from '@/components/words/selection-bar';
 import { type WordDetailData } from '@/components/words/types';
 import { useWordSpeech } from '@/components/words/use-word-speech';
+import { useImageProcessingPoll } from '@/hooks/use-image-processing-poll';
 import { useWordSelection } from '@/hooks/use-word-selection';
 import { fmt, lang } from '@/lang';
 import AppLayout from '@/layouts/app-layout';
@@ -27,6 +28,10 @@ export default function WordShow({ word, defaultAccent }: { word: WordDetailData
     // Chỉ biết địa chỉ danh sách đã nhớ sau khi trang chạy ở trình duyệt (render máy chủ không có storage).
     const [listUrl, setListUrl] = useState<string>(route('words.index'));
     useEffect(() => setListUrl(recallWordListUrl(route('words.index'))), []);
+
+    // Ảnh đang xử lý trong queue: hỏi lại để hình hiện ngay khi xong.
+    useImageProcessingPoll(word.image_state === 'processing', ['word']);
+    const [duplicating, setDuplicating] = useState(false);
 
     const ipa = [word.ipa_gb, word.ipa_us && word.ipa_us !== word.ipa_gb ? word.ipa_us : null].filter(Boolean);
 
@@ -61,8 +66,16 @@ export default function WordShow({ word, defaultAccent }: { word: WordDetailData
                             />
                         ) : (
                             <span className="text-mimi-text-muted flex flex-col items-center gap-2 text-base font-bold">
-                                <ImageOff aria-hidden="true" className="size-14" />
-                                {lang.words.card.missingImage}
+                                {word.image_state === 'processing' ? (
+                                    <LoaderCircle aria-hidden="true" className="size-14 animate-spin" />
+                                ) : (
+                                    <ImageOff aria-hidden="true" className="size-14" />
+                                )}
+                                {word.image_state === 'processing'
+                                    ? lang.words.card.imageProcessing
+                                    : word.image_state === 'failed'
+                                      ? lang.words.card.imageFailed
+                                      : lang.words.card.missingImage}
                             </span>
                         )}
                     </Card>
@@ -149,6 +162,13 @@ export default function WordShow({ word, defaultAccent }: { word: WordDetailData
                             )}
                         </ul>
 
+                        {word.image_state === 'processing' && (
+                            <p role="status" className="text-mimi-text-muted text-base">
+                                {t.imageProcessingNote}
+                            </p>
+                        )}
+                        {word.image_state === 'failed' && <p className="text-mimi-wrong-ink text-base font-bold">{t.imageFailedNote}</p>}
+
                         <LicenseBlock license={word.license} />
 
                         <div className="flex flex-wrap gap-3">
@@ -159,11 +179,26 @@ export default function WordShow({ word, defaultAccent }: { word: WordDetailData
                             >
                                 {isSelected ? t.removeFromActivity : t.addToActivity}
                             </Button>
-                            {/* Từ chung chỉ xem; nhân bản về "Từ của cô" làm ở P1.05. */}
-                            <Button variant="outline" disabled>
-                                {t.editWord}
-                                <Badge tone="pink">{lang.words.comingSoon}</Badge>
-                            </Button>
+                            {/* Từ của cô: sửa thẳng. Từ chung chỉ xem nên nhân bản về "Từ của cô" rồi mới sửa. */}
+                            {word.is_own ? (
+                                <Button asChild variant="outline">
+                                    <Link href={route('words.edit', word.id)}>{t.editWord}</Link>
+                                </Button>
+                            ) : (
+                                <Button
+                                    variant="outline"
+                                    disabled={duplicating}
+                                    onClick={() =>
+                                        router.post(
+                                            route('words.duplicate', word.id),
+                                            {},
+                                            { onStart: () => setDuplicating(true), onFinish: () => setDuplicating(false) },
+                                        )
+                                    }
+                                >
+                                    {t.editWord}
+                                </Button>
+                            )}
                             <Button asChild variant="outline">
                                 <Link href={listUrl}>{t.backToList}</Link>
                             </Button>

@@ -12,11 +12,17 @@ export type WordCardData = {
     topic: string | null;
     age_bands: string[];
     image_url: string | null;
+    /** Cỡ nhỏ (400px) cho lưới; không có cỡ nhỏ thì bằng `image_url`. */
+    image_thumb_url: string | null;
     image_width: number | null;
     image_height: number | null;
     missing_image: boolean;
+    /** Chỉ chủ từ thấy: ảnh đang xử lý trong queue hoặc xử lý lỗi (P1.05). */
+    image_state: ImageState | null;
     is_own: boolean;
 };
+
+export type ImageState = 'processing' | 'failed';
 
 export type WordLicenseData = {
     type: 'cc0' | 'cc_by' | 'cc_by_sa' | 'pexels_license' | 'pixabay_license' | 'self_made';
@@ -57,3 +63,22 @@ export function spokenText(word: Pick<WordCardData, 'headword' | 'spelling_us'>,
 export function ipaFor(word: Pick<WordCardData, 'ipa_gb' | 'ipa_us'>, accent: Accent): string | null {
     return accent === 'en-US' ? (word.ipa_us ?? word.ipa_gb) : word.ipa_gb;
 }
+
+/** Dữ liệu điền sẵn vào form sửa từ ở C6 (khớp WordPresenter::form). */
+export type WordFormData = WordCardData & {
+    pos: string;
+    example_sentence: string;
+    example_vi: string;
+    topic_id: string;
+    unit_id: string;
+};
+
+/** Các lựa chọn cho form C6 (khớp WordController::formProps). */
+export type WordFormOptions = {
+    topics: FilterOption[];
+    units: FilterOption[];
+    ages: string[];
+    parts: string[];
+};
+
+export type WordFormVoice = { accent: string; gender: string; rate: string };
