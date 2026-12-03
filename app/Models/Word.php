@@ -39,6 +39,7 @@ class Word extends Model
         'owner_id',
         'visibility',
         'image_rejection_reason',
+        'image_state',
     ];
 
     protected function casts(): array

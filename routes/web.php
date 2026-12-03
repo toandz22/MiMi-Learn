@@ -63,10 +63,17 @@ Route::middleware(['auth', 'verified', 'teacher'])->group(function () {
         Route::delete('{student}', [ClassroomStudentController::class, 'destroy'])->name('destroy');
     });
 
-    // C1, C2 (P1.04). Policy ở controller: cô chỉ thấy kho chung đã duyệt và từ riêng của mình.
-    // `{word}` chỉ nhận số để P1.05 thêm `words/create` mà không bị nuốt.
+    // C1, C2 (P1.04), C6 (P1.05). Policy ở controller: cô chỉ thấy kho chung đã duyệt và từ riêng của mình,
+    // và chỉ sửa được từ của chính cô. `{word}` chỉ nhận số để `words/create` không bị nuốt.
     Route::get('words', [WordController::class, 'index'])->name('words.index');
+    Route::get('words/create', [WordController::class, 'create'])->name('words.create');
+    // Tải ảnh có giới hạn tốc độ (xử lý ảnh tốn máy chủ).
+    Route::post('words', [WordController::class, 'store'])->middleware('throttle:20,1')->name('words.store');
     Route::get('words/{word}', [WordController::class, 'show'])->whereNumber('word')->name('words.show');
+    Route::get('words/{word}/edit', [WordController::class, 'edit'])->whereNumber('word')->name('words.edit');
+    Route::match(['put', 'patch'], 'words/{word}', [WordController::class, 'update'])
+        ->whereNumber('word')->middleware('throttle:20,1')->name('words.update');
+    Route::post('words/{word}/duplicate', [WordController::class, 'duplicate'])->whereNumber('word')->name('words.duplicate');
 
     // Mục thanh bên chưa có: trang "Sắp có" (làm ở các mã việc sau: P1.08, P1.11).
     Route::get('activities', ComingSoonController::class)->defaults('section', 'activities')->name('activities.index');

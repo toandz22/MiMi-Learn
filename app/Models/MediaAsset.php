@@ -45,6 +45,23 @@ class MediaAsset extends Model
         return Storage::disk($this->disk)->url($this->path);
     }
 
+    /**
+     * Địa chỉ cỡ nhỏ (ảnh cô tải lên có thêm `_400`, `_200` cạnh bản chính, xem StoreWordImage).
+     * Không có cỡ đó (ảnh seed, ảnh admin) thì trả về ảnh chính.
+     */
+    public function variantUrl(int $side): string
+    {
+        if ($this->mime === 'image/webp' && str_ends_with($this->path, '.webp')) {
+            $variant = substr($this->path, 0, -5)."_{$side}.webp";
+
+            if (Storage::disk($this->disk)->exists($variant)) {
+                return Storage::disk($this->disk)->url($variant);
+            }
+        }
+
+        return $this->url();
+    }
+
     /** @return BelongsTo<AssetLicense, $this> */
     public function license(): BelongsTo
     {
