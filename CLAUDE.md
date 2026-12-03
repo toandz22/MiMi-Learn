@@ -22,7 +22,7 @@ Web SaaS cho **cô giáo** tự tạo trò chơi và phiếu bài tập in tiế
 
 ## Tài liệu và spec (đọc trước khi làm)
 
-Mọi tài liệu và spec nằm trong thư mục `docs/` (Markdown, tiếng Việt). Claude Code KHÔNG đọc được các link claude.ai (Docs, canvas), nên `docs/` là nguồn sự thật.
+Mọi tài liệu và spec nằm trong thư mục `docs/` (Markdown, tiếng Việt) là nguồn sự thật về chữ và hành vi. Riêng HÌNH ẢNH thì canvas thiết kế là chuẩn (xem mục "Bám sát design" bên dưới). Nếu phiên có công cụ artifact (`mcp__claude-artifacts__*`) thì đọc được link claude.ai; không có công cụ đó thì mới dùng `docs/` thay và phải nói rõ là chưa đối chiếu canvas.
 
 - `docs/README.md` — mục lục và cách dùng
 - `docs/decisions-and-gaps.md` — chỗ các nguồn lệch nhau và việc còn mở. Nếu vướng chỗ ghi “hỏi Toàn”: DỪNG và hỏi
@@ -46,7 +46,18 @@ Quy ước: `[Suy ra]` trong docs = đề xuất tự suy ra, được đổi. C
 - Linh vật **Mimi** (mèo hồng) xuất hiện ở phản hồi đúng/sai, tiến độ, màn hoàn thành.
 - Dropdown phải là `<select>` thật, đủ các lựa chọn.
 - Khai báo màu thành token Tailwind (`mimi-pink`, `mimi-teal`, `mimi-ink`), không gõ mã hex rải rác.
-- Canvas thiết kế là chuẩn: https://claude.ai/artifact/D3uAe1gULUHHkXu8bfxDGA (trang A–J). Kế hoạch phase: https://claude.ai/artifact/9EFmZhEYGUNZGZ7JVfVfB6. Làm đúng mã việc (P0.xx, P1.xx) và tiêu chí "Xong khi" trong kế hoạch. Claude Code không đọc được các link này, đọc `docs/` thay.
+- Canvas thiết kế là chuẩn: https://claude.ai/artifact/D3uAe1gULUHHkXu8bfxDGA (trang A–J). Kế hoạch phase: https://claude.ai/artifact/9EFmZhEYGUNZGZ7JVfVfB6. Làm đúng mã việc (P0.xx, P1.xx) và tiêu chí "Xong khi" trong kế hoạch. Đọc canvas bằng công cụ artifact (xem "Bám sát design"); chỉ khi không có công cụ đó mới đọc `docs/` thay.
+
+## Bám sát design (BẮT BUỘC)
+
+Canvas thiết kế (https://claude.ai/artifact/D3uAe1gULUHHkXu8bfxDGA, slug `61954ccd-4735-4483-898a-3fbc2c4ac917`) là chuẩn về giao diện. Spec trong `docs/screens/` mô tả chữ và hành vi, nhưng KHÔNG thay được canvas: bố cục, thứ tự, icon, kích thước, màu, bóng 3D, độ bo góc, thẻ nào có dòng mô tả nào đều lấy từ canvas.
+
+1. **Trước khi làm một màn, ĐỌC artboard của màn đó trong canvas** (`list_files` rồi `read_file` file `project/<mã>-<tên>.dc.html`, ví dụ `project/D6-ChonTroChoi.dc.html`; tên file xem `docs/screens/README.md` hoặc `canvas.json`). Đọc cả các artboard khác mà màn đó dẫn tới nếu cần (ví dụ K1–K8 cho style). Không đọc được canvas thì DỪNG và hỏi Toàn, không tự đoán.
+2. **Làm giống canvas.** Cùng bố cục (số cột, cột nào chứa khối nào), cùng thứ tự thẻ và nút, cùng icon, cùng chữ nguyên văn, cùng thứ bậc cỡ chữ, màu, viền, bo góc, bóng. Dùng token Tailwind và component `components/mimi` khi chúng cho ra đúng hình của canvas; nếu component chưa đủ thì mở rộng component, không bỏ chi tiết của canvas.
+3. **Mọi chỗ lệch canvas phải được nêu rõ và được Toàn đồng ý TRƯỚC khi làm.** Lệch do spec dặn khác canvas, do tính năng chưa có (ghi "Sắp có"), hay do mâu thuẫn với "Quyết định đã chốt" (ví dụ dropdown phải là `<select>` thật) đều phải liệt kê: canvas vẽ gì, mình làm gì, vì sao. Không tự cho là "spec cho phép" rồi lặng lẽ làm khác.
+4. **Báo cáo xong một màn phải có bảng đối chiếu canvas** (từng khối: giống / lệch kèm lý do) và ảnh chụp ở 390px và 1440px vào `docs/screenshots/` để Toàn so. Không viết "bám design" khi chưa đọc artboard và chưa chụp ảnh. Nếu chưa chụp được ảnh thì ghi rõ "chưa đối chiếu bằng mắt".
+5. **Canvas chỉ vẽ cỡ 1280px** (một số màn có bản điện thoại, ví dụ F*L). Với cỡ không có trong canvas (390px), giữ nguyên các khối và thứ tự, chỉ xếp lại cột; ghi chú đó là suy ra.
+6. **Khi sửa hành vi một màn thì cập nhật cả spec trong `docs/`; khi canvas và spec mâu thuẫn nhau thì hỏi Toàn**, đừng chọn một bên.
 
 ## Kiến trúc: 3 nguyên tắc giữ từ đầu (sửa sau rất tốn)
 1. **Bé không có tài khoản.** Link lớp mang token ngẫu nhiên, có hạn, thu hồi được, có giới hạn tốc độ. Bé chỉ chọn tên trong danh sách, không nhập tự do.

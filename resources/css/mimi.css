@@ -13,6 +13,9 @@
     --color-mimi-teal-shadow: #4a8a88; /* bóng 3D dưới nút xanh ngọc */
     --color-mimi-teal-50: #e0f4f3; /* nền ô đúng */
     --color-mimi-teal-ink: #1e5f5c; /* chữ trên nền xanh ngọc nhạt (lời Mimi khi đúng) */
+    --color-mimi-teal-chip: #dff3f2; /* nhãn "Gợi ý" trên thẻ (canvas D1) */
+    --color-mimi-chip: #f7e8f0; /* viên bước/chip chưa chọn (canvas) */
+    --color-mimi-chip-ink: #2e3a4a; /* chữ trên viên chưa chọn */
 
     /* Chữ trên nền hồng LUÔN dùng mimi-ink. Chữ trắng trên hồng không đạt tương phản. */
     --color-mimi-ink: #3d0f26;
@@ -63,6 +66,17 @@
     --shadow-mimi-btn-white: 0 4px 0 #18212c;
     --shadow-mimi-btn-wrong: 0 5px 0 #842920;
     --shadow-mimi-card: 0 4px 0 #dcc3d0;
+    /* Thẻ nổi của các màn soạn bài (canvas D1, D6, D7): nét đặc + bóng mềm */
+    --shadow-mimi-lift: 0 4px 0 #dcc3d0, 0 10px 16px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-game-card: 0 4px 0 rgba(143, 45, 95, 0.22), 0 10px 16px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-phone: 0 4px 0 #aab6b5, 0 10px 16px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-btn-soft: 0 4px 0 #b9a8b0, 0 10px 16px -4px rgba(143, 45, 95, 0.18);
+    /* Viên bước/chip nhỏ (thanh bước D1–D8, nhãn thiết bị) */
+    --shadow-mimi-pill-pink: 0 3px 0 #a2537a, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-pill-soft: 0 3px 0 #b9a8b0, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-pill-chip: 0 3px 0 #b6abb1, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-pill-dark: 0 3px 0 #131a23, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-pill-teal: 0 3px 0 #a5b3b3, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
     --shadow-mimi-tile: 0 5px 0 #dcc3d0;
     --shadow-mimi-tile-selected: 0 5px 0 #a2537a;
     --shadow-mimi-tile-correct: 0 5px 0 #4a8a88;

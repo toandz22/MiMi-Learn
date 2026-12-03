@@ -21,11 +21,13 @@ class BuildPlayPage
      */
     public function forAssignment(Assignment $assignment, ?Student $student): array
     {
-        $session = $this->sessions->handle($assignment->snapshot->payload, $assignment->token);
+        $payload = $assignment->snapshot->payload;
+        $session = $this->sessions->handle($payload, $assignment->token);
 
         return [
             'mode' => 'play',
             ...$session,
+            'settings' => $this->settings($payload),
             'voice' => [
                 'accent' => $assignment->accent->value,
                 'gender' => $assignment->voice_gender->value,
@@ -51,11 +53,24 @@ class BuildPlayPage
         return [
             'mode' => 'preview',
             ...$this->sessions->handle($payload, 'preview'),
+            'settings' => $this->settings($payload),
             'voice' => $voice,
             'student' => null,
             'attemptEndpoint' => null,
             'allowReplay' => true,
             'supportedGames' => QuestionCatalog::SUPPORTED_GAMES,
         ];
+    }
+
+    /**
+     * Cài đặt của bài mà màn chơi dùng (D6). Hiện chỉ `sound`: cô tắt âm thanh thì màn chơi bắt đầu ở chế độ tắt
+     * (bé vẫn bật lại bằng công tắc Âm thanh). Trộn thứ tự đã xử lý ở BuildPlaySession.
+     *
+     * @param  array<string, mixed>  $payload
+     * @return array{sound: bool}
+     */
+    private function settings(array $payload): array
+    {
+        return ['sound' => (bool) ($payload['settings']['sound'] ?? true)];
     }
 }

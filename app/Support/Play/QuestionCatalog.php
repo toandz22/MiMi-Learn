@@ -42,7 +42,7 @@ final class QuestionCatalog
     public const M6_FALSE = 0;
 
     /** Số từ tối thiểu để mỗi trò chơi được (cần hình/đáp án đánh lạc hướng). */
-    private const MIN_WORDS = ['N2' => 1, 'N1' => 2, 'L1' => 2, 'M6' => 2, 'M1' => 3];
+    public const MIN_WORDS = ['N2' => 1, 'N1' => 2, 'L1' => 2, 'M6' => 2, 'M1' => 3];
 
     /**
      * @param  array<string, mixed>  $payload

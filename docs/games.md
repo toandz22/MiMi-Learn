@@ -136,7 +136,7 @@ Màn D6 chỉ cho chọn trò hợp với bài, mờ trò không hợp kèm lý 
 |---|---|
 | Nghe và chạm | Cần hình + giọng đọc |
 | Đúng hay sai | Cần hình |
-| Ghép cặp | Từ 3 từ trở lên |
+| Ghép cặp | Từ 3 từ trở lên (P1.08 thêm: cần hình cho mọi từ vì ghép từ với hình `[Suy ra]`) |
 | Thẻ học từ | Không chấm điểm |
 | Trắc nghiệm chữ | Cho bé đã đọc được |
 

@@ -204,6 +204,16 @@ describe('GameShell: F3 → F4 → F8', () => {
         expect(screen.getByRole('button', { name: 'Hiệu ứng: đang tắt' })).toHaveAttribute('aria-pressed', 'false');
     });
 
+    it('cô tắt âm thanh của bài (D6) thì màn chơi bắt đầu ở chế độ tắt tiếng, bé vẫn bật lại được', async () => {
+        render(<GameShell payload={payload({ mode: 'preview', settings: { sound: false } })} />);
+        const user = userEvent.setup();
+
+        const toggle = await screen.findByRole('button', { name: /Âm thanh/ });
+        expect(toggle).toHaveAttribute('aria-pressed', 'false');
+        await user.click(toggle);
+        expect(screen.getByRole('button', { name: /Âm thanh/ })).toHaveAttribute('aria-pressed', 'true');
+    });
+
     it('Mimi ngủ sau 9 giây không chạm và tỉnh khi chạm', async () => {
         vi.useFakeTimers();
         try {

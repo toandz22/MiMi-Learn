@@ -128,7 +128,7 @@ function DoneStep() {
                 <Link href={route('dashboard')}>{t.step3.dashboard}</Link>
             </Button>
             <Button asChild variant="secondary">
-                <Link href={route('activities.index')}>{t.step3.createActivity}</Link>
+                <Link href={route('activities.new')}>{t.step3.createActivity}</Link>
             </Button>
         </div>
     );

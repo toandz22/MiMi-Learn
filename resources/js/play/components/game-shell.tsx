@@ -24,7 +24,11 @@ export type GameShellProps = {
  */
 export function GameShell({ payload, sync = null }: GameShellProps) {
     const [phase, setPhase] = useState<Phase>('ready');
-    const [settings, setSettings] = useState<PlaySettings>(() => loadPlaySettings());
+    const [settings, setSettings] = useState<PlaySettings>(() => {
+        const saved = loadPlaySettings();
+        // Cô tắt âm thanh của bài (D6) thì bắt đầu ở chế độ tắt tiếng; bé vẫn bật lại được bằng công tắc Âm thanh.
+        return payload.settings?.sound === false ? { ...saved, sound: false } : saved;
+    });
     const [stars, setStars] = useState(0);
     // Mỗi lần chơi một khóa riêng; máy chủ dựa vào đó để không tạo lượt trùng khi gửi lại.
     const [run, setRun] = useState(() => ({ id: 0, key: newAttemptKey(), startedAtMs: Date.now() }));
