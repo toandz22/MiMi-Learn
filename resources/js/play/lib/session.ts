@@ -1,4 +1,5 @@
 import { type QuestionResult } from '../types';
+import { type AttemptBody } from './answer-sync';
 
 /**
  * Tiến độ, sao và tổng kết của một lượt chơi (thuần, không phụ thuộc React để dễ test).
@@ -22,7 +23,17 @@ export const emptySession: PlaySessionState = { results: [], stars: 0 };
 export function recordResult(state: PlaySessionState, result: QuestionResult): PlaySessionState {
     if (state.results.some((r) => r.questionId === result.questionId)) return state;
 
-    return { results: [...state.results, result], stars: state.stars + starsForChoices(result.choices.length) };
+    // Trò tự tính sao (M1 cộng theo cặp, M6 có đáp án hiện ra, N2 +1 khi lật); mặc định theo số lần chạm.
+    return { results: [...state.results, result], stars: state.stars + (result.stars ?? starsForChoices(result.choices.length)) };
+}
+
+/** Kết quả gửi máy chủ: mỗi từ một dòng (M1 tách theo cặp). */
+export function answersOf(results: QuestionResult[]): AttemptBody['answers'] {
+    return results.flatMap((r) =>
+        r.pairs
+            ? r.pairs.map((p) => ({ game: r.game, word_id: p.wordId, choices: p.choices }))
+            : [{ game: r.game, word_id: r.wordId, choices: r.choices }],
+    );
 }
 
 /** Mỗi câu một đoạn của thanh tiến độ: true = đã xong (xanh ngọc), false = chưa (trắng). */

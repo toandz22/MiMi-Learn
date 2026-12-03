@@ -31,3 +31,7 @@ yarn-error.log
 # Claude Code: cấu hình riêng từng máy, kết quả graphify
 /.claude/settings.local.json
 /graphify-out/
+
+# Playwright (P1.09)
+/test-results
+/playwright-report

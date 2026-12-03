@@ -15,7 +15,8 @@ use Illuminate\Http\Response;
 /**
  * Trang thử khung chạy trò chơi (P1.07), CHỈ môi trường local. Dựng sẵn một bài demo từ từ vựng đã seed,
  * chọn sẵn một bé demo (việc chọn tên bé thật là P1.12) rồi chuyển tới /play/{token}.
- * `?preview=1`: xem thử như D7, không có bé và không ghi attempt.
+ * `?preview=1`: xem thử như D7, không có bé và không ghi attempt. `?games=N1,M6`: chỉ các trò đó (mặc định cả năm).
+ * Link chuyển tiếp là `/play/{token}` nên `?games` chỉ chọn bài demo, không nằm trong link bé.
  */
 class DevPlayController extends Controller
 {
@@ -23,7 +24,9 @@ class DevPlayController extends Controller
     {
         abort_unless(app()->environment('local'), 404);
 
-        $result = $demo->handle();
+        // `?games=M1,M6`: chỉ chơi các trò này (thử từng trò, Playwright); bỏ trống = cả năm trò.
+        $games = $request->filled('games') ? array_filter(explode(',', (string) $request->query('games'))) : null;
+        $result = $demo->handle($games);
 
         if ($request->boolean('preview')) {
             return PlayController::render($page->forPreview($result['assignment']->snapshot->payload, [

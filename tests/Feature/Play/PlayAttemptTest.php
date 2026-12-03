@@ -25,7 +25,7 @@ function playSetup(array $assignmentState = []): array
     $words = Word::factory()->count(4)->create()->all();
     $snapshot = ActivitySnapshot::factory()->create(['payload' => [
         'title' => 'Con vật quanh em',
-        'games' => ['N1', 'M1'], // M1 chưa có khung chạy: phải bị bỏ qua
+        'games' => ['N1', 'L5'], // L5 chưa có khung chạy: phải bị bỏ qua
         'settings' => ['shuffle_questions' => false],
         'words' => array_map(fn (Word $w): array => [
             'id' => $w->id, 'headword' => $w->headword, 'ipa' => 'x', 'meaning_vi' => $w->meaning_vi, 'image_url' => '/img/'.$w->id.'.webp',
@@ -65,7 +65,7 @@ test('trang chơi mở bằng token, gói dữ liệu không chứa đáp án r�
     $props = $response->viewData('props');
     expect($props['mode'])->toBe('play')
         ->and($props['student'])->toBe(['id' => $student->id, 'name' => $student->display_name])
-        ->and($props['questions'])->toHaveCount(4) // chỉ N1; M1 chưa hỗ trợ
+        ->and($props['questions'])->toHaveCount(4) // chỉ N1; L5 chưa hỗ trợ
         ->and($props['voice'])->toBe(['accent' => 'en-GB', 'gender' => 'female', 'rate' => 'slow']);
 
     $json = json_encode($props);
@@ -194,7 +194,7 @@ test('dữ liệu sai bị từ chối: từ không thuộc bài, trò chưa h�
 
     putAttempt($assignment, $key, ['student_id' => $student->id, 'answers' => [playAnswer($extra, [$extra])]])->assertStatus(422);
     putAttempt($assignment, $key, ['student_id' => $student->id, 'answers' => [playAnswer($w[0], [$extra])]])->assertStatus(422);
-    putAttempt($assignment, $key, ['student_id' => $student->id, 'answers' => [[...playAnswer($w[0], [$w[0]]), 'game' => 'M1']]])->assertStatus(422);
+    putAttempt($assignment, $key, ['student_id' => $student->id, 'answers' => [[...playAnswer($w[0], [$w[0]]), 'game' => 'L5']]])->assertStatus(422);
     $this->putJson("/play/{$assignment->token}/attempts/short", ['student_id' => $student->id, 'answers' => [playAnswer($w[0], [$w[0]])]])->assertNotFound();
 
     expect(Attempt::query()->count())->toBe(0);
@@ -260,7 +260,7 @@ test('/dev/play chỉ mở ở local: tạo bài demo rồi chuyển tới /play
     $redirect->assertRedirect();
     expect($redirect->headers->get('Location'))->toMatch('#/play/[A-Za-z0-9]{48}$#');
 
-    $this->get($redirect->headers->get('Location'))->assertOk()->assertViewHas('props', fn (array $p) => $p['mode'] === 'play' && $p['student'] !== null && count($p['questions']) === 8);
+    $this->get($redirect->headers->get('Location'))->assertOk()->assertViewHas('props', fn (array $p) => $p['mode'] === 'play' && $p['student'] !== null && count($p['questions']) === 35); // 8 N2 + 8 N1 + 3 vòng M1 + 8 M6 + 8 L1
 
     $this->get('/dev/play?preview=1')->assertOk()->assertViewHas('props', fn (array $p) => $p['mode'] === 'preview' && $p['student'] === null && $p['attemptEndpoint'] === null);
 });

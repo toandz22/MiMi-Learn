@@ -22,20 +22,27 @@ class CreateDemoPlayAssignment
 {
     private const TITLE = 'Bài demo khung chạy (P1.07)';
 
+    /** Mặc định chơi đủ năm trò (P1.09), theo thứ tự học: làm quen → nghe → ghép → đúng/sai → chữ. */
+    public const DEFAULT_GAMES = ['N2', 'N1', 'M1', 'M6', 'L1'];
+
     private const WORD_COUNT = 8;
 
     /**
+     * @param  list<string>|null  $games  trò của bài demo (mặc định cả năm trò); mỗi tổ hợp một bài riêng
      * @return array{assignment: Assignment, student: Student}
      */
-    public function handle(): array
+    public function handle(?array $games = null): array
     {
+        $games = array_values(array_intersect(self::DEFAULT_GAMES, $games ?? self::DEFAULT_GAMES)) ?: self::DEFAULT_GAMES;
+        $title = self::TITLE.' '.implode('+', $games);
+
         $classroom = Classroom::query()->whereHas('students')->orderBy('id')->first();
         if ($classroom === null || ! Word::query()->exists()) {
             throw new RuntimeException('Chưa có dữ liệu demo. Chạy: php artisan migrate --seed');
         }
 
-        $snapshot = ActivitySnapshot::query()->whereHas('activity', fn ($q) => $q->where('title', self::TITLE))->latest('id')->first()
-            ?? $this->createSnapshot($classroom);
+        $snapshot = ActivitySnapshot::query()->whereHas('activity', fn ($q) => $q->where('title', $title))->latest('id')->first()
+            ?? $this->createSnapshot($classroom, $title, $games);
 
         $assignment = Assignment::query()->where('classroom_id', $classroom->id)->where('activity_snapshot_id', $snapshot->id)->first()
             ?? Assignment::query()->create(['activity_snapshot_id' => $snapshot->id, 'classroom_id' => $classroom->id]);
@@ -45,15 +52,16 @@ class CreateDemoPlayAssignment
         return ['assignment' => $assignment->load('snapshot'), 'student' => $classroom->students()->whereNull('archived_at')->orderBy('id')->firstOrFail()];
     }
 
-    private function createSnapshot(Classroom $classroom): ActivitySnapshot
+    /** @param  list<string>  $games */
+    private function createSnapshot(Classroom $classroom, string $title, array $games): ActivitySnapshot
     {
         $words = Word::query()->where('status', WordStatus::Approved)->orderBy('id')->limit(self::WORD_COUNT)->get();
 
         $activity = Activity::factory()->create([
             'owner_id' => $classroom->teacher_id,
-            'title' => self::TITLE,
+            'title' => $title,
             'status' => ActivityStatus::Published,
-            'games' => ['N1'],
+            'games' => $games,
         ]);
 
         return ActivitySnapshot::query()->create([
@@ -62,7 +70,7 @@ class CreateDemoPlayAssignment
             'published_at' => now(),
             'payload' => [
                 'title' => 'Con vật quanh em',
-                'games' => ['N1'],
+                'games' => $games,
                 'settings' => ['shuffle_questions' => false],
                 'words' => $words->map(fn (Word $word): array => [
                     'id' => $word->id,

@@ -63,7 +63,8 @@ erDiagram
 - `assignments` trỏ `activity_snapshot_id`, không trỏ `activities`.
 - `attempts` **không có cột `activity_id`**. Hơn nữa, `attempts` có khóa ngoại **kép** `(assignment_id, activity_snapshot_id)` → `assignments(id, activity_snapshot_id)`: chính DB từ chối lượt chơi trỏ sai bản chụp, không cần tin vào code.
 - `attempts.idempotency_key` (unique): máy khách sinh một khóa cho mỗi lượt chơi; gửi lại khi mất mạng không tạo lượt thứ hai.
-- **P1.07:** `attempt_answers` có `unique(attempt_id, game_code, word_id)`: mỗi câu (trò + từ) của một lượt chỉ có một dòng; máy chủ ghi đè khi máy bé gửi lại. `chosen` = ô chạm đầu tiên, `is_correct` = ô đầu tiên có đúng không, `tries` = số lần chạm; `attempts.score` = số câu đúng ngay lần đầu, `total` = số câu của bài.
+- **P1.07:** `attempt_answers` có `unique(attempt_id, game_code, word_id)`: mỗi câu (trò + từ) của một lượt chỉ có một dòng; máy chủ ghi đè khi máy bé gửi lại. `chosen` = ô chạm đầu tiên, `is_correct` = ô đầu tiên có đúng không, `tries` = số lần chạm; `attempts.score` = số câu đúng ngay lần đầu, `total` = số câu **có chấm điểm** của bài.
+- **P1.09 (năm trò):** N1, L1: `chosen` = id từ của ô chạm đầu; M1: mỗi từ của vòng một dòng (`chosen` = id hình chạm đầu khi từ đó đang chọn); M6: `chosen` = `1` (Đúng) hoặc `0` (Sai), đáp án đúng xác định theo payload (`QuestionCatalog::m6Pairings`); **N2 không chấm điểm: máy chủ nhận nhưng không ghi dòng `attempt_answers` và không tính vào `score`/`total`** (bài chỉ có N2 nộp được với 0/0).
 - **Khuôn `activity_snapshots.payload`** (P1.08 sẽ sinh khi publish; P1.07 đọc): `title`, `games` (mã trò, ví dụ `["N1"]`), `settings.shuffle_questions`, `words[]` = `{id, headword, ipa, meaning_vi, image_url}`. Payload chứa nội dung bài; gói gửi máy bé do `App\Actions\Play\BuildPlaySession` dựng và không có đáp án rõ.
 
 ### Nguyên tắc 3: mọi ảnh và âm thanh gắn giấy phép

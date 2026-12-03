@@ -14,8 +14,24 @@ export type PlayOption = {
     label: string;
 };
 
+/** M1: một cặp trong vòng ghép. Dấu băm riêng từng cặp (xem lib/proof.ts `isCorrectPair`). */
+export type PlayPair = {
+    wordId: number;
+    headword: string;
+    ipa: string;
+    meaningVi: string;
+    proof: string;
+};
+
+/**
+ * Một "câu" của bài. Hình dạng theo trò (xem `App\Support\Play\QuestionCatalog`):
+ * - N1 Nghe và chạm: `options` là hình; L1 Trắc nghiệm chữ: `options` là chữ (nghĩa tiếng Việt, `imageUrl` null);
+ * - M6 Đúng hay sai: `imageUrl` là hình của từ đúng, `shownWord` là từ hiện cạnh hình; lựa chọn 1 = Đúng, 0 = Sai;
+ * - M1 Ghép cặp: `pairs` là các từ của vòng, `options` là các hình (id hình = id từ), đã xáo;
+ * - N2 Thẻ học từ: `imageUrl`, `headword`, `ipa`, `meaningVi` cho hai mặt thẻ; không chấm.
+ */
 export type PlayQuestion = {
-    /** "<trò>:<id từ>", ví dụ "N1:12". */
+    /** "<trò>:<id từ đầu tiên>", ví dụ "N1:12". */
     id: string;
     game: GameCode;
     wordId: number;
@@ -25,6 +41,9 @@ export type PlayQuestion = {
     options: PlayOption[];
     salt: string;
     proof: string;
+    imageUrl?: string | null;
+    shownWord?: string;
+    pairs?: PlayPair[];
 };
 
 export type PlayStudent = { id: number; name: string };
@@ -45,10 +64,18 @@ export type PlayPayload = {
     supportedGames: string[];
 };
 
-/** Kết quả một câu: bé đã chạm lần lượt các ô `choices`. Máy chủ chấm lại từ đây. */
+/** Kết quả của một từ trong vòng ghép cặp (M1): các hình bé đã chạm khi từ này đang được chọn. */
+export type PairResult = { wordId: number; choices: number[] };
+
+/**
+ * Kết quả một câu: bé đã chạm lần lượt các ô `choices`. Máy chủ chấm lại từ đây.
+ * M1 có thêm `pairs` (mỗi từ một dòng kết quả). `stars` do trò tính khi khác luật mặc định 3/2/1.
+ */
 export type QuestionResult = {
     questionId: string;
     game: GameCode;
     wordId: number;
     choices: number[];
+    pairs?: PairResult[];
+    stars?: number;
 };

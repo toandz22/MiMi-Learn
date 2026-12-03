@@ -1,79 +1,23 @@
 import { Volume2 } from 'lucide-react';
-import { useEffect, useMemo, useRef, useState } from 'react';
 
 import { Tile } from '@/components/mimi/tile';
 import { fmt, lang } from '@/lang';
 import { cn } from '@/lib/utils';
+import { OptionImage } from './shared/option-image';
+import { useTapRound } from './shared/use-tap-round';
 import { type GameProps } from './types';
-
-/** Độ trễ trước khi đọc từ lúc vào câu và đọc lại sau khi chạm sai (F4: ~0,7 giây). */
-const SPEAK_DELAY_MS = 700;
-/** Ô sai chỉ đỏ và rung một lúc rồi về bình thường, để bé thử lại không giới hạn. */
-const WRONG_FLASH_MS = 700;
 
 /** Màn ≥1280px: tất cả ô nằm trên một hàng (canvas F4L, 4 cột). Điện thoại và laptop nhỏ giữ 2 cột. */
 const XL_COLUMNS: Record<number, string> = { 1: 'xl:grid-cols-1', 2: 'xl:grid-cols-2', 3: 'xl:grid-cols-3', 4: 'xl:grid-cols-4' };
 
 /**
  * N1 Nghe và chạm (F4, docs/screens/f-be-va-phu-huynh-choi.md): nghe một từ, chạm hình đúng.
- * - vào câu: đọc từ sau ~0,7s; chạm đúng: ô xanh ngọc, các ô khác mờ 40%, đọc lại, Mimi vui, confetti, từ nhảy;
- * - chạm sai: ô rung và đỏ, tiếng buzz, đọc lại thật chậm sau 0,7s, thử lại không giới hạn;
- * - sai ≥ 2 lần: ô đúng nhấp nháy. Sao do khung tính (3/2/1).
+ * Luật (đọc từ, đúng/sai, gợi ý) nằm ở `useTapRound`, dùng chung với L1. Sao do khung tính (3/2/1).
  */
 export default function ListenAndTap({ ctx }: GameProps) {
     const { question } = ctx;
     const text = lang.play.n1;
-    const [choices, setChoices] = useState<number[]>([]);
-    const [flashWrongId, setFlashWrongId] = useState<number | null>(null);
-    const [solved, setSolved] = useState(false);
-    const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
-
-    const wrongCount = choices.length - (solved ? 1 : 0);
-    const showHint = !solved && wrongCount >= 2;
-    // Chỉ dò ô đúng khi cần gợi ý (mỗi lần dò là một lần băm mỗi ô).
-    const hintOptionId = useMemo(
-        () => (showHint ? (question.options.find((option) => ctx.check(option.id))?.id ?? null) : null),
-        [showHint, question.options, ctx],
-    );
-
-    const later = (fn: () => void, ms: number) => {
-        timers.current.push(setTimeout(fn, ms));
-    };
-
-    useEffect(() => {
-        const pending = timers.current;
-        ctx.say(text.mimiStart);
-        later(() => ctx.speak(question.headword), SPEAK_DELAY_MS);
-
-        return () => pending.forEach(clearTimeout);
-        // Chỉ chạy một lần khi vào câu (khung gắn lại trò theo từng câu bằng key).
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, []);
-
-    function choose(optionId: number) {
-        if (solved) return;
-
-        const next = [...choices, optionId];
-        setChoices(next);
-
-        if (ctx.check(optionId)) {
-            setSolved(true);
-            ctx.sound('correct');
-            ctx.speak(question.headword);
-            ctx.say(fmt(text.correct, { word: question.headword, meaning: question.meaningVi }), { tone: 'correct', mood: 'happy' });
-            ctx.celebrate();
-            ctx.finish(next);
-
-            return;
-        }
-
-        const wrongSoFar = next.length;
-        setFlashWrongId(optionId);
-        later(() => setFlashWrongId(null), WRONG_FLASH_MS);
-        ctx.sound('wrong');
-        ctx.say(wrongSoFar >= 2 ? text.hint : text.wrong, { tone: 'wrong', mood: 'sad' });
-        later(() => ctx.speak(question.headword, { slow: true }), SPEAK_DELAY_MS);
-    }
+    const { choices, solved, flashWrongId, showHint, hintOptionId, choose } = useTapRound(ctx, text);
 
     return (
         <section className="flex flex-col gap-3.5 lg:gap-[26px]" aria-label={text.instruction}>
@@ -127,36 +71,16 @@ export default function ListenAndTap({ ctx }: GameProps) {
                                     isHint && ctx.fx && 'animate-mimi-hintp',
                                 )}
                             >
-                                <OptionImage url={option.imageUrl} label={option.label} />
+                                <OptionImage
+                                    url={option.imageUrl}
+                                    label={option.label}
+                                    className="size-[98px] lg:size-[clamp(80px,12vh,120px)] xl:size-[clamp(100px,17.8vh,160px)]"
+                                />
                             </Tile>
                         </div>
                     );
                 })}
             </div>
         </section>
-    );
-}
-
-/** Hình ô đáp án. Hình hỏng hoặc chưa có thì hiện chữ nghĩa, ô vẫn chạm được (không bao giờ treo vì hình). */
-function OptionImage({ url, label }: { url: string | null; label: string }) {
-    const [broken, setBroken] = useState(false);
-
-    if (!url || broken) {
-        return (
-            <span aria-hidden="true" className="text-mimi-text-muted px-3 text-center text-lg font-extrabold">
-                {label}
-            </span>
-        );
-    }
-
-    return (
-        <img
-            src={url}
-            alt=""
-            draggable={false}
-            decoding="async"
-            onError={() => setBroken(true)}
-            className="size-[98px] object-contain select-none lg:size-[clamp(80px,12vh,120px)] xl:size-[clamp(100px,17.8vh,160px)]"
-        />
     );
 }
