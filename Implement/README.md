@@ -17,7 +17,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.05](P1.05-add-word.md) | Cô thêm/sửa từ riêng (C6), tải ảnh (cắt vuông, WebP nhiều cỡ < 200 KB, xử lý trong queue), `Sửa từ này` nhân bản từ chung | `feature/P1.05-add-word` | #12 | Đã merge |
 | [P1.09](P1.09-five-games.md) | Năm trò đầu: N1, N2, M1, M6, L1 (mỗi trò một chunk lười, chấm lại ở máy chủ) | `feature/P1.09-five-games` | #13 | Đã merge |
 | [P1.08](P1.08-activity-builder.md) | Trình tạo bài không AI: Bài của tôi, D1, chọn từ, D6 (trò, style, cài đặt, giọng, tự lưu), D7 (xem thử bằng khung chạy của bé, xuất bản tạo bản chụp) | `feature/P1.08-activity-builder` | #14 | Đã merge |
-| [P1.10](P1.10-visual-styles.md) | Hai visual style (Mimi, Rừng xanh) bằng bộ token + cảnh nền SVG; chip "Phong cách" ở F3, F3b bé chọn style, nhớ theo tên bé; D6 xem màn chơi mẫu | `feature/P1.10-visual-styles` | chưa mở | Chờ merge |
+| [P1.10](P1.10-visual-styles.md) | Hai visual style (Mimi, Rừng xanh) bằng bộ token + cảnh nền SVG; chip "Phong cách" ở F3, F3b bé chọn style, nhớ theo tên bé; D6 xem màn chơi mẫu | `feature/P1.10-visual-styles` | #15 | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
