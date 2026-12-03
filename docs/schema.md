@@ -33,7 +33,7 @@ erDiagram
 
 | Nhóm | Bảng | Ghi chú |
 |---|---|---|
-| Người dùng | `users` | Bảng của starter kit, thêm `role` (`teacher`\|`admin`, mặc định `teacher`), `school`, giọng đọc mặc định, `locked_at` |
+| Người dùng | `users` | Bảng của starter kit, thêm `role` (`teacher`\|`admin`, mặc định `teacher`), `school`, giọng đọc mặc định, `locked_at`, `preferred_age_bands` (JSON, A5), `onboarded_at` (NULL = chưa làm quen, P1.02) |
 | Từ vựng | `topics`, `units`, `words` | `words.owner_id` null = từ chung; `age_bands` là JSON (`["2_4","5_7"]`); `status` (`pending_review`\|`approved`\|`needs_fix`\|`hidden`) và `visibility` (`private`\|`shared`) |
 | Media | `asset_licenses`, `media_assets`, `word_media` | `word_media` gắn ảnh/âm thanh vào từ, kèm `locale`/`voice`/`speed`/`source` cho âm thanh |
 | Bài | `activities`, `activity_words`, `activity_snapshots` | `activities.games` là chuỗi mã trò (`["N1","M1","M6"]`); `snapshots.payload` là JSON cố định |

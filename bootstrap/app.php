@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use App\Http\Middleware\EnsureOnboarded;
 use App\Http\Middleware\EnsureTeacher;
 use App\Http\Middleware\HandleInertiaRequests;
 use Illuminate\Foundation\Application;
@@ -25,9 +26,10 @@ return Application::configure(basePath: dirname(__DIR__))
         // thứ bảo vệ. Miễn CSRF để máy bé gửi lại được sau khi mở trang rất lâu hoặc mất mạng giữa chừng.
         $middleware->validateCsrfTokens(except: ['play/*/attempts/*']);
 
-        // Khu vực của cô giáo: ->middleware(['auth', 'verified', 'teacher'])
+        // Khu vực của cô giáo: ->middleware(['auth', 'verified', 'teacher', 'onboarded'])
         $middleware->alias([
             'teacher' => EnsureTeacher::class,
+            'onboarded' => EnsureOnboarded::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {
