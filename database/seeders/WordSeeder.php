@@ -34,6 +34,18 @@ class WordSeeder extends Seeder
         'm' => [AgeBand::Age5To7, AgeBand::Age8To10],
     ];
 
+    /**
+     * Chủ đề của C6 chưa có từ mẫu (P1.05): để select "Chủ đề" đủ 10 lựa chọn như spec, cô thêm từ vào được ngay.
+     * Thứ tự tiếp sau 5 chủ đề có từ mẫu.
+     */
+    private const EXTRA_TOPICS = [
+        'numbers' => ['Số đếm', 'Numbers'],
+        'body' => ['Cơ thể', 'Body'],
+        'objects' => ['Đồ vật', 'Objects'],
+        'weather' => ['Thời tiết', 'Weather'],
+        'jobs' => ['Nghề nghiệp', 'Jobs'],
+    ];
+
     public function run(): void
     {
         $size = $this->ensurePlaceholderImage();
@@ -76,6 +88,10 @@ class WordSeeder extends Seeder
                         $this->attachPlaceholderImage($word, $size);
                     }
                 }
+            }
+
+            foreach (self::EXTRA_TOPICS as $slug => [$nameVi, $nameEn]) {
+                Topic::updateOrCreate(['slug' => $slug], ['name_vi' => $nameVi, 'name_en' => $nameEn, 'sort_order' => ++$order]);
             }
         });
     }

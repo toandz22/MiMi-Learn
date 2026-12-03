@@ -36,9 +36,13 @@ class WordPresenter
             'topic' => $word->topic?->name_vi,
             'age_bands' => $word->age_bands->map(fn ($band) => $band->value)->values()->all(),
             'image_url' => $image?->url(),
+            // Cỡ nhỏ cho lưới (ảnh cô tải lên có sẵn `_400`); không có thì là chính ảnh.
+            'image_thumb_url' => $image?->variantUrl(400),
             'image_width' => $image?->width,
             'image_height' => $image?->height,
             'missing_image' => $image === null,
+            // processing = ảnh đang xử lý trong queue; failed = xử lý lỗi. Chỉ chủ từ thấy (từ chung không có).
+            'image_state' => $word->owner_id !== null && $word->owner_id === $viewer->getKey() ? $word->image_state : null,
             'is_own' => $word->owner_id !== null && $word->owner_id === $viewer->getKey(),
         ];
     }
@@ -59,6 +63,24 @@ class WordPresenter
             'unit' => $word->unit instanceof Unit ? $word->unit->name : null,
             'status' => $word->status->value,
             'license' => $image === null ? null : $this->license($image->license),
+        ];
+    }
+
+    /**
+     * Dữ liệu điền sẵn vào form sửa từ (C6). Chỉ gọi cho từ của chính cô.
+     *
+     * @return array<string, mixed>
+     */
+    public function form(Word $word, User $viewer): array
+    {
+        return [
+            ...$this->card($word, $viewer),
+            'pos' => $word->pos->value,
+            'example_sentence' => $word->example_sentence ?? '',
+            'example_vi' => $word->example_vi ?? '',
+            'topic_id' => $word->topic_id !== null ? (string) $word->topic_id : '',
+            'unit_id' => $word->unit_id !== null ? (string) $word->unit_id : '',
+            'ipa_gb' => $word->ipa_gb ?? '',
         ];
     }
 

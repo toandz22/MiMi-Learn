@@ -14,6 +14,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.07](P1.07-game-shell.md) | Khung chạy trò chơi dùng chung (F3, F4 trò N1, F8), ghi attempt chấm ở máy chủ, gửi lại khi mất mạng | `feature/P1.07-game-shell` | #8 | Đã merge |
 | [P1.04](P1.04-word-bank.md) | Ngân hàng từ vựng (C1, C2): lọc, tìm, chọn nhiều từ, chi tiết, nghe giọng, nguồn hình; chọn từ dùng lại cho P1.08 | `feature/P1.04-word-bank` | #10 | Đã merge |
 | [P1.02](P1.02-landing-onboarding.md) | Trang giới thiệu A1 và làm quen 3 bước A5; chuyển cô chưa làm quen tới `/onboarding` | `feature/P1.02-landing-onboarding` | #11 | Đã merge |
+| [P1.05](P1.05-add-word.md) | Cô thêm/sửa từ riêng (C6), tải ảnh (cắt vuông, WebP nhiều cỡ < 200 KB, xử lý trong queue), `Sửa từ này` nhân bản từ chung | `feature/P1.05-add-word` | chưa mở | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
@@ -28,4 +29,5 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - P1.07: chưa kiểm tiếng thật/đo tải trên máy yếu và 4G thật, iPhone, Zalo (P1.17); `/play/{token}` chưa có chọn tên bé (F1) và link hết hạn (F2) nên chưa ghi attempt nếu chưa có bé trong session (P1.12); F8 chưa có sticker, `Về bản đồ`, cổng phụ huynh; N1 có tiếng buzz theo F4 nhưng `games.md` ghi "không có tiếng báo lỗi" (Toàn chốt). Cần `php artisan migrate`. Chi tiết `P1.07-game-shell.md`.
 - P1.04: chưa nghe tiếng thật trên iPhone/Safari iOS, Zalo, Android (P1.17); `Soạn bài từ các từ đã chọn` còn trỏ trang "Sắp có" (P1.08 nối D1); `Thêm từ mới`, `Nhập từ file mẫu`, `Sửa từ này` là nút tắt "Sắp có"; chưa có `Báo hình` (I4) và `Ghi âm lại` (C9); `Giọng đọc` ở C1 là giọng nghe thử chứ không lọc dữ liệu (Toàn xem). Cần `php artisan db:seed --class=WordSeeder` để có unit mẫu. Chi tiết `P1.04-word-bank.md`.
 - P1.02: cần `php artisan migrate` (2 cột mới ở `users`); `Tạo bài đầu tiên`, `Xem bé chơi thử` còn trỏ trang "Sắp có" (P1.08, P1.12); chân trang A1 là chữ giữ chỗ (H3); chưa có ảnh `og:image`; chưa thử Safari iOS/Zalo (P1.17). Chi tiết `P1.02-landing-onboarding.md`.
-- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.05 trở đi).
+- P1.05: cần `php artisan migrate`, `php artisan db:seed --class=WordSeeder` (thêm 5 chủ đề) và **chạy queue worker bằng đúng user sở hữu `storage/`** (`sudo -u www-data php artisan queue:work`; khác user thì từ báo "Xử lý ảnh lỗi"); chỉnh `upload_max_filesize`/`post_max_size` của Apache nếu muốn nhận ảnh gốc lớn; giọng ở C6 chỉ để nghe thử, chưa lưu theo từ; `Báo hình`, gửi kho chung, tìm ảnh (C7), nhập file (C8), ghi âm (C9) chưa làm. Chi tiết `P1.05-add-word.md`.
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.08 trở đi).

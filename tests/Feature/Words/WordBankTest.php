@@ -383,7 +383,7 @@ test('seeder: 100 từ mẫu hiện hết cho cô, lọc được theo unit mẫ
 
     $this->actingAs($teacher)->get('/words')->assertInertia(fn (Assert $page) => $page
         ->where('words.meta.total', 100)
-        ->has('options.topics', 5)
+        ->has('options.topics', 10)
         ->has('options.units', 5));
 
     $unit = Unit::query()->orderBy('sort_order')->firstOrFail();
