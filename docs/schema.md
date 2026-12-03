@@ -106,7 +106,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 
 13. **`words.image_rejection_reason`** (P1.14, migration `add_image_rejection_reason_to_words_table`): lý do khi admin bấm "Từ chối hình" ở màn I3; xóa khi từ được duyệt lại.
 14. **Unit mẫu trong seeder (P1.04):** `WordSeeder` tạo 5 unit chung (`curriculum` = "Mimi Learn (mẫu)", "Unit 1: Animals"…) và gán từng chủ đề vào một unit, để thử bộ lọc unit ở C1. Không có migration mới. Unit và giáo trình thật do người làm nội dung nhập (P0.07, P1.18).
-15. **Quy tắc ai thấy từ nào** nằm ở `Word::scopeVisibleTo()` và `WordPolicy` (xem `docs/screens/c-tu-vung-va-thu-vien.md`, C1). Hình chỉ hiện cho cô khi giấy phép rõ ràng (`Word::publicImage()`).
+15. **`words.image_state`** (P1.05, migration `add_image_state_to_words_table`): `processing` khi ảnh cô tải lên đang chờ xử lý trong queue, `failed` khi xử lý lỗi, `null` còn lại. Ảnh gốc chờ ở `storage/app/private/word-uploads/` (disk `local`, ngoài web) cho tới khi `ProcessWordImage` chạy xong. Từ riêng của cô có `status = approved`, `visibility = private`.
+16. **Quy tắc ai thấy từ nào** nằm ở `Word::scopeVisibleTo()` và `WordPolicy` (xem `docs/screens/c-tu-vung-va-thu-vien.md`, C1). Hình chỉ hiện cho cô khi giấy phép rõ ràng (`Word::publicImage()`).
 
 ## 5. Dữ liệu demo (seeder)
 
@@ -126,3 +127,4 @@ php artisan migrate:fresh --seed           # chạy trên MySQL của bạn
 ```
 
 `tests/Feature/Schema/` gồm: migrate:fresh --seed và rollback (`down()` của mọi migration), xóa bé xóa kết quả, không tạo được media thiếu license, attempt trỏ đúng snapshot (kể cả DB từ chối snapshot sai), snapshot bất biến, token duy nhất và tự sinh, `role` không gán hàng loạt được, danh sách cột `students`.
+

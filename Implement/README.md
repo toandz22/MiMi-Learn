@@ -13,6 +13,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.06](P1.06-speech.md) | Giọng đọc speechSynthesis: module `speech`, bộ chọn giọng, trang thử `/dev/speech` | `feature/P1.06-speech` | #7 | Đã merge |
 | [P1.07](P1.07-game-shell.md) | Khung chạy trò chơi dùng chung (F3, F4 trò N1, F8), ghi attempt chấm ở máy chủ, gửi lại khi mất mạng | `feature/P1.07-game-shell` | #8 | Đã merge |
 | [P1.04](P1.04-word-bank.md) | Ngân hàng từ vựng (C1, C2): lọc, tìm, chọn nhiều từ, chi tiết, nghe giọng, nguồn hình; chọn từ dùng lại cho P1.08 | `feature/P1.04-word-bank` | chưa mở | Chờ merge |
+| [P1.05](P1.05-add-word.md) | Cô thêm/sửa từ riêng (C6), tải ảnh (cắt vuông, WebP nhiều cỡ < 200 KB, xử lý trong queue), `Sửa từ này` nhân bản từ chung | `feature/P1.05-add-word` | chưa mở | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 

@@ -28,7 +28,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | 4 | P1.07 | Khung chạy trò chơi dùng chung | P0.02 | Đã merge |
 | 5 | P1.04 | Ngân hàng từ vựng | P0.06 (100 từ thật: xem lưu ý) | Chờ merge |
 | 6 | P1.02 | Trang giới thiệu và làm quen 3 bước | P0.02, nên sau P1.03 | Chưa làm |
-| 7 | P1.05 | Cô thêm từ thủ công và tải ảnh | P1.04 | Chưa làm |
+| 7 | P1.05 | Cô thêm từ thủ công và tải ảnh | P1.04 | Chờ merge |
 | 8 | P1.09 | Năm trò đầu | P1.07 | Chưa làm |
 | 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Chưa làm |
 | 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Chưa làm |

@@ -44,9 +44,9 @@ test('migrate:fresh --seed chạy sạch và đổ đúng dữ liệu demo', fun
     $db = DB::connection('fresh');
 
     expect($db->table('words')->count())->toBe(100)
-        ->and($db->table('topics')->count())->toBe(5)
+        ->and($db->table('topics')->count())->toBe(10)
         ->and($db->table('topics')->pluck('slug')->sort()->values()->all())
-        ->toBe(['animals', 'colors', 'family', 'food', 'school'])
+        ->toBe(['animals', 'body', 'colors', 'family', 'food', 'jobs', 'numbers', 'objects', 'school', 'weather'])
         ->and($db->table('users')->where('role', 'admin')->count())->toBe(1)
         ->and($db->table('users')->where('role', 'teacher')->count())->toBe(1)
         ->and($db->table('classrooms')->count())->toBe(1)
