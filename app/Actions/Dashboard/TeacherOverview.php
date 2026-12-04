@@ -89,7 +89,7 @@ final class TeacherOverview
     }
 
     /**
-     * Từ các bé trả lời sai nhiều nhất (trên các bài của cô).
+     * Từ các bé trả lời sai nhiều nhất (trên các bài của cô). Chỉ tính lượt ĐÃ NỘP của bé còn trong lớp (khớp với E4).
      *
      * @return list<string>
      */
@@ -99,6 +99,8 @@ final class TeacherOverview
             ->whereIn('assignment_id', Assignment::query()
                 ->whereIn('classroom_id', Classroom::query()->where('teacher_id', $teacher->getKey())->select('id'))
                 ->select('id'))
+            ->whereNotNull('finished_at')
+            ->whereHas('student', fn (Builder $q) => $q->whereNull('archived_at'))
             ->select('id');
 
         return AttemptAnswer::query()

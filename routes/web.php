@@ -6,6 +6,7 @@ use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityPreviewController;
 use App\Http\Controllers\ActivityWordController;
 use App\Http\Controllers\AssignmentController;
+use App\Http\Controllers\AssignmentResultsController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\DashboardController;
@@ -131,8 +132,10 @@ Route::middleware(['auth', 'verified', 'teacher', 'onboarded'])->group(function 
     Route::prefix('assignments/{assignment}')->whereNumber('assignment')->group(function () {
         Route::get('share', [AssignmentController::class, 'share'])->name('assignments.share');
         Route::post('revoke', [AssignmentController::class, 'revoke'])->middleware('throttle:30,1')->name('assignments.revoke');
-        // E4 (kết quả) làm ở P1.13: tạm là trang "Sắp có".
-        Route::get('results', fn () => Inertia::render('coming-soon', ['section' => 'results']))->name('assignments.results');
+        // Kết quả cho cô (P1.13): E4 cả lớp, E5 từng bé, CSV. Policy `view` ở controller.
+        Route::get('results', [AssignmentResultsController::class, 'show'])->name('assignments.results');
+        Route::get('results/export', [AssignmentResultsController::class, 'export'])->middleware('throttle:30,1')->name('assignments.results.export');
+        Route::get('results/{student}', [AssignmentResultsController::class, 'student'])->whereNumber('student')->name('assignments.results.student');
     });
 });
 

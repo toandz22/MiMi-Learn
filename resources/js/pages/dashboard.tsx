@@ -99,7 +99,7 @@ export default function Dashboard({ stats, assignments, confused_words }: Props)
                                             </td>
                                             <td className="py-3 text-right">
                                                 <Button asChild size="sm" variant="outline">
-                                                    <Link href={route('assignments.index')}>{t.assignments.viewResults}</Link>
+                                                    <Link href={route('assignments.results', row.id)}>{t.assignments.viewResults}</Link>
                                                 </Button>
                                             </td>
                                         </tr>
@@ -118,7 +118,7 @@ export default function Dashboard({ stats, assignments, confused_words }: Props)
                                             {t.assignments.columns.played}: {row.played}/{row.total}
                                         </p>
                                         <Button asChild size="sm" variant="outline">
-                                            <Link href={route('assignments.index')}>{t.assignments.viewResults}</Link>
+                                            <Link href={route('assignments.results', row.id)}>{t.assignments.viewResults}</Link>
                                         </Button>
                                     </li>
                                 ))}

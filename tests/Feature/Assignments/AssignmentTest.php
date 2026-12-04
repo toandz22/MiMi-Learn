@@ -323,12 +323,12 @@ describe('E3: danh sách bài đã giao và thu hồi', function () {
         expect($assignment->refresh()->revoked_at->equalTo($first))->toBeTrue();
     });
 
-    test('"Kết quả" (E4) tạm là trang Sắp có cho tới P1.13', function () {
+    test('"Kết quả" (E4) mở trang kết quả thật của P1.13 (không còn trang Sắp có)', function () {
         $setup = assignSetup();
         assignCreate($setup);
 
         $this->actingAs($setup['teacher'])->get('/assignments/'.Assignment::query()->firstOrFail()->getKey().'/results')
-            ->assertInertia(fn (Assert $page) => $page->component('coming-soon')->where('section', 'results'));
+            ->assertInertia(fn (Assert $page) => $page->component('assignments/results'));
     });
 
     test('nút "Giao bài mới" ở B3 và "Giao bài cho lớp" ở D7 mở E1 (không còn trang Sắp có)', function () {

@@ -94,5 +94,71 @@ export const assignments = {
         backToList: 'Về danh sách bài đã giao',
     },
 
+    // E4 kết quả cả lớp, E5 kết quả từng bé (P1.13). Nguyên văn canvas E4, E5; [Suy ra] là lời đề xuất.
+    results: {
+        pageTitle: 'Kết quả bài giao',
+        title: 'Kết quả: {title}',
+        subtitle: '{classroom} · hạn {due}',
+        subtitleNoDue: '{classroom} · không có hạn', // [Suy ra]
+        download: 'Tải kết quả',
+        remind: 'Nhắc nhóm Zalo',
+        remindDisabledNoOne: 'Mọi bé đã chơi, không cần nhắc.', // [Suy ra]
+        remindDisabledClosed: 'Link đã hết hạn hoặc đã thu hồi, cô giao lại bài để nhắc.', // [Suy ra]
+        stats: {
+            label: 'Số liệu của bài',
+            attempts: 'Lượt làm',
+            completed: 'Bé đã hoàn thành',
+            score: 'Điểm trung bình',
+            duration: 'Thời gian trung bình',
+            none: '–',
+            minutes: '{count} phút',
+            seconds: '{count} giây', // [Suy ra] dưới 1 phút
+        },
+        words: {
+            title: 'Tỷ lệ đúng theo từ',
+            hint: 'Từ màu đỏ là từ nhiều bé làm sai, cô nên ôn lại.',
+            low: 'nhiều bé làm sai', // [Suy ra] chữ cho trình đọc màn hình (không chỉ dựa vào màu đỏ)
+            empty: 'Chưa có bé nào nộp bài nên chưa có tỷ lệ đúng.', // [Suy ra]
+        },
+        table: {
+            label: 'Kết quả từng bé', // [Suy ra]
+            student: 'Bé',
+            status: 'Trạng thái',
+            score: 'Điểm',
+            duration: 'Thời gian',
+            detail: 'Chi tiết',
+            replays: '{count} lượt', // [Suy ra] bé chơi lại: hiện số lượt cạnh điểm
+            empty: 'Lớp chưa có bé nào.', // [Suy ra]
+            status_submitted: 'Đã nộp',
+            status_playing: 'Đang làm',
+            status_not_started: 'Chưa chơi',
+        },
+        reminder: {
+            title: 'Nhắc nhóm Zalo', // [Suy ra]
+            text: 'Cô sao chép tin nhắn này dán vào nhóm Zalo. Tin chỉ nhắc các bé chưa làm xong.', // [Suy ra]
+            label: 'Tin nhắc cho nhóm Zalo',
+            copy: 'Sao chép tin nhắn',
+            copied: 'Đã sao chép tin nhắn',
+            copyFailed: 'Máy chưa cho sao chép tự động. Cô bấm giữ vào tin nhắn để chép nhé.',
+        },
+        student: {
+            pageTitle: 'Kết quả của một bé', // [Suy ra]
+            title: '{name} · lượt làm {number}',
+            subtitle: '{classroom} · {activity}',
+            back: '← Về kết quả',
+            score: 'Điểm',
+            duration: 'Thời gian',
+            playedWith: 'Chơi bằng',
+            playMode: { parent_link: 'Link phụ huynh' },
+            attemptsLabel: 'Chọn lượt làm', // [Suy ra]
+            attempt: 'Lượt làm {number}',
+            answersLabel: 'Từng câu của bé', // [Suy ra]
+            chose: 'Bé chọn: {choice}',
+            correct: 'Đúng',
+            wrong: 'Sai, đáp án là {answer}',
+            note: 'Đáp án đúng chỉ hiển thị cho cô. Bé chỉ thấy kết quả sau khi nộp bài. Hệ thống chấm điểm ở máy chủ.',
+        },
+    },
+
     exit: 'Thoát',
 } as const;

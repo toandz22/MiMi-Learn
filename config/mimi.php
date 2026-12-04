@@ -26,4 +26,15 @@ return [
         'default_days' => 7,
         'miss_limit' => (int) env('MIMI_PLAY_MISS_LIMIT', 20),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Kết quả cho cô (P1.13)
+    |--------------------------------------------------------------------------
+    | `low_word_percent`: từ có tỷ lệ đúng DƯỚI mức này (%) tô đỏ ở E4 ("nhiều bé làm sai, cô nên ôn lại").
+    | [Suy ra] canvas chỉ tô fish 52% và để rabbit 68% màu hồng; 60 nằm giữa hai số đó.
+    */
+    'results' => [
+        'low_word_percent' => (int) env('MIMI_RESULTS_LOW_WORD_PERCENT', 60),
+    ],
 ];
