@@ -1,6 +1,6 @@
 # Implement: nhật ký công việc đã làm
 
-Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.12 đã merge).
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.13 chờ merge).
 
 | Mã việc | Nội dung | Nhánh | PR | Trạng thái |
 |---|---|---|---|---|
@@ -20,6 +20,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.10](P1.10-visual-styles.md) | Hai visual style (Mimi, Rừng xanh) bằng bộ token + cảnh nền SVG; chip "Phong cách" ở F3, F3b bé chọn style, nhớ theo tên bé; D6 xem màn chơi mẫu | `feature/P1.10-visual-styles` | #15 | Đã merge |
 | [P1.11](P1.11-assignments.md) | Giao bài và link lớp: E1 giao bài (lớp, hạn, giọng, tùy chọn), E2 link + tin nhắn Zalo + bé đã chơi, E3 danh sách (tab, thu hồi); token 48 ký tự, hết hạn cuối ngày, thu hồi, giới hạn tốc độ và chống dò token, mọi lỗi token cùng một trang F2, thẻ Open Graph | `feature/P1.11-assignments` | #16 | Đã merge |
 | [P1.12](P1.12-parent-and-kid-play.md) | Phụ huynh và bé chơi: F1 chọn tên con (danh sách lấy riêng, không trong HTML), F2 đủ (Mimi ngủ), F3 `Đổi tên bé`, F8 sticker + thẻ "Dành cho bố mẹ", F9 cổng phụ huynh (phép cộng ngẫu nhiên) và kết quả theo khóa lượt chơi, `/demo` màn chơi mẫu công khai | `feature/P1.12-parent-and-kid-play` | #17 | Đã merge |
+| [P1.13](P1.13-teacher-results.md) | Kết quả cho cô: E4 (thẻ số, tỷ lệ đúng theo từ, bảng bé), E5 (từng câu, chọn lượt), `Tải kết quả` CSV, `Nhắc nhóm Zalo`, chống trùng lượt; nối B1 | `feature/P1.13-teacher-results` | — | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
@@ -28,7 +29,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - `npm run dev` đang chạy từ trước báo 500 với trang `/design-system`; bản build chạy bình thường. Cần khởi động lại `npm run dev`.
 - `npm audit` báo 25 lỗ hổng từ lockfile của starter kit; chưa sửa, để PR riêng.
 - Màn cài đặt (settings/*), confirm-password của starter kit còn tiếng Anh (màn H); khung thanh bên của chúng đã tiếng Việt từ P1.03. Đăng nhập, đăng ký, quên/đặt lại mật khẩu, xác nhận email đã làm ở P1.01.
-- P1.03: `Xem kết quả` còn trỏ trang "Sắp có" (E4, P1.13); `Giao bài mới` (E1) và tab "Link của lớp" đã nối ở P1.11; "Hạn mức tháng này" giữ chỗ (P3). Cần Toàn xem các chỗ `[Suy ra]` trong `P1.03-classrooms.md` (nhất là nút Sửa lớp, Xóa lớp).
+- P1.03: `Xem kết quả` đã nối E4 ở P1.13; `Giao bài mới` (E1) và tab "Link của lớp" đã nối ở P1.11; "Hạn mức tháng này" giữ chỗ (P3). Cần Toàn xem các chỗ `[Suy ra]` trong `P1.03-classrooms.md` (nhất là nút Sửa lớp, Xóa lớp).
 - P1.14: chưa có nút Tạo giọng đọc ở I3 (chờ nhà cung cấp TTS, P2.04); admin chỉ quản lý từ chung; chưa so giao diện với canvas I1–I3; sau khi lấy code về cần `composer install` và `php artisan migrate`. Chi tiết `P1.14-admin-filament.md`.
 - P1.06: chưa thử tiếng thật trên iPhone/Safari iOS, trình duyệt Zalo, Android (P1.17); cần nối bộ chọn giọng vào D6/E1/H1 ở các mã sau; thêm mức "Vừa" vào enum `SpeechRate`. Chi tiết `P1.06-speech.md`.
 - P1.07: chưa kiểm tiếng thật/đo tải trên máy yếu và 4G thật, iPhone, Zalo (P1.17); `/play/{token}` chưa có chọn tên bé (F1) và link hết hạn (F2) nên chưa ghi attempt nếu chưa có bé trong session (P1.12); F8 chưa có sticker, `Về bản đồ`, cổng phụ huynh; N1 có tiếng buzz theo F4 nhưng `games.md` ghi "không có tiếng báo lỗi" (Toàn chốt). Cần `php artisan migrate`. Chi tiết `P1.07-game-shell.md`.
@@ -40,4 +41,5 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - P1.10: Playwright chưa chạy (Toàn tự thử theo mục "Toàn cần tự kiểm" trong `P1.10-visual-styles.md`); đã chụp ảnh 390px/1440px (`docs/screenshots/p1-10-*`), chưa so từng điểm ảnh; Mimi giữ bo 28–32px của canvas F4 thay vì `12px` của bảng K (Toàn xác nhận); chưa thử máy yếu/Zalo (P1.17); K2–K8 ở P2.09; cờ chọn style ở lần giao (E1) đã làm ở P1.11. Không cần migration mới.
 - P1.11: Playwright chưa chạy (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.11-assignments.md`); cần `php artisan migrate` (cột `assignments.kid_can_pick_style`); đã chụp ảnh 390px/1440px (`docs/screenshots/p1-11-*`), chưa so từng điểm ảnh; 7 chỗ lệch canvas chờ Toàn đồng ý (bảng "Đối chiếu canvas" trong nhật ký, nhất là khối Giọng đọc ở E1 và ô ngày thật); chưa thử dán vào Zalo thật và xem trước link (cần HTTPS công khai, P1.16/P1.17); `Kết quả` (E4) là trang "Sắp có" tới P1.13; F2 mới là bản chữ tối thiểu (P1.12 làm đủ); hạn mức link đang mở = 10 là hằng số tạm (H2 chưa có); `og/play.png` do mình vẽ, chờ ảnh thật.
 - P1.12: Playwright chưa chạy, chưa viết (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.12-parent-and-kid-play.md`); **`e2e/play-games.spec.ts` sẽ gãy** vì `/dev/play` giờ vào F1 (hộp quyền riêng tư, chọn bé) trước F3, cách sửa nằm trong nhật ký; không cần migration mới; đã chụp ảnh 390px/1440px (`docs/screenshots/p1-12-*`), chưa so từng điểm ảnh; 6 chỗ lệch canvas chờ Toàn đồng ý (nhất là hộp quyền riêng tư, lời chờ pháp lý P0.05); chưa thử máy thật, Zalo, Safari iOS (P1.17); sticker chỉ có một cái cố định, F10 ở P2.08; `FiveGamesTest` có lúc fail ngẫu nhiên (không do P1.12).
-- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.13 trở đi).
+- P1.13: Playwright chưa chạy (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.13-teacher-results.md`); không cần migration mới; đã chụp ảnh 390px/1440px (`docs/screenshots/p1-13-*`), chưa so từng điểm ảnh; 5 chỗ lệch canvas chờ Toàn đồng ý (nhất là nhãn "Đúng" hồng theo canvas nhưng thương hiệu ghi xanh ngọc); tin nhắc Zalo có tên các bé chưa làm (Toàn quyết có giữ không); chưa thử dán Zalo thật, Excel, Safari iOS (P1.17).
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.15 trở đi).

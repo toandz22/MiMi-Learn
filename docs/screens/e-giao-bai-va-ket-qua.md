@@ -34,6 +34,14 @@ Phase 1: E1–E5 **bản gọn** (P1.11 giao bài và link; P1.13 kết quả). 
 - **Mục đích:** xem kết quả cả lớp.
 - **Thành phần:** “Kết quả: Con vật quanh em” + “Lớp 5–7 tuổi A · hạn [ngày]”; nút `Tải kết quả`, `Nhắc nhóm Zalo`; 4 thẻ số: `Lượt làm` (31), `Bé đã hoàn thành` (13/18), `Điểm trung bình` (82%), `Thời gian trung bình` (4 phút); **“Tỷ lệ đúng theo từ”** (“Từ màu đỏ là từ nhiều bé làm sai, cô nên ôn lại.”): thanh % từng từ (cat 95%, dog 90%, apple 88%, bird 80%, rabbit 68%, fish 52%); bảng bé: `Bé`, `Trạng thái` (`Đã nộp` / `Đang làm` / `Chưa chơi`), `Điểm` (7/8), `Thời gian` (3:40), nút `Chi tiết` (→E5).
 - **Hành vi:** `Nhắc nhóm Zalo` tạo tin nhắn nhắc (sao chép) cho các bé chưa chơi `[Suy ra]`; `Tải kết quả` xuất CSV/Excel `[Suy ra]`; **chống trùng lượt chơi**.
+- **Đã làm ở P1.13 (2026-12-04)** (`AssignmentResultsController`, `BuildAssignmentResults`, `resources/js/pages/assignments/results.tsx`):
+  - Chỉ tính lượt **đã nộp** của bé **còn trong lớp**. "Lượt làm" = số lượt đã nộp; "Bé đã hoàn thành" = số bé có ≥ 1 lượt nộp / số bé còn trong lớp; "Điểm trung bình" = trung bình score/total; "Thời gian trung bình" = trung bình `duration_sec` (≥ 60 giây ghi "n phút", dưới đó ghi giây); chưa ai nộp thì hiện "–".
+  - **Chống trùng lượt:** một lượt một dòng (`idempotency_key` unique; nộp lại không đổi gì, từ P1.07). `[Suy ra]` Khi cô **không** cho chơi lại mà phụ huynh vẫn chọn lại đúng bé với khóa mới, chỉ lượt nộp **đầu tiên** của bé được tính khi tổng hợp (dữ liệu thô vẫn giữ). Cho chơi lại thì tính mọi lượt; dòng của bé là lượt **mới nhất**, có "(n lượt)".
+  - "Tỷ lệ đúng theo từ" = đúng/tổng câu của từ (mọi trò, mọi lượt), xếp cao → thấp. `[Suy ra]` Từ **dưới 60%** tô đỏ (`config/mimi.php` → `results.low_word_percent`); thanh có `role="meter"` và chữ "nhiều bé làm sai" cho trình đọc màn hình (không chỉ dựa vào màu).
+  - Bảng bé: `Đã nộp` / `Đang làm` (có lượt chưa nộp) / `Chưa chơi`. `Chi tiết` **chỉ hiện ở bé đã nộp** `[Suy ra]` (canvas hiện ở mọi dòng). Điện thoại: bảng xếp thành thẻ.
+  - `Tải kết quả`: CSV UTF-8 có BOM, mỗi bé một dòng (Bé, Trạng thái, Số lượt làm, Điểm, Tổng số câu, Tỷ lệ đúng %, Thời gian phút:giây); chỉ có tên gọi và số liệu bài, không id/token; tên bắt đầu `= + - @` được chặn công thức; tên tệp `ket-qua-bai-{id}.csv`.
+  - `Nhắc nhóm Zalo`: mở hộp có tin nhắn (tên bài, **tên gọi các bé chưa làm xong** `[Suy ra]`, hạn, link) và nút sao chép (có dự phòng như E2). Nút **khóa kèm lý do** khi mọi bé đã chơi, hoặc link đã hết hạn/thu hồi.
+  - Kết quả vẫn xem được khi link đã hết hạn hoặc thu hồi.
 - **Dữ liệu:** `attempts`, `attempt_answers`; xem `data-model.md` mục 4.
 
 ## E5. Kết quả của từng bé — `E5-KetQuaBe` · 1280×900 · Phase 1
@@ -41,6 +49,8 @@ Phase 1: E1–E5 **bản gọn** (P1.11 giao bài và link; P1.13 kết quả). 
 - **Mục đích:** xem từng câu của một bé.
 - **Thành phần:** “Bảo An · lượt làm 1” + “Lớp 5–7 tuổi A · Con vật quanh em”; `← Về kết quả`; `Điểm` 7/8, `Thời gian` 3:40, `Chơi bằng` (“Link phụ huynh”); danh sách từng từ: “Bé chọn: cat — Đúng”; sai: “Bé chọn: bird — Sai, đáp án là fish”; ghi chú: “Đáp án đúng chỉ hiển thị cho cô. Bé chỉ thấy kết quả sau khi nộp bài. Hệ thống chấm điểm ở máy chủ.”
 - **Hành vi:** chọn lượt làm khi bé chơi lại nhiều lần `[Suy ra]` (“lượt làm 1”).
+- **Đã làm ở P1.13 (2026-12-04)** (`/assignments/{id}/results/{studentId}?attempt=`, `BuildAttemptReview`): địa chỉ dùng **id bé**, không có tên. Mặc định xem lượt mới nhất (khớp dòng ở E4); bé chơi lại thì có thanh `Lượt làm 1 · 5/8`, `Lượt làm 2 · 7/8`. Mỗi câu một thẻ theo thứ tự bài: hình từ, từ, "Nghe và chạm · Bé chọn: bird", nhãn `Đúng` hoặc `Sai, đáp án là fish`. "Bé chọn" là ô chạm **đầu tiên**; N1 và M1 hiện từ tiếng Anh, L1 hiện nghĩa tiếng Việt, M6 hiện `Đúng`/`Sai`. Từ chưa có hình hiện ô chữ cái đầu. 404 khi bé chưa nộp lượt nào, bé lớp khác, bé đã lưu trữ, hoặc `attempt` không phải của bé.
+- **Quyền:** `Gate::authorize('view')` (AssignmentPolicy): cô khác nhận 404 ở E4, E5 và CSV. Đáp án đúng chỉ đi tới các trang này của cô, không bao giờ tới `/play/...`.
 - **Dữ liệu:** `attempts`, `attempt_answers`.
 
 ## Cải tiến tùy chọn
