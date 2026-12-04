@@ -1,6 +1,6 @@
 # Implement: nhật ký công việc đã làm
 
-Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.12 chờ merge).
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.12 đã merge).
 
 | Mã việc | Nội dung | Nhánh | PR | Trạng thái |
 |---|---|---|---|---|
@@ -19,7 +19,7 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.08](P1.08-activity-builder.md) | Trình tạo bài không AI: Bài của tôi, D1, chọn từ, D6 (trò, style, cài đặt, giọng, tự lưu), D7 (xem thử bằng khung chạy của bé, xuất bản tạo bản chụp) | `feature/P1.08-activity-builder` | #14 | Đã merge |
 | [P1.10](P1.10-visual-styles.md) | Hai visual style (Mimi, Rừng xanh) bằng bộ token + cảnh nền SVG; chip "Phong cách" ở F3, F3b bé chọn style, nhớ theo tên bé; D6 xem màn chơi mẫu | `feature/P1.10-visual-styles` | #15 | Đã merge |
 | [P1.11](P1.11-assignments.md) | Giao bài và link lớp: E1 giao bài (lớp, hạn, giọng, tùy chọn), E2 link + tin nhắn Zalo + bé đã chơi, E3 danh sách (tab, thu hồi); token 48 ký tự, hết hạn cuối ngày, thu hồi, giới hạn tốc độ và chống dò token, mọi lỗi token cùng một trang F2, thẻ Open Graph | `feature/P1.11-assignments` | #16 | Đã merge |
-| [P1.12](P1.12-parent-and-kid-play.md) | Phụ huynh và bé chơi: F1 chọn tên con (danh sách lấy riêng, không trong HTML), F2 đủ (Mimi ngủ), F3 `Đổi tên bé`, F8 sticker + thẻ "Dành cho bố mẹ", F9 cổng phụ huynh (phép cộng ngẫu nhiên) và kết quả theo khóa lượt chơi, `/demo` màn chơi mẫu công khai | `feature/P1.12-parent-and-kid-play` | — | Chờ merge |
+| [P1.12](P1.12-parent-and-kid-play.md) | Phụ huynh và bé chơi: F1 chọn tên con (danh sách lấy riêng, không trong HTML), F2 đủ (Mimi ngủ), F3 `Đổi tên bé`, F8 sticker + thẻ "Dành cho bố mẹ", F9 cổng phụ huynh (phép cộng ngẫu nhiên) và kết quả theo khóa lượt chơi, `/demo` màn chơi mẫu công khai | `feature/P1.12-parent-and-kid-play` | #17 | Đã merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
