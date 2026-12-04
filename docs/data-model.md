@@ -72,4 +72,4 @@ Xem bảng “Dữ liệu cần” trong từng file `screens/*.md`. Các tổng
 
 ## 5. Sự kiện đo lường (P0.08)
 
-Danh sách cần chốt ở P0.08: mở link, chọn bé, bắt đầu, hoàn thành, lỗi âm thanh. Dùng id nội bộ, **không đưa tên bé vào URL, log, Sentry, sự kiện**.
+Danh sách đã chốt ở `docs/events.md` (P0.08, làm ở P1.15): mở link, chọn bé, bắt đầu, hoàn thành, lỗi âm thanh. Dùng id nội bộ, **không đưa tên bé vào URL, log, Sentry, sự kiện**.
