@@ -23,7 +23,7 @@ class SaveStudentStyle
             ->first();
         abort_if($student === null, 422, 'Bé không thuộc lớp này.');
 
-        $choice = StyleChoice::forPayload($assignment->snapshot->payload);
+        $choice = StyleChoice::forPayload($assignment->playPayload());
         abort_unless($choice['canChoose'] && in_array($style, $choice['allowed'], true), 422, 'Style này chưa được bật cho bài.');
 
         $student->update(['preferred_style' => $style]);

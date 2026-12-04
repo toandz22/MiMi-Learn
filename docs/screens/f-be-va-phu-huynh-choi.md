@@ -47,6 +47,7 @@ Route: `/play/{token}` (token trong link lớp). Đây là **bundle React riêng
 
 - **Thành phần:** Mimi ngủ; “Link này đã hết hạn”; “Cô giáo cần gửi lại link mới vào nhóm Zalo. Bố mẹ nhắn cô giúp con nhé.”; nút `Thử mở lại`; chú thích “Thông báo này cũng hiện khi cô giáo đã thu hồi link hoặc link bị nhập sai.”
 - **Hành vi:** **một thông báo chung cho mọi lỗi token** (không tiết lộ nguyên nhân); giới hạn tốc độ.
+- **Đã làm ở P1.11:** bản chữ tối thiểu (`resources/views/play-unavailable.blade.php`: tiêu đề, câu hướng dẫn, `Thử mở lại`, chú thích; chưa có Mimi ngủ, chưa có bản laptop F2L; làm đủ ở P1.12). Status 404, CÙNG nội dung cho token sai khuôn dạng, không tồn tại, hết hạn, thu hồi. Chống dò token: mỗi lần mở link sai tính một lượt "trượt" theo IP, quá 20 lượt/phút thì 429 (`mimi.assignments.miss_limit`); ngoài ra `throttle:play` 120 lần/phút theo (IP, token).
 
 ## F3. Sẵn sàng chơi (bật tiếng) — `F3-BatDau` / `F3L` · Phase 1
 

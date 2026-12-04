@@ -36,6 +36,7 @@ class Assignment extends Model
         'speech_rate',
         'allow_replay',
         'show_results_to_parent',
+        'kid_can_pick_style',
         'zalo_message',
     ];
 
@@ -50,6 +51,7 @@ class Assignment extends Model
             'speech_rate' => SpeechRate::class,
             'allow_replay' => 'boolean',
             'show_results_to_parent' => 'boolean',
+            'kid_can_pick_style' => 'boolean',
         ];
     }
 
@@ -67,6 +69,47 @@ class Assignment extends Model
     {
         $query->whereNull('revoked_at')
             ->where(fn (Builder $q) => $q->whereNull('expires_at')->orWhere('expires_at', '>', now()));
+    }
+
+    /** Link đã hết hạn (chưa thu hồi). */
+    public function scopeExpired(Builder $query): void
+    {
+        $query->whereNull('revoked_at')->whereNotNull('expires_at')->where('expires_at', '<=', now());
+    }
+
+    public function scopeRevoked(Builder $query): void
+    {
+        $query->whereNotNull('revoked_at');
+    }
+
+    /** Trạng thái link cho E3: thu hồi thắng hết hạn (cô đã chủ động thu hồi). */
+    public function linkStatus(): string
+    {
+        return match (true) {
+            $this->revoked_at !== null => 'revoked',
+            $this->expires_at !== null && ! $this->expires_at->isFuture() => 'expired',
+            default => 'open',
+        };
+    }
+
+    /**
+     * Payload của bản chụp kèm cờ "Cho bé chọn phong cách" của LẦN GIAO: cô tắt ở E1 thì bé không chọn được dù bài cho phép.
+     * Mọi nơi đọc style của bé (dựng màn chơi, lưu lựa chọn) dùng hàm này để không lệch nhau.
+     *
+     * @return array<string, mixed>
+     */
+    public function playPayload(): array
+    {
+        $payload = $this->snapshot->payload;
+        $payload['kid_can_pick_style'] = $this->kid_can_pick_style && (bool) ($payload['kid_can_pick_style'] ?? false);
+
+        return $payload;
+    }
+
+    /** Link tuyệt đối cho phụ huynh. Token chỉ nằm ở đây và trong DB, không đi vào log. */
+    public function playUrl(): string
+    {
+        return route('play.show', ['token' => $this->token]);
     }
 
     public function isActive(): bool

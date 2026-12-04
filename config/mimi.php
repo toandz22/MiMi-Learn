@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+return [
+    /*
+    |--------------------------------------------------------------------------
+    | Hạn mức giai đoạn đầu (P1.11)
+    |--------------------------------------------------------------------------
+    | Màn H2 (Hạn mức) chưa có, nên hạn mức "link đang mở" của mỗi cô lấy từ đây.
+    | Số 10 theo số minh họa trên canvas H2; Toàn chốt số thật ở P3.
+    */
+    'limits' => [
+        'open_links' => (int) env('MIMI_LIMIT_OPEN_LINKS', 10),
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Link giao bài
+    |--------------------------------------------------------------------------
+    | `timezone`: "Hạn làm bài" là một NGÀY; link hết hiệu lực cuối ngày đó theo giờ Việt Nam.
+    | `miss_limit`: số lần mở link sai/hết hạn/thu hồi tối đa mỗi phút từ một địa chỉ IP (chống dò token).
+    */
+    'assignments' => [
+        'timezone' => env('MIMI_ASSIGNMENT_TIMEZONE', 'Asia/Ho_Chi_Minh'),
+        'default_days' => 7,
+        'miss_limit' => (int) env('MIMI_PLAY_MISS_LIMIT', 20),
+    ],
+];

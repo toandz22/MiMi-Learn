@@ -5,9 +5,9 @@ declare(strict_types=1);
 use App\Http\Controllers\ActivityController;
 use App\Http\Controllers\ActivityPreviewController;
 use App\Http\Controllers\ActivityWordController;
+use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomStudentController;
-use App\Http\Controllers\ComingSoonController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Dev\DevPlayController;
 use App\Http\Controllers\OnboardingController;
@@ -114,8 +114,16 @@ Route::middleware(['auth', 'verified', 'teacher', 'onboarded'])->group(function 
         Route::post('publish', [ActivityPreviewController::class, 'publish'])->middleware('throttle:30,1')->name('activities.publish');
     });
 
-    // Mục thanh bên chưa có: trang "Sắp có" (P1.11 làm trang giao bài).
-    Route::get('assignments', ComingSoonController::class)->defaults('section', 'assignments')->name('assignments.index');
+    // Giao bài (P1.11): E1 tạo, E2 gửi link, E3 danh sách. Policy ở controller: cô chỉ thấy bài giao cho lớp của mình.
+    Route::get('assignments', [AssignmentController::class, 'index'])->name('assignments.index');
+    Route::get('assignments/create', [AssignmentController::class, 'create'])->name('assignments.create');
+    Route::post('assignments', [AssignmentController::class, 'store'])->middleware('throttle:30,1')->name('assignments.store');
+    Route::prefix('assignments/{assignment}')->whereNumber('assignment')->group(function () {
+        Route::get('share', [AssignmentController::class, 'share'])->name('assignments.share');
+        Route::post('revoke', [AssignmentController::class, 'revoke'])->middleware('throttle:30,1')->name('assignments.revoke');
+        // E4 (kết quả) làm ở P1.13: tạm là trang "Sắp có".
+        Route::get('results', fn () => Inertia::render('coming-soon', ['section' => 'results']))->name('assignments.results');
+    });
 });
 
 require __DIR__.'/settings.php';

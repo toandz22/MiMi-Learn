@@ -27,6 +27,7 @@ export const teacher = {
             activities: 'Bài của tôi',
             words: 'Ngân hàng từ vựng',
             assignments: 'Giao bài và kết quả',
+            results: 'Kết quả của bài', // [Suy ra] E4 làm ở P1.13
         },
     },
 
@@ -124,7 +125,8 @@ export const teacher = {
         assignmentActive: 'Đang mở', // [Suy ra]
         assignmentClosed: 'Đã đóng', // [Suy ra]
         linkTitle: 'Link của lớp', // [Suy ra]
-        linkText: 'Link gửi vào nhóm Zalo được tạo khi cô giao bài cho lớp. Phần này sẽ có khi cô giao được bài.', // [Suy ra]
+        linkText: 'Link gửi vào nhóm Zalo được tạo khi cô giao bài cho lớp. Các link đang mở của lớp hiện ở đây.', // [Suy ra]
+        linkSend: 'Gửi link',
         editStudent: 'Sửa tên bé {name}', // [Suy ra]
         deleteStudent: 'Xóa bé {name}', // [Suy ra]
 

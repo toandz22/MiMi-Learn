@@ -101,7 +101,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 7. **`students` không bắt `display_name` unique trong lớp** (hai bé cùng biệt danh vẫn có thể có). Chỉ `code` unique trong lớp.
 8. **`age_bands` của từ là cột JSON** (một từ hợp nhiều nhóm tuổi). Nếu P1.04 lọc theo tuổi chậm thì đổi sang bảng nối bằng migration mới.
 9. **`play_mode` chỉ có `parent_link`.** Chế độ TV và phòng realtime đã hoãn: không có giá trị, bảng hay route cho chúng.
-10. **`role` không nằm trong `$fillable` của `User`** nên form đăng ký không thể tự nâng quyền admin. Admin tạo bằng seeder/lệnh artisan (P1.01), gán tường minh.
+10. **`assignments.kid_can_pick_style`** (P1.11, migration `2026_12_04_100000`): cờ "Cho bé chọn phong cách" của LẦN GIAO ở E1 (mặc định bật). Bản chụp không sửa được nên cờ của lần giao đè lên `kid_can_pick_style` trong payload: bé chỉ chọn được style khi **cả hai** đều bật (`Assignment::playPayload()`). `require_pick_name` của `data-model.md` KHÔNG có cột: "Bé chọn tên trong danh sách lớp" luôn bật, không tắt được.
+11. **`role` không nằm trong `$fillable` của `User`** nên form đăng ký không thể tự nâng quyền admin. Admin tạo bằng seeder/lệnh artisan (P1.01), gán tường minh.
 11. **Ảnh seed là một hình SVG giả dùng chung** (`storage/app/public/placeholders/word.svg`, do `WordSeeder` tự tạo), mỗi từ vẫn có dòng `media_assets` + `asset_licenses` riêng (`self_made`, tác giả "Mimi Learn (dữ liệu mẫu)"). 100 từ thật có ảnh thật và giấy phép thật là việc P0.07. Ảnh thật vào kho phải là WebP, dưới 200 KB (quy ước dự án).
 12. **Test dùng SQLite trong bộ nhớ** (đã chốt ở P0.01). Các điểm khác MySQL đã kiểm tay trên MySQL 8 (xem mục 6): JSON, khóa ngoại kép, `RESTRICT`, collation `utf8mb4`. Hiện **chưa có** tính năng nào chỉ chạy ở MySQL, nên giữ SQLite; xem lại khi dùng fulltext hoặc truy vấn JSON phức tạp.
 

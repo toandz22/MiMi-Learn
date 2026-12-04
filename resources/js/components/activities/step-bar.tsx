@@ -24,13 +24,15 @@ type Props = {
     saveStatus?: SaveStatus;
     /** Gửi nốt phần đang chờ lưu trước khi chuyển bước (D6). */
     beforeLeave?: () => Promise<unknown>;
+    /** Đích của `← Thoát`. Mặc định Bài của tôi; E1 về D7, E2 về E1 (canvas). */
+    exitHref?: string;
 };
 
 /**
  * Thanh bước của D1–D8, vẽ theo canvas: `← Thoát` + tên bài | `1. Nội dung` `2. Chỉnh sửa` `3. Đầu ra` `4. Xem thử và giao` | `Đã lưu nháp`.
  * Viên bước: đang ở = hồng đặc, đã qua = hồng nhạt, chưa tới = xám nhạt.
  */
-export function ActivityStepBar({ step, activityId, title, onTitleChange, saveStatus = 'idle', beforeLeave }: Props) {
+export function ActivityStepBar({ step, activityId, title, onTitleChange, saveStatus = 'idle', beforeLeave, exitHref }: Props) {
     const items: { key: (typeof ORDER)[number]; label: string; href: string | null }[] = [
         {
             key: 'content',
@@ -52,7 +54,7 @@ export function ActivityStepBar({ step, activityId, title, onTitleChange, saveSt
         <header className="border-mimi-pink-border flex flex-wrap items-center justify-between gap-4 border-b-2 bg-white px-4 py-4 sm:px-10">
             <div className="flex min-w-0 items-center gap-3.5">
                 <Link
-                    href={route('activities.index')}
+                    href={exitHref ?? route('activities.index')}
                     className="text-mimi-link hover:text-mimi-link-hover mimi-focus inline-flex min-h-11 items-center gap-1.5 text-base font-extrabold"
                 >
                     <ArrowLeftIcon size={18} />

@@ -147,10 +147,10 @@ export default function ActivityPreview({ activity, checklist, frameUrl, errors 
                                     {publishing ? t.publishing : published ? t.publishAgain : t.publish}
                                 </Button>
                             )}
-                            {/* E1 (giao bài) làm ở P1.11: tạm trỏ tới trang "Sắp có"; chưa xuất bản thì khóa. */}
+                            {/* E1 (giao bài, P1.11): chưa xuất bản thì khóa. */}
                             {published ? (
                                 <Button asChild fullWidth size={upToDate ? 'lg' : 'md'} variant={upToDate ? 'primary' : 'outline'}>
-                                    <Link href={route('assignments.index')}>
+                                    <Link href={route('assignments.create', { activity: activity.id })}>
                                         {t.assign}
                                         <ArrowRightIcon size={20} />
                                     </Link>

@@ -74,7 +74,7 @@ export default function ClassesShow({ classroom, ageBands, students, assigned_co
                             </Button>
                             <Button asChild size="md" variant="secondary">
                                 {/* E1 chưa làm (P1.11): tạm tới trang "Sắp có". */}
-                                <Link href={route('assignments.index')}>{t.assignNew}</Link>
+                                <Link href={route('assignments.create', { classroom: classroom.id })}>{t.assignNew}</Link>
                             </Button>
                         </>
                     }
@@ -208,6 +208,32 @@ export default function ClassesShow({ classroom, ageBands, students, assigned_co
                         <Card>
                             <p className="text-mimi-text font-extrabold">{t.linkTitle}</p>
                             <p className="text-mimi-text-muted mt-1 text-base">{t.linkText}</p>
+                            {openAssignments === 0 ? (
+                                <Button asChild size="md" className="mt-4">
+                                    <Link href={route('assignments.create', { classroom: classroom.id })}>{t.assignNew}</Link>
+                                </Button>
+                            ) : (
+                                <ul className="mt-4 flex flex-col gap-3">
+                                    {assignments
+                                        .filter((a) => a.is_active)
+                                        .map((a) => (
+                                            <li
+                                                key={a.id}
+                                                className="rounded-mimi-field border-mimi-pink-border flex flex-wrap items-center justify-between gap-2 border-2 p-4"
+                                            >
+                                                <div>
+                                                    <p className="text-mimi-text font-extrabold">{a.title}</p>
+                                                    <p className="text-mimi-text-muted text-sm">
+                                                        {a.due_at ? formatDate(a.due_at) : lang.teacher.dashboard.assignments.noDue}
+                                                    </p>
+                                                </div>
+                                                <Button asChild size="sm" variant="outline">
+                                                    <Link href={route('assignments.share', a.id)}>{t.linkSend}</Link>
+                                                </Button>
+                                            </li>
+                                        ))}
+                                </ul>
+                            )}
                         </Card>
                     </TabsContent>
                 </Tabs>

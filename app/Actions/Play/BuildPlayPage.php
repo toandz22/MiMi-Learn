@@ -22,7 +22,8 @@ class BuildPlayPage
      */
     public function forAssignment(Assignment $assignment, ?Student $student): array
     {
-        $payload = $assignment->snapshot->payload;
+        // Style: tập cô bật ở D6 nhưng cờ "Cho bé chọn phong cách" của lần giao (E1) đè lên cờ của bài.
+        $payload = $assignment->playPayload();
         $session = $this->sessions->handle($payload, $assignment->token);
 
         return [
