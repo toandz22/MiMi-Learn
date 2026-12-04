@@ -27,7 +27,6 @@ export const teacher = {
             activities: 'Bài của tôi',
             words: 'Ngân hàng từ vựng',
             assignments: 'Giao bài và kết quả',
-            results: 'Kết quả của bài', // [Suy ra] E4 làm ở P1.13
         },
     },
 
