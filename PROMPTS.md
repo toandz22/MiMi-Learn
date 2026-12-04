@@ -31,7 +31,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | 7 | P1.05 | Cô thêm từ thủ công và tải ảnh | P1.04 | Đã merge |
 | 8 | P1.09 | Năm trò đầu | P1.07 | Đã merge |
 | 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Đã merge (#14) |
-| 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Chờ merge (#15) |
+| 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Đã merge (#15) |
 | 11 | P1.11 | Giao bài và link lớp | P1.03, P1.08 | Chưa làm |
 | 12 | P1.12 | Phụ huynh và bé chơi (responsive) | P1.07, P1.09, P1.11 | Chưa làm |
 | 13 | P1.13 | Kết quả cho cô | P1.12 | Chưa làm |
