@@ -7,7 +7,19 @@
         <meta name="robots" content="noindex, nofollow">
         <meta name="referrer" content="no-referrer">
         <meta name="theme-color" content="#dc71a5">
-        <title>{{ config('app.name', 'Mimi Learn') }}</title>
+        <title>{{ $og['title'] ?? config('app.name', 'Mimi Learn') }}</title>
+        @isset($og)
+            {{-- Thẻ xem trước link trong Zalo/Messenger (Open Graph). Chỉ chữ chung: tên bài, không tên bé/lớp/cô. --}}
+            <meta property="og:type" content="website">
+            <meta property="og:site_name" content="{{ config('app.name', 'Mimi Learn') }}">
+            <meta property="og:title" content="{{ $og['title'] }}">
+            <meta property="og:description" content="{{ $og['description'] }}">
+            <meta property="og:image" content="{{ $og['image'] }}">
+            <meta property="og:image:width" content="1200">
+            <meta property="og:image:height" content="630">
+            <meta property="og:locale" content="vi_VN">
+            <meta name="description" content="{{ $og['description'] }}">
+        @endisset
 
         {{-- Bundle riêng của màn chơi: không Inertia, không script bên thứ ba. --}}
         @viteReactRefresh

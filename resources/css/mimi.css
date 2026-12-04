@@ -27,6 +27,7 @@
     /* Nền và viền */
     --color-mimi-page: #fff6fa; /* nền trang */
     --color-mimi-play-bg: #e6f6f5; /* nền màn chơi của bé (F3, F4, F8) theo canvas */
+    --color-mimi-zalo-bg: #e6f1fb; /* bong bóng "Tin nhắn mẫu cho nhóm Zalo" (canvas E2) */
     --color-mimi-field-border: #d8b4c9; /* viền ô nhập */
     --color-mimi-card-shadow: #dcc3d0; /* bóng 3D dưới thẻ trắng */
 
@@ -78,6 +79,8 @@
     --shadow-mimi-pill-chip: 0 3px 0 #b6abb1, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
     --shadow-mimi-pill-dark: 0 3px 0 #131a23, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
     --shadow-mimi-pill-teal: 0 3px 0 #a5b3b3, 0 9px 15px -4px rgba(143, 45, 95, 0.18);
+    --shadow-mimi-linkbox: 0 4px 0 #c6a5b8, 0 10px 16px -4px rgba(143, 45, 95, 0.18); /* hộp link (canvas E2) */
+    --shadow-mimi-zalo: 0 4px 0 #aab2b9, 0 10px 16px -4px rgba(143, 45, 95, 0.18);
     --shadow-mimi-tile: 0 5px 0 #dcc3d0;
     --shadow-mimi-tile-selected: 0 5px 0 #a2537a;
     --shadow-mimi-tile-correct: 0 5px 0 #4a8a88;

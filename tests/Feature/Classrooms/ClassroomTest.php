@@ -387,11 +387,3 @@ test('B1 đếm thật từ DB và chỉ tính dữ liệu của cô', function 
         ->where('assignments.0.total', 3)
         ->where('confused_words', [$words[0]->headword, $words[1]->headword]));
 });
-
-test('các mục thanh bên chưa làm trỏ tới trang Sắp có', function (string $path, string $section) {
-    $this->actingAs(teacher())->get($path)->assertInertia(fn ($page) => $page
-        ->component('coming-soon')->where('section', $section));
-})->with([
-    // `/activities` (Bài của tôi) đã làm ở P1.08, xem tests/Feature/Activities.
-    ['/assignments', 'assignments'],
-]);
