@@ -21,7 +21,7 @@ export function StarIcon({ size, className }: { size: number; className?: string
 }
 
 /** Vòng tròn trôi và sao lấp lánh ở nền (theo canvas). Chỉ trang trí; công tắc Hiệu ứng tắt thì CSS dừng chuyển động. */
-function Backdrop() {
+export function Backdrop() {
     return (
         <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden" data-testid="play-backdrop">
             <div className="animate-mimi-float absolute top-[14%] -left-8 size-[110px] rounded-full bg-white opacity-55 lg:top-[19%] lg:-left-14 lg:size-[200px]" />

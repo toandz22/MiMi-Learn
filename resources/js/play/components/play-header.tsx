@@ -7,11 +7,11 @@ import { type PlaySettings } from '../lib/settings';
 import { StarIcon } from './play-frame';
 import { SegmentedProgress } from './segmented-progress';
 
-const CHIP = 'shadow-[0_3px_0_var(--color-mimi-card-shadow)]';
-const WHITE_BUTTON = 'bg-white shadow-[0_4px_0_var(--color-mimi-card-shadow),0_10px_16px_-6px_rgb(143_45_95/0.2)]';
+export const CHIP = 'shadow-[0_3px_0_var(--color-mimi-card-shadow)]';
+export const WHITE_BUTTON = 'bg-white shadow-[0_4px_0_var(--color-mimi-card-shadow),0_10px_16px_-6px_rgb(143_45_95/0.2)]';
 
 /** Nút tròn bật/tắt theo canvas: bật nền xanh ngọc nhạt, tắt trắng và mờ. Đích chạm ≥ 44px (laptop 46px). */
-function Toggle({
+export function Toggle({
     on,
     onLabel,
     offLabel,

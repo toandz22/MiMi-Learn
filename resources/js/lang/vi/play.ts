@@ -32,6 +32,7 @@ export const play = {
         speakHello: 'Hello',
         speakMimi: 'Hello! I am Mimi',
         empty: 'Bài này chưa có trò nào chơi được. Bố mẹ nhắn cô giáo giúp con nhé.', // [Suy ra]
+        changeStudent: 'Đổi tên bé',
     },
 
     // F3 (chip) và F3b. Bé chọn phong cách (P1.10). Chữ nguyên văn canvas F3, F3S, F3SL.
@@ -144,6 +145,69 @@ export const play = {
         mimiTap: 'Hooray!',
         saving: 'Đang lưu kết quả…', // [Suy ra]
         saved: 'Đã lưu kết quả.', // [Suy ra]
+        // Sticker (canvas F8): mỗi bài một sticker; Phase 1 chỉ có một sticker cố định, chưa có bộ sưu tập (F10, P2.08) [Suy ra]
+        stickerNew: 'STICKER MỚI',
+        stickerName: 'Chú mèo vàng',
+        parentTitle: 'Dành cho bố mẹ',
+        parentOpen: 'Xem kết quả của con',
+    },
+
+    // F1. Phụ huynh mở link từ Zalo (canvas Parent, F1L). Chữ nguyên văn canvas; [Suy ra] ghi riêng.
+    pick: {
+        label: 'Bài tập từ cô giáo · {classroom}', // {classroom} = "Lớp <tên lớp>" (không lặp chữ Lớp nếu tên đã có)
+        labelNoClassroom: 'Bài tập từ cô giáo', // [Suy ra] khi chưa tải được tên lớp
+        words: '{count} từ mới',
+        minutes: 'Khoảng {minutes} phút',
+        due: 'Hạn: {date}',
+        titleWide: 'Con tên gì ạ? Chạm vào tên của con',
+        bubbleAsk: 'Con tên gì ạ? Chạm vào tên của con nhé!',
+        bubbleSleepy: 'Zzz… Chạm tên con để Mimi dậy nhé!',
+        bubbleChosen: 'Chào {name}! Mimi sẵn sàng rồi!',
+        speakHello: 'Hello {name}',
+        listLabel: 'Tên các bé trong lớp', // [Suy ra] nhóm cho trình đọc màn hình
+        selected: 'đã chọn', // [Suy ra] đọc cho trình đọc màn hình
+        next: 'Đưa cho con',
+        nextDisabled: 'Chọn tên con trước',
+        hint: 'Bấm nút rồi đưa điện thoại cho con. Nhớ bật tiếng nhé.',
+        hintWide: 'Bấm nút rồi đưa máy cho con. Nhớ bật tiếng nhé.',
+        notFound: 'Không tìm thấy tên con? Nhờ cô thêm vào lớp.',
+        loading: 'Đang tải tên các bé…', // [Suy ra]
+        loadFailed: 'Chưa tải được tên các bé. Bố mẹ kiểm tra mạng rồi thử lại nhé.', // [Suy ra]
+        retry: 'Thử lại', // [Suy ra]
+        emptyClass: 'Lớp này chưa có bé nào. Bố mẹ nhắn cô giáo thêm tên con vào lớp nhé.', // [Suy ra]
+        parentChip: 'Dành cho bố mẹ',
+    },
+
+    // Thông báo quyền riêng tư ngắn lần đầu, có đồng ý (PRD mục 8). Chưa có trên canvas; lời do mình đề xuất, chờ rà soát pháp lý (P0.05) [Suy ra]
+    privacy: {
+        title: 'Trước khi bắt đầu',
+        text: 'Mimi Learn chỉ lưu tên gọi của con và kết quả bài này để cô giáo xem. Không lưu họ tên, ngày sinh, ảnh hay vị trí, và không có quảng cáo.',
+        agree: 'Đồng ý và tiếp tục',
+    },
+
+    // F9. Cổng phụ huynh và kết quả của con (canvas F9, F9L). Phép tính ngẫu nhiên mỗi lần [Suy ra]
+    gate: {
+        badge: 'Dành cho bố mẹ',
+        title: 'Bố mẹ trả lời giúp con nhé',
+        hint: 'Chọn đáp án đúng để xem kết quả.',
+        question: '{a} + {b} = ?',
+        wrong: 'Chưa đúng, bố mẹ thử lại nhé.',
+        optionsLabel: 'Các đáp án', // [Suy ra]
+    },
+    results: {
+        who: '{name} · {title}',
+        score: '{score}/{total}',
+        scoreLabel: 'từ đúng · {time}',
+        review: 'Từ con nên ôn thêm',
+        reviewNone: 'Con làm đúng ngay lần đầu cả bài, giỏi quá!', // [Suy ra]
+        ungraded: 'Bài này con học bằng thẻ từ nên chưa có điểm.', // [Suy ra]
+        note: 'Cô giáo cũng xem được kết quả này. Hệ thống chỉ lưu tên gọi của con.',
+        otherKid: 'Chọn bé khác',
+        replay: 'Chơi lại',
+        loading: 'Đang lấy kết quả của con…', // [Suy ra]
+        failed: 'Chưa lấy được kết quả. Bố mẹ kiểm tra mạng rồi thử lại nhé.', // [Suy ra]
+        retry: 'Thử lại', // [Suy ra]
+        pending: 'Kết quả của con đang được lưu. Bố mẹ đợi một chút nhé.', // [Suy ra]
     },
 
     // Mất mạng: nhẹ nhàng, không chặn bé chơi tiếp [Suy ra]

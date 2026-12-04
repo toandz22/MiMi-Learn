@@ -9,10 +9,14 @@ use App\Http\Controllers\AssignmentController;
 use App\Http\Controllers\ClassroomController;
 use App\Http\Controllers\ClassroomStudentController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\DemoPlayController;
 use App\Http\Controllers\Dev\DevPlayController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PlayAttemptController;
 use App\Http\Controllers\PlayController;
+use App\Http\Controllers\PlayResultsController;
+use App\Http\Controllers\PlayRosterController;
+use App\Http\Controllers\PlayStudentController;
 use App\Http\Controllers\PlayStyleController;
 use App\Http\Controllers\WordController;
 use Illuminate\Support\Facades\Route;
@@ -23,10 +27,8 @@ Route::get('/', function () {
     return Inertia::render('welcome');
 })->name('home');
 
-// "Xem bé chơi thử" ở A1: tạm là trang "Sắp có", màn chơi demo (F4) làm ở P1.12.
-Route::get('demo', function () {
-    return Inertia::render('demo-soon');
-})->name('demo');
+// "Xem bé chơi thử" ở A1 (P1.12): màn chơi demo bằng bài mẫu có sẵn trong code, không cần tài khoản hay link thật, KHÔNG ghi kết quả.
+Route::get('demo', DemoPlayController::class)->middleware('throttle:play')->name('demo');
 
 // Trang mẫu design system (P0.02): chỉ dành cho môi trường local, nơi khác trả 404.
 Route::get('design-system', function () {
@@ -54,6 +56,14 @@ Route::middleware('throttle:play')->prefix('play/{token}')->where(['token' => '[
         ->name('play.attempts.save');
     // Bé chọn style (P1.10, F3b): nhớ theo tên bé. Miễn CSRF như attempts (bootstrap/app.php).
     Route::put('style', [PlayStyleController::class, 'save'])->name('play.style.save');
+    // F1 (P1.12): danh sách bé và tên lớp, lấy riêng (không nhúng vào HTML của trang chơi).
+    Route::get('roster', PlayRosterController::class)->name('play.roster');
+    // F1 (P1.12): phụ huynh chọn tên bé; máy chủ nhớ trong session và trả style của bé đó. Miễn CSRF như các route trên.
+    Route::post('student', [PlayStudentController::class, 'save'])->name('play.student.save');
+    // F9 (P1.12): kết quả của MỘT lượt chơi, chỉ ai có khóa lượt chơi (chuỗi ngẫu nhiên nằm ở máy đã chơi) mới xem được.
+    Route::get('results/{key}', [PlayResultsController::class, 'show'])
+        ->where('key', '[A-Za-z0-9_-]{16,64}')
+        ->name('play.results');
 });
 
 // A5. Làm quen lần đầu 3 bước (P1.02). Nằm ngoài middleware `onboarded` để cô chưa làm quen vào được.
