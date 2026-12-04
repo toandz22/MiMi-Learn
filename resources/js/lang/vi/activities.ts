@@ -144,7 +144,7 @@ export const activities = {
             tileOn: 'Bé được chọn',
             tileOff: 'Không bật',
             tileSoon: 'Sắp có',
-            noSample: 'Style này chưa có màn mẫu, sẽ dựng ở bước sau (Phase 1, mã P1.10).', // [Suy ra] canvas dẫn tới K1–K8, app chưa có
+            sample: 'Xem màn chơi mẫu của bé', // canvas D6 (liên kết tới K1–K8); mở màn chơi thật của bài với style đang xem
             preview: 'Bé sẽ thấy: {style}',
             ageHint:
                 'Gợi ý: bé 2–4 tuổi hợp Rừng xanh, Nông trại, Đại dương; bé 8–10 hợp Vũ trụ, Khủng long, Tranh bút chì. Style mặc định luôn nằm trong danh sách bé được chọn.',

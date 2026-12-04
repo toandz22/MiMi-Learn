@@ -14,7 +14,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 
 ## Làm tiếp theo
 
-**Mã kế tiếp: P1.10.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
+**Mã kế tiếp: P1.11.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
 
 | Thứ tự | Mã | Việc | Cần có trước | Trạng thái |
 |---|---|---|---|---|
@@ -30,8 +30,8 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | 6 | P1.02 | Trang giới thiệu và làm quen 3 bước | P0.02, nên sau P1.03 | Đã merge |
 | 7 | P1.05 | Cô thêm từ thủ công và tải ảnh | P1.04 | Đã merge |
 | 8 | P1.09 | Năm trò đầu | P1.07 | Đã merge |
-| 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Chờ merge |
-| 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Chưa làm |
+| 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Đã merge (#14) |
+| 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Chờ merge (#15) |
 | 11 | P1.11 | Giao bài và link lớp | P1.03, P1.08 | Chưa làm |
 | 12 | P1.12 | Phụ huynh và bé chơi (responsive) | P1.07, P1.09, P1.11 | Chưa làm |
 | 13 | P1.13 | Kết quả cho cô | P1.12 | Chưa làm |

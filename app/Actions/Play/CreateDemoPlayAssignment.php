@@ -20,7 +20,7 @@ use RuntimeException;
  */
 class CreateDemoPlayAssignment
 {
-    private const TITLE = 'Bài demo khung chạy (P1.07)';
+    private const TITLE = 'Bài demo khung chạy (P1.10)';
 
     /** Mặc định chơi đủ năm trò (P1.09), theo thứ tự học: làm quen → nghe → ghép → đúng/sai → chữ. */
     public const DEFAULT_GAMES = ['N2', 'N1', 'M1', 'M6', 'L1'];
@@ -72,6 +72,10 @@ class CreateDemoPlayAssignment
                 'title' => 'Con vật quanh em',
                 'games' => $games,
                 'settings' => ['shuffle_questions' => false],
+                // P1.10: demo có hai style, cô chọn sẵn Rừng xanh và cho bé tự chọn (chip "Phong cách" ở F3).
+                'visual_style' => 'forest',
+                'allowed_styles' => ['mimi', 'forest'],
+                'kid_can_pick_style' => true,
                 'words' => $words->map(fn (Word $word): array => [
                     'id' => $word->id,
                     'headword' => $word->headword,

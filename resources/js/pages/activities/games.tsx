@@ -126,6 +126,7 @@ export default function ActivityGames({ activity, words, availability, gameOrder
                         onToggleKidPick={(on) => changeStyle({ ...style, kid_can_pick_style: on })}
                         onDefaultChange={(code) => changeStyle(setDefaultStyle(style, code, styles))}
                         onToggleStyle={(code) => changeStyle(toggleStyle(style, code, styles))}
+                        sampleHref={(code) => `${route('activities.preview.play', activity.id)}?style=${encodeURIComponent(code)}`}
                     />
                 </div>
 

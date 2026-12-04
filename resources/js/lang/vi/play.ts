@@ -34,6 +34,28 @@ export const play = {
         empty: 'Bài này chưa có trò nào chơi được. Bố mẹ nhắn cô giáo giúp con nhé.', // [Suy ra]
     },
 
+    // F3 (chip) và F3b. Bé chọn phong cách (P1.10). Chữ nguyên văn canvas F3, F3S, F3SL.
+    style: {
+        chip: 'Phong cách: {name}',
+        change: 'Đổi',
+        title: '{name} thích phong cách nào?',
+        titleNoName: 'Con thích phong cách nào?', // [Suy ra] khi chưa chọn bé
+        hint: 'Chạm vào một hình. Mimi nhớ cho lần sau.',
+        hintWide: 'Chọn một hình. Mimi nhớ lựa chọn cho lần chơi sau.',
+        previewTitle: 'Màn chơi của {name} sẽ như vầy',
+        previewTitleNoName: 'Màn chơi sẽ như vầy', // [Suy ra]
+        back: 'Quay lại',
+        go: 'Chơi thôi, {name}',
+        teacherPick: 'Cô chọn sẵn',
+        listLabel: 'Các phong cách', // [Suy ra] tên nhóm cho trình đọc màn hình
+        optionLabel: 'Phong cách {name}', // [Suy ra]
+        // Tên ngắn ở F3b (canvas); khác tên đầy đủ ở D6 ("Mặc định Mimi (hồng và xanh ngọc)").
+        names: {
+            mimi: 'Mimi hồng và xanh',
+            forest: 'Rừng xanh',
+        } as Record<string, string>,
+    },
+
     // F4. Nghe và chạm (N1)
     n1: {
         instruction: 'Nghe và chạm vào hình đúng',

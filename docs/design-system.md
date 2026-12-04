@@ -120,7 +120,7 @@ Cùng màn “Nghe và chạm”, đổi **bộ da**: nền, hình dạng ô đ�
 
 Chữ trên style tối (Vũ trụ) là `#FFFFFF`; Bút chì dùng chữ `#2B2B2B`.
 
-Phase: Phase 1 chỉ làm **2 style** (Kawaii J1 và Rừng xanh K1); 6 style còn lại ở Phase 2 (P2.09).
+Phase: Phase 1 chỉ làm **2 style** (Mimi mặc định và Rừng xanh K1; P1.10 đã làm, xem `screens/k-visual-style-tro-choi.md`); các style còn lại ở Phase 2 (P2.09). Cột "Hình ô đáp án" của `mimi` (`12px`) là bo của ô xem trước nhỏ; ô đáp án thật của Mimi giữ bo 28–32px của canvas F4.
 
 **Ba hướng phong cách cho màn bé (J1–J3)** — việc còn mở, Toàn chưa chọn:
 

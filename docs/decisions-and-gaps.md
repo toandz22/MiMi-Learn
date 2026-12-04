@@ -26,7 +26,7 @@ Xem `prd.md` mục 1 và `CLAUDE.md`. Tóm tắt: link lớp qua Zalo, bé chọ
 ## 3. Việc còn mở (chưa được Toàn chốt)
 
 1. ~~Cách đánh dấu chế độ TV (G)~~ — đã chốt 2026-12-02: tạm bỏ (xem mục 2 dòng 3).
-2. Chọn **hướng giao diện nền** cho bé trong J1/J2/J3 rồi áp cho F1–F10 (hiện vẫn bảng màu cũ). **Khác với visual style K**: việc bé chọn style (F3b) đã làm xong trên canvas; J chỉ quyết định bộ da “Mặc định Mimi”.
+2. Chọn **hướng giao diện nền** cho bé trong J1/J2/J3 rồi áp cho F1–F10 (hiện vẫn bảng màu cũ). **Khác với visual style K**: việc bé chọn style (F3b) đã làm xong trên canvas; J chỉ quyết định bộ da “Mặc định Mimi”. *(P1.10, 2026-12-04: chưa chờ J. “Mặc định Mimi” = diện mạo F4 hiện có của canvas, không phải J1; khi Toàn chọn J thì đổi bộ da đó, không đụng Rừng xanh.)*
 3. Mở rộng panel “Đổi trò chơi” (D6) với danh sách game đầy đủ hơn (canvas mới có 5/16).
 4. D1: đưa bước “chọn từ từ ngân hàng từ vựng” lên đầu.
 5. Bản laptop F1–F9: canvas đã có F1L–F10L; còn dựng code responsive.

@@ -7,9 +7,11 @@ namespace App\Http\Controllers;
 use App\Actions\Activities\BuildActivityPayload;
 use App\Actions\Activities\PublishActivity;
 use App\Actions\Play\BuildPlayPage;
+use App\Enums\VisualStyle;
 use App\Models\Activity;
 use App\Support\Activities\ActivityChecklist;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Validation\ValidationException;
@@ -40,12 +42,22 @@ class ActivityPreviewController extends Controller
         ]);
     }
 
-    /** Màn chơi dùng trong khung xem thử (iframe) và ở "Chơi thử đầy đủ". Không bé, không ghi kết quả. */
-    public function play(Activity $activity, BuildActivityPayload $payload, BuildPlayPage $page): HttpResponse
+    /**
+     * Màn chơi dùng trong khung xem thử (iframe) và ở "Chơi thử đầy đủ". Không bé, không ghi kết quả.
+     * `?style=<mã>` (D6 "Xem màn chơi mẫu của bé"): xem bài với đúng style đó, không qua bước bé chọn style.
+     */
+    public function play(Request $request, Activity $activity, BuildActivityPayload $payload, BuildPlayPage $page): HttpResponse
     {
         Gate::authorize('view', $activity);
 
         $data = $payload->handle($activity);
+
+        $sample = VisualStyle::tryFrom((string) $request->query('style', ''));
+        if ($sample !== null) {
+            $data['visual_style'] = $sample->value;
+            $data['allowed_styles'] = [$sample->value];
+            $data['kid_can_pick_style'] = false;
+        }
 
         return PlayController::render($page->forPreview($data, $data['voice']));
     }

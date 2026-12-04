@@ -26,7 +26,7 @@ export default function ListenAndTap({ ctx }: GameProps) {
                     type="button"
                     aria-label={text.replay}
                     onClick={() => ctx.speak(question.headword)}
-                    className="mimi-focus bg-mimi-teal text-mimi-text shadow-mimi-btn-teal relative grid size-[84px] shrink-0 cursor-pointer place-items-center rounded-full transition-transform active:translate-y-1 active:shadow-none lg:size-[120px]"
+                    className="play-hear mimi-focus bg-mimi-teal text-mimi-text shadow-mimi-btn-teal relative grid size-[84px] shrink-0 cursor-pointer place-items-center rounded-full transition-transform active:translate-y-1 active:shadow-none lg:size-[120px]"
                 >
                     {ctx.fx && (
                         <span
@@ -58,8 +58,13 @@ export default function ListenAndTap({ ctx }: GameProps) {
                     const state = isSolvedPick ? 'correct' : flashWrongId === option.id ? 'wrong' : 'default';
 
                     return (
-                        <div key={option.id} className={cn(ctx.fx && 'animate-mimi-enter-delayed')} style={{ animationDelay: `${n * 0.08}s` }}>
+                        <div
+                            key={option.id}
+                            className={cn('play-cell', ctx.fx && 'animate-mimi-enter-delayed')}
+                            style={{ animationDelay: `${n * 0.08}s` }}
+                        >
                             <Tile
+                                data-tile="picture"
                                 state={state}
                                 disabled={solved}
                                 onClick={() => choose(option.id)}

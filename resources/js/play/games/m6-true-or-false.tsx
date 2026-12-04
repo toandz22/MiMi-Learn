@@ -118,7 +118,7 @@ export default function TrueOrFalse({ ctx }: GameProps) {
                         type="button"
                         aria-label={text.replay}
                         onClick={() => ctx.speak(shown)}
-                        className="mimi-focus bg-mimi-teal text-mimi-text shadow-mimi-btn-teal grid size-11 cursor-pointer place-items-center rounded-full transition-transform active:translate-y-1 active:shadow-none lg:size-[60px]"
+                        className="play-hear mimi-focus bg-mimi-teal text-mimi-text shadow-mimi-btn-teal grid size-11 cursor-pointer place-items-center rounded-full transition-transform active:translate-y-1 active:shadow-none lg:size-[60px]"
                     >
                         <Volume2 className="size-6 lg:size-8" strokeWidth={2.4} aria-hidden="true" />
                     </button>
