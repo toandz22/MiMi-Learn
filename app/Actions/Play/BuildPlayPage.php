@@ -30,18 +30,65 @@ class BuildPlayPage
             'mode' => 'play',
             ...$session,
             'settings' => $this->settings($payload),
-            'style' => $this->style($payload, $student?->preferred_style, $student ? route('play.style.save', ['token' => $assignment->token], false) : null),
+            'style' => $this->styleFor($assignment, $student),
             'voice' => [
                 'accent' => $assignment->accent->value,
                 'gender' => $assignment->voice_gender->value,
                 'rate' => $assignment->speech_rate->value,
             ],
             // Chỉ id nội bộ và tên gọi (không họ tên, không mã lớp). Không đưa tên vào URL.
-            'student' => $student ? ['id' => $student->id, 'name' => $student->display_name] : null,
+            'student' => $student ? $this->student($student) : null,
+            // F1: danh sách bé và tên lớp KHÔNG nằm trong HTML (Zalo và các bộ xem trước link đọc HTML này); màn F1 lấy qua endpoint riêng.
+            'rosterEndpoint' => route('play.roster', ['token' => $assignment->token], false),
+            'dueOn' => $assignment->due_at?->timezone((string) config('mimi.assignments.timezone'))->format('d/m/Y'),
+            'studentEndpoint' => route('play.student.save', ['token' => $assignment->token], false),
             'attemptEndpoint' => route('play.attempts.save', ['token' => $assignment->token, 'key' => '__KEY__'], false),
+            // F9: cổng phụ huynh chỉ có khi cô bật "Cho phụ huynh xem kết quả" ở E1.
+            'parent' => [
+                'enabled' => $assignment->show_results_to_parent,
+                'resultsEndpoint' => route('play.results', ['token' => $assignment->token, 'key' => '__KEY__'], false),
+            ],
             'allowReplay' => $assignment->allow_replay,
             'supportedGames' => QuestionCatalog::SUPPORTED_GAMES,
         ];
+    }
+
+    /**
+     * Gói style của một bé (dùng cho dựng trang và cho phản hồi khi phụ huynh chọn tên bé ở F1):
+     * style bé đã nhớ nếu cô còn bật, không thì style mặc định của bài.
+     *
+     * @return array{default: string, current: string, allowed: list<string>, canChoose: bool, saveEndpoint: string|null}
+     */
+    public function styleFor(Assignment $assignment, ?Student $student): array
+    {
+        return $this->style(
+            $assignment->playPayload(),
+            $student?->preferred_style,
+            $student ? route('play.style.save', ['token' => $assignment->token], false) : null,
+        );
+    }
+
+    /** @return array{id: int, name: string} */
+    public function student(Student $student): array
+    {
+        return ['id' => $student->id, 'name' => $student->display_name];
+    }
+
+    /**
+     * Bé còn trong lớp được giao (bé đã lưu trữ không hiện), xếp theo tên gọi.
+     *
+     * @return list<array{id: int, name: string}>
+     */
+    public function roster(Assignment $assignment): array
+    {
+        return Student::query()
+            ->where('classroom_id', $assignment->classroom_id)
+            ->whereNull('archived_at')
+            ->orderBy('display_name')
+            ->orderBy('id')
+            ->get()
+            ->map(fn (Student $student): array => $this->student($student))
+            ->all();
     }
 
     /**
@@ -61,7 +108,11 @@ class BuildPlayPage
             'style' => $this->style($payload, null, null),
             'voice' => $voice,
             'student' => null,
+            'rosterEndpoint' => null,
+            'dueOn' => null,
+            'studentEndpoint' => null,
             'attemptEndpoint' => null,
+            'parent' => null,
             'allowReplay' => true,
             'supportedGames' => QuestionCatalog::SUPPORTED_GAMES,
         ];

@@ -14,7 +14,7 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 
 ## Làm tiếp theo
 
-**Mã kế tiếp: P1.12.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
+**Mã kế tiếp: P1.13.** Làm từ trên xuống; mã nào cần có trước thì chờ nó xong.
 
 | Thứ tự | Mã | Việc | Cần có trước | Trạng thái |
 |---|---|---|---|---|
@@ -32,8 +32,8 @@ Quy tắc: mỗi mã việc một nhánh, một PR. Sau khi xong, bảo Claude C
 | 8 | P1.09 | Năm trò đầu | P1.07 | Đã merge |
 | 9 | P1.08 | Trình tạo bài không AI | P1.04, P1.07 | Đã merge (#14) |
 | 10 | P1.10 | Hai visual style | P1.07 (chốt hướng J) | Đã merge (#15) |
-| 11 | P1.11 | Giao bài và link lớp | P1.03, P1.08 | Chờ merge |
-| 12 | P1.12 | Phụ huynh và bé chơi (responsive) | P1.07, P1.09, P1.11 | Chưa làm |
+| 11 | P1.11 | Giao bài và link lớp | P1.03, P1.08 | Đã merge (#16) |
+| 12 | P1.12 | Phụ huynh và bé chơi (responsive) | P1.07, P1.09, P1.11 | Chờ merge |
 | 13 | P1.13 | Kết quả cho cô | P1.12 | Chưa làm |
 | 14 | P1.15 | Đo lường và log lỗi âm thanh | P0.08 | Chưa làm |
 | 15 | P1.16 | HTTPS tunnel để thử điện thoại (Toàn cài) | P0.01 | Chưa làm |

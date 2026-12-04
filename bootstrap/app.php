@@ -27,7 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // Ghi kết quả và style bé chọn (P1.07, P1.10): không có tài khoản/cookie đăng nhập để bị CSRF lợi dụng; token trong URL là
         // thứ bảo vệ. Miễn CSRF để máy bé gửi lại được sau khi mở trang rất lâu hoặc mất mạng giữa chừng.
-        $middleware->validateCsrfTokens(except: ['play/*/attempts/*', 'play/*/style']);
+        $middleware->validateCsrfTokens(except: ['play/*/attempts/*', 'play/*/style', 'play/*/student']);
 
         // Khu vực của cô giáo: ->middleware(['auth', 'verified', 'teacher', 'onboarded'])
         $middleware->alias([

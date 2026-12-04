@@ -21,7 +21,7 @@ import { StyleChip } from './style-chip';
  * F3. Sẵn sàng chơi (bật tiếng). "Bắt đầu chơi" là lần chạm mở khóa âm thanh (trình duyệt chặn tự phát).
  * Trong lúc chờ, tải trước hình và code của trò; không chặn quá lâu: hết thời gian chờ thì vẫn cho bắt đầu.
  * Bố cục theo canvas: điện thoại một cột (bong bóng, Mimi 220px, chữ, nút); laptop hai cột (Mimi 300px | chữ).
- * Chip "Phong cách" (P1.10) chỉ hiện khi cô bật ≥ 2 style cho bé chọn. "Đổi tên bé" (F1) làm ở P1.12.
+ * Chip "Phong cách" (P1.10) chỉ hiện khi cô bật ≥ 2 style cho bé chọn. `Đổi tên bé` (→F1, P1.12) dưới nút bắt đầu.
  */
 export function ReadyScreen({
     payload,
@@ -29,6 +29,7 @@ export function ReadyScreen({
     onSettingsChange,
     styleCode,
     onChangeStyle,
+    onChangeStudent,
     onStart,
 }: {
     payload: PlayPayload;
@@ -37,6 +38,8 @@ export function ReadyScreen({
     /** Style bé đang dùng (P1.10) và cách mở F3b; chip chỉ hiện khi cô cho bé chọn từ 2 style trở lên. */
     styleCode: string;
     onChangeStyle: () => void;
+    /** `Đổi tên bé` (→F1). Không có (xem thử, bài không có F1) thì không vẽ liên kết. */
+    onChangeStudent?: (() => void) | null;
     onStart: () => void;
 }) {
     const text = lang.play.ready;
@@ -149,6 +152,16 @@ export function ReadyScreen({
                             <Play className="size-[26px] lg:size-[30px]" strokeWidth={2.4} aria-hidden="true" />
                             {loading && playable ? text.loading : text.start}
                         </Button>
+
+                        {onChangeStudent && (
+                            <button
+                                type="button"
+                                onClick={onChangeStudent}
+                                className="mimi-focus text-mimi-link hover:text-mimi-link-hover min-h-11 cursor-pointer self-center text-[15px] font-extrabold underline underline-offset-2 lg:self-start lg:text-lg"
+                            >
+                                {text.changeStudent}
+                            </button>
+                        )}
                     </section>
                 </div>
             </PlayFrame>

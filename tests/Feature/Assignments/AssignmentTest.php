@@ -480,12 +480,14 @@ describe('/play/{token}: token khó đoán, giới hạn tốc độ, không và
 });
 
 describe('link xem trước trong Zalo (Open Graph) và gói chơi', function () {
-    test('link đúng có thẻ Open Graph: tên bài, mô tả, hình; không có tên bé, tên lớp, tên cô', function () {
+    test('link đúng có thẻ Open Graph: tên bài, mô tả, hình; phần <head> (thứ Zalo đọc) không có tên bé, tên lớp, tên cô', function () {
         $setup = assignSetup();
         assignCreate($setup);
         $assignment = Assignment::query()->firstOrFail();
 
+        // Thân trang có danh sách bé và tên lớp (F1, P1.12) cho phụ huynh; thẻ xem trước nằm ở <head> và chỉ có chữ chung.
         $html = $this->get("/play/{$assignment->token}")->assertOk()->getContent();
+        $html = substr($html, 0, (int) strpos($html, '</head>'));
 
         expect($html)->toContain('property="og:title" content="'.e($setup['activity']->title.' · bài tiếng Anh cho bé').'"')
             ->toContain('property="og:description"')

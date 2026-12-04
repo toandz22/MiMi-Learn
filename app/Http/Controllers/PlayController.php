@@ -14,11 +14,11 @@ use Illuminate\Support\Facades\RateLimiter;
 /**
  * Màn chơi của bé và phụ huynh: `/play/{token}`. Không đăng nhập; token ngẫu nhiên, có hạn, thu hồi được.
  * Mọi lỗi token (sai, hết hạn, đã thu hồi, sai khuôn dạng) cùng trả MỘT trang "Link này đã hết hạn" (F2, status 404):
- * không lộ token có tồn tại hay không. P1.12 làm F2 đầy đủ (Mimi ngủ, bản laptop); P1.11 chỉ làm bản chữ tối thiểu.
+ * không lộ token có tồn tại hay không. F2 có Mimi ngủ và bản laptop (P1.12).
  */
 class PlayController extends Controller
 {
-    /** Khóa session lưu bé đã chọn cho một lần giao bài; P1.12 (F1: chọn tên bé) sẽ ghi khóa này. */
+    /** Khóa session lưu bé đã chọn cho một lần giao bài (PlayStudentController ghi khi phụ huynh bấm `Đưa cho con` ở F1). */
     public static function studentSessionKey(Assignment $assignment): string
     {
         return 'play.student.'.$assignment->id;
@@ -26,7 +26,7 @@ class PlayController extends Controller
 
     public function show(Request $request, string $token, BuildPlayPage $page): Response
     {
-        $assignment = Assignment::query()->active()->where('token', $token)->with('snapshot')->first();
+        $assignment = Assignment::query()->active()->where('token', $token)->with(['snapshot', 'classroom'])->first();
         if ($assignment === null) {
             $this->countMiss($request);
             abort(404);

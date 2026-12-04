@@ -74,8 +74,16 @@ export type PlayPayload = {
     /** Không có (gói cũ) = chỉ style mặc định Mimi, không cho chọn. */
     style?: PlayStyleInfo;
     student: PlayStudent | null;
+    /** F1: nơi lấy tên lớp và danh sách bé (không nằm trong HTML). Không có hoặc null (xem thử, gói cũ) = bỏ qua F1. */
+    rosterEndpoint?: string | null;
+    /** F1: nơi báo máy chủ phụ huynh đã chọn bé nào (máy chủ trả style bé đó đã nhớ). null khi xem thử. */
+    studentEndpoint?: string | null;
+    /** Hạn làm bài hiển thị cho phụ huynh ("dd/MM/yyyy"), null nếu không có. */
+    dueOn?: string | null;
     /** Đường dẫn có `__KEY__` thay bằng khóa lượt chơi; null khi xem thử. */
     attemptEndpoint: string | null;
+    /** F9: cổng phụ huynh. `enabled` = cô bật "Cho phụ huynh xem kết quả"; null khi xem thử. */
+    parent?: { enabled: boolean; resultsEndpoint: string } | null;
     allowReplay: boolean;
     supportedGames: string[];
 };
@@ -95,3 +103,14 @@ export type QuestionResult = {
     pairs?: PairResult[];
     stars?: number;
 };
+
+/** F1: một bé trong danh sách lớp. */
+export type RosterStudent = PlayStudent;
+
+export type Roster = { classroomName: string; students: RosterStudent[] };
+
+/** F9: một từ con nên ôn thêm. */
+export type ReviewWord = { wordId: number; headword: string; ipa: string; meaningVi: string; imageUrl: string | null };
+
+/** F9: kết quả một lượt chơi cho phụ huynh. `total` = 0 khi bài chỉ có trò không chấm điểm. */
+export type ParentResults = { score: number; total: number; durationSec: number; review: ReviewWord[] };

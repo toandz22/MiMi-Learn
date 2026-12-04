@@ -1,6 +1,6 @@
 # Implement: nhật ký công việc đã làm
 
-Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.11 chờ merge).
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-04 (P1.12 chờ merge).
 
 | Mã việc | Nội dung | Nhánh | PR | Trạng thái |
 |---|---|---|---|---|
@@ -18,7 +18,8 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 | [P1.09](P1.09-five-games.md) | Năm trò đầu: N1, N2, M1, M6, L1 (mỗi trò một chunk lười, chấm lại ở máy chủ) | `feature/P1.09-five-games` | #13 | Đã merge |
 | [P1.08](P1.08-activity-builder.md) | Trình tạo bài không AI: Bài của tôi, D1, chọn từ, D6 (trò, style, cài đặt, giọng, tự lưu), D7 (xem thử bằng khung chạy của bé, xuất bản tạo bản chụp) | `feature/P1.08-activity-builder` | #14 | Đã merge |
 | [P1.10](P1.10-visual-styles.md) | Hai visual style (Mimi, Rừng xanh) bằng bộ token + cảnh nền SVG; chip "Phong cách" ở F3, F3b bé chọn style, nhớ theo tên bé; D6 xem màn chơi mẫu | `feature/P1.10-visual-styles` | #15 | Đã merge |
-| [P1.11](P1.11-assignments.md) | Giao bài và link lớp: E1 giao bài (lớp, hạn, giọng, tùy chọn), E2 link + tin nhắn Zalo + bé đã chơi, E3 danh sách (tab, thu hồi); token 48 ký tự, hết hạn cuối ngày, thu hồi, giới hạn tốc độ và chống dò token, mọi lỗi token cùng một trang F2, thẻ Open Graph | `feature/P1.11-assignments` | — | Chờ merge |
+| [P1.11](P1.11-assignments.md) | Giao bài và link lớp: E1 giao bài (lớp, hạn, giọng, tùy chọn), E2 link + tin nhắn Zalo + bé đã chơi, E3 danh sách (tab, thu hồi); token 48 ký tự, hết hạn cuối ngày, thu hồi, giới hạn tốc độ và chống dò token, mọi lỗi token cùng một trang F2, thẻ Open Graph | `feature/P1.11-assignments` | #16 | Đã merge |
+| [P1.12](P1.12-parent-and-kid-play.md) | Phụ huynh và bé chơi: F1 chọn tên con (danh sách lấy riêng, không trong HTML), F2 đủ (Mimi ngủ), F3 `Đổi tên bé`, F8 sticker + thẻ "Dành cho bố mẹ", F9 cổng phụ huynh (phép cộng ngẫu nhiên) và kết quả theo khóa lượt chơi, `/demo` màn chơi mẫu công khai | `feature/P1.12-parent-and-kid-play` | — | Chờ merge |
 
 ## Việc còn mở và chưa kiểm được (tổng hợp)
 
@@ -38,4 +39,5 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - P1.08: Playwright chưa chạy (Toàn tự thử D1 → D6 → D7 theo mục "Toàn cần tự kiểm" trong `P1.08-activity-builder.md`); đã chụp ảnh 390px/1440px (`docs/screenshots/p1-08-*`) và dựng lại D1, D6, D7 theo canvas, chưa so từng điểm ảnh; còn 6 chỗ lệch canvas chờ Toàn đồng ý (bảng "Đối chiếu canvas" trong nhật ký); chưa thử máy thật, Zalo (P1.17); `2. Chỉnh sửa` (D5), `Làm phiếu bài tập A4` (D8), `Giới hạn thời gian`, `Hiện lời giải`, 7 style còn lại là "Sắp có"; style Rừng xanh đã đổi giao diện màn chơi ở P1.10; `Giao bài cho lớp` đã nối E1 ở P1.11; chưa có xóa/nhân bản bài. Không cần migration mới.
 - P1.10: Playwright chưa chạy (Toàn tự thử theo mục "Toàn cần tự kiểm" trong `P1.10-visual-styles.md`); đã chụp ảnh 390px/1440px (`docs/screenshots/p1-10-*`), chưa so từng điểm ảnh; Mimi giữ bo 28–32px của canvas F4 thay vì `12px` của bảng K (Toàn xác nhận); chưa thử máy yếu/Zalo (P1.17); K2–K8 ở P2.09; cờ chọn style ở lần giao (E1) đã làm ở P1.11. Không cần migration mới.
 - P1.11: Playwright chưa chạy (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.11-assignments.md`); cần `php artisan migrate` (cột `assignments.kid_can_pick_style`); đã chụp ảnh 390px/1440px (`docs/screenshots/p1-11-*`), chưa so từng điểm ảnh; 7 chỗ lệch canvas chờ Toàn đồng ý (bảng "Đối chiếu canvas" trong nhật ký, nhất là khối Giọng đọc ở E1 và ô ngày thật); chưa thử dán vào Zalo thật và xem trước link (cần HTTPS công khai, P1.16/P1.17); `Kết quả` (E4) là trang "Sắp có" tới P1.13; F2 mới là bản chữ tối thiểu (P1.12 làm đủ); hạn mức link đang mở = 10 là hằng số tạm (H2 chưa có); `og/play.png` do mình vẽ, chờ ảnh thật.
-- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.12 trở đi).
+- P1.12: Playwright chưa chạy, chưa viết (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.12-parent-and-kid-play.md`); **`e2e/play-games.spec.ts` sẽ gãy** vì `/dev/play` giờ vào F1 (hộp quyền riêng tư, chọn bé) trước F3, cách sửa nằm trong nhật ký; không cần migration mới; đã chụp ảnh 390px/1440px (`docs/screenshots/p1-12-*`), chưa so từng điểm ảnh; 6 chỗ lệch canvas chờ Toàn đồng ý (nhất là hộp quyền riêng tư, lời chờ pháp lý P0.05); chưa thử máy thật, Zalo, Safari iOS (P1.17); sticker chỉ có một cái cố định, F10 ở P2.08; `FiveGamesTest` có lúc fail ngẫu nhiên (không do P1.12).
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08, rồi Phase 1 (P1.13 trở đi).

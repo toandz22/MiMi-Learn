@@ -116,12 +116,4 @@ export const landing = {
         soonHint: 'Sắp có', // [Suy ra] title của chữ giữ chỗ
         label: 'Chân trang', // [Suy ra] aria-label
     },
-
-    demoSoon: {
-        title: 'Xem bé chơi thử', // tiêu đề trang
-        heading: 'Sắp có',
-        text: 'Mimi đang chuẩn bị màn chơi thử cho cô. Cô quay lại sau nhé, hoặc tạo tài khoản để soạn bài đầu tiên!', // [Suy ra]
-        start: 'Bắt đầu miễn phí',
-        back: 'Về trang giới thiệu',
-    },
 } as const;
