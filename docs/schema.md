@@ -111,6 +111,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 15. **`words.image_state`** (P1.05, migration `add_image_state_to_words_table`): `processing` khi ảnh cô tải lên đang chờ xử lý trong queue, `failed` khi xử lý lỗi, `null` còn lại. Ảnh gốc chờ ở `storage/app/private/word-uploads/` (disk `local`, ngoài web) cho tới khi `ProcessWordImage` chạy xong. Từ riêng của cô có `status = approved`, `visibility = private`.
 16. **Quy tắc ai thấy từ nào** nằm ở `Word::scopeVisibleTo()` và `WordPolicy` (xem `docs/screens/c-tu-vung-va-thu-vien.md`, C1). Hình chỉ hiện cho cô khi giấy phép rõ ràng (`Word::publicImage()`).
 
+17. **Không có migration mới ở P1.12.** F1/F9 dùng cột đã có: `students` (chỉ `id`, `display_name`), `assignments.show_results_to_parent`/`allow_replay`/`due_at`, `attempts.score`/`total`/`duration_sec`, `attempt_answers.is_correct`. Bé được nhớ ở session máy chủ (`play.student.<id lần giao>`, ghi khi phụ huynh chọn tên) và `localStorage` của máy phụ huynh (id bé, không tên); không thêm cột hay cookie riêng. Kết quả cho phụ huynh chỉ tra được bằng `attempts.idempotency_key` của chính lượt đó.
+
 ## 5. Dữ liệu demo (seeder)
 
 ```bash
