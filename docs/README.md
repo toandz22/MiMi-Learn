@@ -12,6 +12,7 @@ Thư mục này là **nguồn sự thật** cho Claude Code và cho người là
 | `phases.md` | 6 phase, mã việc `P0.01`…`P5.09`, công, “Xong khi”, phụ thuộc | Mỗi lần nhận một mã việc |
 | `games.md` | 16 trò chơi, phiếu in, giọng đọc, nhóm tuổi | Làm khung chạy game, trình tạo bài |
 | `data-model.md` | Bảng DB, ba nguyên tắc kiến trúc | Làm migration, model, policy |
+| `chay-nen.md` | Chạy queue worker và scheduler (xử lý ảnh, dọn sự kiện) | Cài máy mới, ảnh cô tải lên không hiện |
 | `events.md` | Sự kiện đo lường (P0.08): đo gì, ghi ở đâu, không ghi gì | Làm hoặc sửa đo lường, Sentry |
 | `design-system.md` | Màu, chữ, nút 3D, Mimi, animation, 8 visual style | Làm component giao diện |
 | `screens/README.md` | Bản đồ 77 màn, luồng, route gợi ý | Trước khi làm một màn |
