@@ -1,6 +1,6 @@
 # Implement: nhật ký công việc đã làm
 
-Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-05 (P1.15 đã merge).
+Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc một nhánh và một PR. Cập nhật lần cuối: 2026-12-05 (P1.15 đã merge; P1.16, P1.17 tạm hoãn).
 
 | Mã việc | Nội dung | Nhánh | PR | Trạng thái |
 |---|---|---|---|---|
@@ -44,4 +44,4 @@ Ghi lại các mã việc đã làm theo `docs/phases.md`. Mỗi mã việc mộ
 - P1.12: Playwright chưa chạy, chưa viết (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.12-parent-and-kid-play.md`); **`e2e/play-games.spec.ts` sẽ gãy** vì `/dev/play` giờ vào F1 (hộp quyền riêng tư, chọn bé) trước F3, cách sửa nằm trong nhật ký; không cần migration mới; đã chụp ảnh 390px/1440px (`docs/screenshots/p1-12-*`), chưa so từng điểm ảnh; 6 chỗ lệch canvas chờ Toàn đồng ý (nhất là hộp quyền riêng tư, lời chờ pháp lý P0.05); chưa thử máy thật, Zalo, Safari iOS (P1.17); sticker chỉ có một cái cố định, F10 ở P2.08; `FiveGamesTest` có lúc fail ngẫu nhiên (không do P1.12).
 - P1.13: Playwright chưa chạy (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.13-teacher-results.md`); không cần migration mới; đã chụp ảnh 390px/1440px (`docs/screenshots/p1-13-*`), chưa so từng điểm ảnh; 5 chỗ lệch canvas chờ Toàn đồng ý (nhất là nhãn "Đúng" hồng theo canvas nhưng thương hiệu ghi xanh ngọc); tin nhắc Zalo có tên các bé chưa làm (Toàn quyết có giữ không); chưa thử dán Zalo thật, Excel, Safari iOS (P1.17).
 - P1.15: Playwright chưa chạy (Toàn tự kiểm theo mục "Toàn cần tự kiểm" trong `P1.15-events.md`); cần `composer install` (thêm `sentry/sentry-laravel`) và **`php artisan migrate`** (bảng `events`); chụp ảnh `/admin/measurement` ở 390px/1440px (`docs/screenshots/p1-15-*`), canvas chưa vẽ màn này (Toàn duyệt bố cục và chữ); P0.08 chưa có tài liệu nên mình soạn `docs/events.md` với giá trị mặc định (Toàn xem lại 4 chỗ ở mục "Chỗ tự đoán"); chưa thử lỗi âm thanh trên máy thật hay trình duyệt Zalo (P1.17); chưa thử gửi Sentry thật; cần `schedule:run` mỗi phút để `events:prune` chạy (P1.16).
-- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08 (đã soạn `docs/events.md` ở P1.15, chờ Toàn duyệt), rồi Phase 1 (P1.16 trở đi).
+- Chưa làm: P0.03 (dời), P0.04, P0.05, P0.07, P0.08 (đã soạn `docs/events.md` ở P1.15, chờ Toàn duyệt), P1.16 (HTTPS tunnel) và P1.17 (test Zalo thật) **tạm hoãn** theo quyết định của Toàn 2026-12-04. Hậu quả: mọi mục "chưa thử trên Zalo/iPhone/HTTPS" ở trên vẫn mở; `schedule:run` (cho `events:prune`) và queue worker chưa có hướng dẫn riêng (đáng lẽ ở P1.16); P2.03 (ghi âm trên Safari iPhone) cần HTTPS nên sẽ vướng.
