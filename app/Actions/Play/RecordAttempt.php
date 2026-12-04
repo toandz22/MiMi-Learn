@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace App\Actions\Play;
 
+use App\Actions\Events\RecordEvent;
+use App\Enums\EventName;
 use App\Enums\PlayMode;
 use App\Models\Assignment;
 use App\Models\Attempt;
@@ -25,9 +27,14 @@ use Illuminate\Support\Facades\DB;
  * Với câu có nhiều lần chạm: `chosen` = ô chạm ĐẦU TIÊN, `is_correct` = ô đầu tiên có đúng không,
  * `tries` = số lần chạm (M6 đúng = 1, sai = 0; M1 mỗi cặp một dòng). [Suy ra] vì bé được thử lại không giới hạn, "đúng" của E4/F9 chỉ có
  * nghĩa nếu tính lần đầu; ô đầu tiên cũng là thứ cô cần thấy ở E5 ("Bé chọn: bird").
+ *
+ * Đo lường (P1.15): `attempt_started` ghi MỘT lần khi lượt được tạo, `attempt_completed` ghi MỘT lần khi lượt chuyển sang đã nộp.
+ * Gửi lại cùng khóa không ghi thêm gì. Ghi sau khi giao dịch xong để đo lường không bao giờ làm hỏng việc lưu kết quả.
  */
 class RecordAttempt
 {
+    public function __construct(private readonly RecordEvent $events) {}
+
     /**
      * @param  array{
      *     student_id: int,
@@ -64,8 +71,12 @@ class RecordAttempt
         ));
         $total = count(array_filter($answerKeys, fn (array $key): bool => QuestionCatalog::isGraded($key['game'])));
 
-        return DB::transaction(function () use ($assignment, $student, $data, $graded, $required, $total): Attempt {
+        $started = false;
+        $completed = false;
+
+        $attempt = DB::transaction(function () use ($assignment, $student, $data, $graded, $required, $total, &$started, &$completed): Attempt {
             $attempt = $this->findOrCreate($assignment, $student, $data['idempotency_key']);
+            $started = $attempt->wasRecentlyCreated;
 
             // Lượt đã nộp: trả lại nguyên trạng, không ghi đè (chống gửi lại làm đổi kết quả).
             if ($attempt->finished_at !== null) {
@@ -81,10 +92,24 @@ class RecordAttempt
 
             if ((bool) ($data['finished'] ?? false)) {
                 $this->finish($attempt, $required, $total, (int) ($data['duration_sec'] ?? 0));
+                $completed = true;
             }
 
             return $attempt;
         });
+
+        if ($started) {
+            $this->events->handle(EventName::AttemptStarted, $assignment, $student, $attempt);
+        }
+        if ($completed) {
+            $this->events->handle(EventName::AttemptCompleted, $assignment, $student, $attempt, [
+                'score' => $attempt->score,
+                'total' => $attempt->total,
+                'duration_sec' => $attempt->duration_sec,
+            ]);
+        }
+
+        return $attempt;
     }
 
     /**

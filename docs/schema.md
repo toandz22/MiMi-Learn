@@ -29,6 +29,8 @@ erDiagram
     students ||--o{ attempts : "cascade"
     attempts ||--o{ attempt_answers : "cascade"
     words |o--o{ attempt_answers : "nullOnDelete"
+    students |o--o{ events : "student_id (cascade)"
+    assignments |o--o{ events : "nullOnDelete"
 ```
 
 | Nhóm | Bảng | Ghi chú |
@@ -41,6 +43,7 @@ erDiagram
 | Giao bài | `assignments` | `token` unique, `due_at`, `expires_at`, `revoked_at`, giọng đọc |
 | Kết quả | `attempts`, `attempt_answers` | `attempts` trỏ snapshot; `attempt_answers` theo từng từ |
 | Hạn mức | `usage_counters` | Một dòng cho mỗi (cô, tháng) |
+| Đo lường | `events` | P1.15, xem `docs/events.md`: chỉ id nội bộ và máy rút gọn, không tên bé/token/IP |
 
 ## 2. Ba nguyên tắc và vì sao
 
@@ -80,8 +83,8 @@ erDiagram
 
 | Khi xóa | Hệ quả |
 |---|---|
-| **Bé** (`students`) | Xóa toàn bộ `attempts` và `attempt_answers` của bé. Kết quả của bé khác không đổi |
-| **Lớp** | Xóa bé, bài giao và kết quả của lớp |
+| **Bé** (`students`) | Xóa toàn bộ `attempts`, `attempt_answers` và `events` của bé. Kết quả của bé khác không đổi |
+| **Lớp** | Xóa bé, bài giao và kết quả của lớp (sự kiện đo lường của bé xóa theo bé; sự kiện gắn bài/lớp thì giữ, id thành null) |
 | **Bài** (`activities`) | Xóa bản chụp, bài đã giao và kết quả của bài đó. Muốn giữ kết quả thì lưu trữ (`status = archived`), đừng xóa. UI phải cảnh báo rõ |
 | **Cô** (`users`) | Xóa lớp, bé, bài, từ riêng, hạn mức, kết quả của cô (màn H3 "Xóa tài khoản") |
 | **License** | Bị chặn nếu còn media dùng (`RESTRICT`) |
@@ -112,6 +115,8 @@ Bản sao lưu (backup) phải theo chính sách ở P0.05: xóa bé nghĩa là 
 16. **Quy tắc ai thấy từ nào** nằm ở `Word::scopeVisibleTo()` và `WordPolicy` (xem `docs/screens/c-tu-vung-va-thu-vien.md`, C1). Hình chỉ hiện cho cô khi giấy phép rõ ràng (`Word::publicImage()`).
 
 17. **Không có migration mới ở P1.12.** F1/F9 dùng cột đã có: `students` (chỉ `id`, `display_name`), `assignments.show_results_to_parent`/`allow_replay`/`due_at`, `attempts.score`/`total`/`duration_sec`, `attempt_answers.is_correct`. Bé được nhớ ở session máy chủ (`play.student.<id lần giao>`, ghi khi phụ huynh chọn tên) và `localStorage` của máy phụ huynh (id bé, không tên); không thêm cột hay cookie riêng. Kết quả cho phụ huynh chỉ tra được bằng `attempts.idempotency_key` của chính lượt đó.
+
+18. **Bảng `events` mới ở P1.15** (migration `2026_12_05_100000_create_events_table`). `student_id` `cascadeOnDelete` (xóa bé thì xóa sự kiện của bé); `assignment_id`, `classroom_id`, `attempt_id` `nullOnDelete`. Chỉ có id, nhãn máy rút gọn (`device_os`/`device_browser`/`device_type`) và `props` JSON nhỏ; test chốt danh sách cột. Không có `updated_at`. Xem `docs/events.md`.
 
 ## 5. Dữ liệu demo (seeder)
 

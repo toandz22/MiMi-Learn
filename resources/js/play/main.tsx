@@ -5,6 +5,7 @@ import { createRoot } from 'react-dom/client';
 
 import { GameShell } from './components/game-shell';
 import { createAnswerSync, createFetchSender } from './lib/answer-sync';
+import { configureAudioReporter } from './lib/report-audio';
 import { safeStorage } from './lib/settings';
 import { type PlayPayload } from './types';
 
@@ -18,6 +19,7 @@ function boot() {
     if (!root || !raw) return;
 
     const payload = JSON.parse(raw) as PlayPayload;
+    configureAudioReporter(payload.eventsEndpoint);
     const sync = payload.mode === 'play' ? createAnswerSync({ send: createFetchSender(), storage: safeStorage() }) : null;
     // Lần mở trước còn kết quả chưa gửi được (tắt trang lúc mất mạng) thì gửi bù ngay.
     sync?.resume();

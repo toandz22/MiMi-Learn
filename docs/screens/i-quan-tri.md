@@ -29,6 +29,13 @@ Phase: I1–I3 ở **Phase 1** (P1.14 admin tối thiểu: tổng quan, duyệt 
 - **Hành vi:** **không công khai ảnh thiếu giấy phép rõ ràng** (ràng buộc); `Duyệt và công khai` → `status=đã duyệt`; `Từ chối hình` → ghi lý do và trả về “cần sửa”. Tạo lại giọng đọc: gọi TTS (cache theo từ, giọng, voice; tính vào chi phí). Ở Phase 3 (P3.07) rà soát giấy phép toàn kho và trang ghi nguồn.
 - **Dữ liệu:** `words`, `word_media`, `asset_licenses`.
 
+## I-Đo lường. Admin: đo lường — `/admin/measurement` · không có artboard · P1.15
+
+- **Mục đích:** Toàn (admin) xem phụ huynh và bé có dùng không, và giọng đọc lỗi ở loại máy nào. Canvas **chưa vẽ** màn này: bố cục do P1.15 tự đặt theo kiểu I1 (thẻ số + bảng `mimi-todo`), chờ Toàn duyệt.
+- **Thành phần:** 5 thẻ số (`Mở link`, `Chọn bé`, `Bắt đầu chơi`, `Hoàn thành` trong 7 ngày kèm số 30 ngày; `Tỷ lệ hoàn thành`); bảng 7 ngày gần nhất; bảng `Lỗi âm thanh theo máy` (hệ điều hành, trình duyệt, loại lỗi, số lỗi, lượt mở link của máy đó).
+- **Hành vi:** chỉ đọc. Chỉ có số đếm, không có tên bé. Cùng số liệu in bằng `php artisan events:report`. Định nghĩa sự kiện: `docs/events.md`.
+- **Dữ liệu:** `events` (bảng P1.15).
+
 ## I4. Admin: duyệt hình và nội dung — `I4-DuyetNoiDung` · 1280×900 · Phase 3
 
 - **Mục đích:** hàng đợi kiểm duyệt.

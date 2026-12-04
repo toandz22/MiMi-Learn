@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\Events\RecordEvent;
 use App\Actions\Play\BuildPlayPage;
+use App\Enums\EventName;
 use App\Http\Requests\Play\SavePlayStudentRequest;
 use App\Models\Assignment;
 use App\Models\Student;
@@ -17,7 +19,7 @@ use Illuminate\Http\JsonResponse;
  */
 class PlayStudentController extends Controller
 {
-    public function save(SavePlayStudentRequest $request, string $token, BuildPlayPage $page): JsonResponse
+    public function save(SavePlayStudentRequest $request, string $token, BuildPlayPage $page, RecordEvent $events): JsonResponse
     {
         $assignment = Assignment::query()->active()->where('token', $token)->with('snapshot')->first();
         abort_if($assignment === null, 404);
@@ -30,6 +32,7 @@ class PlayStudentController extends Controller
         abort_if($student === null, 422, 'Bé không thuộc lớp này.');
 
         $request->session()->put(PlayController::studentSessionKey($assignment), $student->id);
+        $events->handle(EventName::StudentPicked, $assignment, $student);
 
         return response()->json([
             'student' => $page->student($student),

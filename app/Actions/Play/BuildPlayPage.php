@@ -42,6 +42,7 @@ class BuildPlayPage
             'rosterEndpoint' => route('play.roster', ['token' => $assignment->token], false),
             'dueOn' => $assignment->due_at?->timezone((string) config('mimi.assignments.timezone'))->format('d/m/Y'),
             'studentEndpoint' => route('play.student.save', ['token' => $assignment->token], false),
+            'eventsEndpoint' => route('play.events.store', ['token' => $assignment->token], false),
             'attemptEndpoint' => route('play.attempts.save', ['token' => $assignment->token, 'key' => '__KEY__'], false),
             // F9: cổng phụ huynh chỉ có khi cô bật "Cho phụ huynh xem kết quả" ở E1.
             'parent' => [
@@ -111,6 +112,7 @@ class BuildPlayPage
             'rosterEndpoint' => null,
             'dueOn' => null,
             'studentEndpoint' => null,
+            'eventsEndpoint' => null,
             'attemptEndpoint' => null,
             'parent' => null,
             'allowReplay' => true,

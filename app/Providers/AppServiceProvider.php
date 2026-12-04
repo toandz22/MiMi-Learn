@@ -32,5 +32,9 @@ class AppServiceProvider extends ServiceProvider
         // 120 lần/phút đủ rộng cho một bé chơi (mỗi đáp án một lần gửi, có gửi lại khi mất mạng).
         RateLimiter::for('play', fn (Request $request): Limit => Limit::perMinute(120)
             ->by($request->ip().'|'.$request->route('token')));
+
+        // Máy bé báo lỗi âm thanh (P1.15): mỗi trang chỉ gửi tối đa 4 lần (mỗi loại lỗi một lần), nên 20 lần/phút là rộng.
+        RateLimiter::for('play-events', fn (Request $request): Limit => Limit::perMinute(20)
+            ->by($request->ip().'|'.$request->route('token')));
     }
 }
