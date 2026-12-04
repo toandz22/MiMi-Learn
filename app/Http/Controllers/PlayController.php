@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Actions\Events\RecordEvent;
 use App\Actions\Play\BuildPlayPage;
+use App\Enums\EventName;
 use App\Models\Assignment;
 use App\Models\Student;
 use Illuminate\Http\Request;
@@ -24,13 +26,16 @@ class PlayController extends Controller
         return 'play.student.'.$assignment->id;
     }
 
-    public function show(Request $request, string $token, BuildPlayPage $page): Response
+    public function show(Request $request, string $token, BuildPlayPage $page, RecordEvent $events): Response
     {
         $assignment = Assignment::query()->active()->where('token', $token)->with(['snapshot', 'classroom'])->first();
         if ($assignment === null) {
             $this->countMiss($request);
             abort(404);
         }
+
+        // Đo lường (P1.15): mỗi lần tải trang tính một lượt mở link. Không ghi tên bé, token hay IP.
+        $events->handle(EventName::LinkOpened, $assignment);
 
         $student = Student::query()
             ->whereKey($request->session()->get(self::studentSessionKey($assignment)))

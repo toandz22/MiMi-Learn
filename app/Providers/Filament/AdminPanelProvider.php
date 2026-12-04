@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Providers\Filament;
 
 use App\Filament\Pages\Dashboard;
+use App\Filament\Pages\Measurement;
 use Filament\FontProviders\LocalFontProvider;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -56,7 +57,7 @@ class AdminPanelProvider extends PanelProvider
                 "<script>document.addEventListener('alpine:initialized',()=>{if(window.matchMedia('(max-width: 1023px)').matches){window.Alpine.store('sidebar').close()}})</script>",
             ))
             ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->pages([Dashboard::class])
+            ->pages([Dashboard::class, Measurement::class])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\\Filament\\Widgets')
             ->middleware([
                 EncryptCookies::class,

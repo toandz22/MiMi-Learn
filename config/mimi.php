@@ -37,4 +37,15 @@ return [
     'results' => [
         'low_word_percent' => (int) env('MIMI_RESULTS_LOW_WORD_PERCENT', 60),
     ],
+
+    /*
+    |--------------------------------------------------------------------------
+    | Đo lường (P1.15)
+    |--------------------------------------------------------------------------
+    | `retention_days`: số ngày giữ sự kiện đo lường (lệnh `events:prune` xóa phần cũ hơn).
+    | [Suy ra] 90 ngày; P0.05 (pháp lý) có thể đổi con số này.
+    */
+    'events' => [
+        'retention_days' => (int) env('MIMI_EVENTS_RETENTION_DAYS', 90),
+    ],
 ];

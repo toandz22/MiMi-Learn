@@ -6,6 +6,7 @@ import { lang } from '@/lang';
 import { type SpeakResult, type VoiceSettings } from '@/lib/speech';
 import { getSpeechNotice } from '@/lib/speech/notice';
 import { useIdle } from '../hooks/use-idle';
+import { audioErrorKind, reportAudioError } from '../lib/report-audio';
 import { type PlaySettings } from '../lib/settings';
 import { createSounds, type SoundKind } from '../lib/sounds';
 import { type Coach } from './mimi-coach';
@@ -82,6 +83,12 @@ export function usePlayRuntime(
 
     const sleeping = useIdle(SLEEP_AFTER_MS);
     const shownCoach: Coach = sleeping ? { mood: 'sleep', tone: 'default', text: sleepyText } : coach;
+
+    // P1.15: báo loại lỗi âm thanh về máy chủ (mỗi trang mỗi loại một lần, xem report-audio.ts).
+    const errorKind = audioErrorKind(speech.status, lastSpeech);
+    useEffect(() => {
+        if (errorKind) reportAudioError(errorKind);
+    }, [errorKind]);
 
     const pick = speech.engine.select(voice);
     const speechNotice = getSpeechNotice({ state: { status: speech.status }, match: pick.match, settings: voice, lastResult: lastSpeech });

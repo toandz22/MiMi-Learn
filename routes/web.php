@@ -15,6 +15,7 @@ use App\Http\Controllers\Dev\DevPlayController;
 use App\Http\Controllers\OnboardingController;
 use App\Http\Controllers\PlayAttemptController;
 use App\Http\Controllers\PlayController;
+use App\Http\Controllers\PlayEventController;
 use App\Http\Controllers\PlayResultsController;
 use App\Http\Controllers\PlayRosterController;
 use App\Http\Controllers\PlayStudentController;
@@ -57,6 +58,8 @@ Route::middleware('throttle:play')->prefix('play/{token}')->where(['token' => '[
         ->name('play.attempts.save');
     // Bé chọn style (P1.10, F3b): nhớ theo tên bé. Miễn CSRF như attempts (bootstrap/app.php).
     Route::put('style', [PlayStyleController::class, 'save'])->name('play.style.save');
+    // P1.15: máy bé báo lỗi âm thanh (chỉ `audio_error`). Luôn 204; giới hạn riêng. Miễn CSRF như các route trên.
+    Route::post('events', [PlayEventController::class, 'store'])->middleware('throttle:play-events')->name('play.events.store');
     // F1 (P1.12): danh sách bé và tên lớp, lấy riêng (không nhúng vào HTML của trang chơi).
     Route::get('roster', PlayRosterController::class)->name('play.roster');
     // F1 (P1.12): phụ huynh chọn tên bé; máy chủ nhớ trong session và trả style của bé đó. Miễn CSRF như các route trên.
